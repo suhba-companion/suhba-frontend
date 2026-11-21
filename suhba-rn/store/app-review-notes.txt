@@ -9,7 +9,7 @@ Suhba Companion is a free reference app for the Muslim community in Vienna, Aust
 3. SETTING UP AND ACCESSING THE MAIN FEATURES
 Launch the app; all four tabs are immediately usable.
 - Start: today's prayer times for Vienna with a countdown to the next prayer, a dhikr carousel, and nearby items.
-- Gebetsorte: 57 prayer spots and mosques in Vienna as a list or on a map, filterable by Friday prayer, wudu, women's area, parking, hijab and prayer clothes. "Route" hands off to Apple Maps.
+- Gebetsorte: prayer spots and mosques in Vienna as a list or on a map, filterable by Friday prayer, wudu, women's area, parking, hijab and prayer clothes. The list shows the places within 15 km of your position, around 58 of them from the city centre. "Route" opens directions in Google Maps, in the Google Maps app when it is installed and in the browser otherwise.
 - Events: community events in Vienna with date and category filters.
 - Azkar & Duaa: morning and evening remembrances plus countable dhikr formulas. Each card shows Arabic, transliteration, the German meaning and its source.
 
@@ -21,7 +21,8 @@ The interface language is German, because the app serves a German-speaking city.
 - Our own backend (Spring Boot, hosted on Render, https://suhba-backend.onrender.com). It serves prayer times, prayer spots and events. All app content comes from here.
 - Prayer times originate from the prayer time calendar published annually by the Islamic Centre Vienna (Islamisches Zentrum Wien); see point 6.
 - A PostgreSQL database hosted on Supabase, reached only by our backend. The app never contacts it directly.
-- Apple MapKit, through react-native-maps, for the map.
+- Apple MapKit, through react-native-maps, for the map inside the app.
+- Google Maps, only as the destination of the "Route" button, which opens a directions link. Nothing is sent to Google while the app is running.
 - Apple CLGeocoder, through expo-location, for the device location and for resolving addresses.
 
 No third-party analytics, advertising, authentication, payment or AI services are used. The app contains no WebView.
