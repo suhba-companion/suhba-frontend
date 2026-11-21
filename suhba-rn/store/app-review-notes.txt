@@ -19,6 +19,7 @@ The interface language is German, because the app serves a German-speaking city.
 
 4. EXTERNAL SERVICES USED FOR CORE FUNCTIONALITY
 - Our own backend (Spring Boot, hosted on Render, https://suhba-backend.onrender.com). It serves prayer times, prayer spots and events. All app content comes from here.
+- Prayer times originate from the prayer time calendar published annually by the Islamic Centre Vienna (Islamisches Zentrum Wien); see point 6.
 - A PostgreSQL database hosted on Supabase, reached only by our backend. The app never contacts it directly.
 - Apple MapKit, through react-native-maps, for the map.
 - Apple CLGeocoder, through expo-location, for the device location and for resolving addresses.
@@ -31,4 +32,5 @@ None. The app behaves identically in every region and nothing is region-gated. I
 6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
 The app is not part of a regulated industry. It takes no payments and handles no health, financial or medical data.
 The Azkar and Duaa texts are quotations from the Qur'an and from authenticated (sahih) hadith collections, religious texts in the public domain. Every entry displays its source.
+Prayer times are the calculated times for the city of Vienna and are taken from the prayer time calendar that the Islamic Centre Vienna (Islamisches Zentrum Wien) publishes annually for public use. Prayer times are astronomical facts derived from the sun's position for a given date and location; we reproduce the times only, not any editorial, graphical or design element of that calendar.
 Prayer spots and events describe publicly accessible places and public community events; the data is maintained by us and suggested by the community.
