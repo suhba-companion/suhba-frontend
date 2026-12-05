@@ -67,7 +67,7 @@ export function DhikrCard({ current, total, index, onNext, onGoTo }: DhikrCardPr
             ))}
           </div>
           <div className="flex items-center gap-3">
-            <Tooltip label={t('azkar.counter.tapToCount')}>
+            <Tooltip label={t('azkar.counter.tapToCount')} align="end">
               <button
                 type="button"
                 onClick={() => setCounting(true)}

@@ -47,6 +47,6 @@ describe('SpotDetailHero', () => {
 
   it('renders amenity icons', () => {
     render(<SpotDetailHero spot={MOCK_SPOT} />)
-    expect(screen.getByTitle('Wudu-Möglichkeit')).toBeInTheDocument()
+    expect(screen.getByText('Wudu-Möglichkeit')).toBeInTheDocument()
   })
 })

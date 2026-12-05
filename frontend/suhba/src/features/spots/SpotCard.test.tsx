@@ -43,9 +43,9 @@ describe('SpotCard', () => {
 
   it('renders amenity icons for features', () => {
     render(<ul><SpotCard spot={MOCK_SPOT} /></ul>)
-    expect(screen.getByTitle('Wudu-Möglichkeit')).toBeInTheDocument()
-    expect(screen.getByTitle('Parkplatz')).toBeInTheDocument()
-    expect(screen.queryByTitle('Frauenbereich')).not.toBeInTheDocument()
+    expect(screen.getByText('Wudu-Möglichkeit')).toBeInTheDocument()
+    expect(screen.getByText('Parkplatz')).toBeInTheDocument()
+    expect(screen.queryByText('Frauenbereich')).not.toBeInTheDocument()
   })
 
   it('Route button opens google maps directions to the saved address', async () => {
