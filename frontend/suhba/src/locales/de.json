@@ -4,7 +4,7 @@
     "orte": "Gebetsorte",
     "halal": "Halal Spots",
     "events": "Events",
-    "azkar": "Azkar & Duaa",
+    "azkar": "Azkar",
     "prayers": "Gebete",
     "label": "Hauptnavigation"
   },
@@ -21,14 +21,29 @@
     "nearbyEmpty": "Nichts in der Nähe gefunden.",
     "nearbyLoading": "Wird geladen…",
     "nearbyError": "Inhalte konnten nicht geladen werden.",
-    "azkar": "Azkar & Duaa",
-    "azkarLink": "Azkar & Duaa öffnen",
+    "azkar": "Azkar",
+    "azkarLink": "Azkar öffnen",
     "tiles": {
-      "orte": { "label": "Gebetsorte", "sub": "Moscheen in Wien" },
-      "halal": { "label": "Halal Spots", "sub": "Restaurants & Shops" },
-      "events": { "label": "Events", "sub": "Veranstaltungen" },
-      "gebete": { "label": "Gebete", "sub": "Demnächst" },
-      "azkar": { "label": "Azkar & Duaa", "sub": "Dhikr & Gebete" }
+      "orte": {
+        "label": "Gebetsorte",
+        "sub": "Moscheen in Wien"
+      },
+      "halal": {
+        "label": "Halal Spots",
+        "sub": "Restaurants & Shops"
+      },
+      "events": {
+        "label": "Events",
+        "sub": "Veranstaltungen"
+      },
+      "gebete": {
+        "label": "Gebete",
+        "sub": "Demnächst"
+      },
+      "azkar": {
+        "label": "Azkar",
+        "sub": "Morgen, Abend & Dhikr"
+      }
     }
   },
   "dhikr": {
@@ -138,20 +153,20 @@
     }
   },
   "azkar": {
-    "tabsLabel": "Azkar-Kategorien",
-    "tabAzkar": "Azkar",
-    "tabDuaa": "Duaa",
-    "tabSabah": "Sabah",
-    "tabMasa": "Masa'",
-    "azkarListLabel": "Azkar-Liste",
-    "duaaListLabel": "Duaa-Liste",
-    "sabahListLabel": "Azkar Sabah",
-    "masaListLabel": "Azkar Masa'",
-    "navCardsLabel": "Morgen- und Abend-Azkar",
-    "sabahLabel": "Azkar Sabah",
-    "masaLabel": "Azkar Masa'",
-    "afterPrayerLabel": "Nach dem Gebet",
+    "navCardsLabel": "Azkar-Sammlungen",
     "repetitions": "{{count}} Wiederholungen",
+    "collection": {
+      "sabah": "Azkar Sabah",
+      "masa": "Azkar Masa'",
+      "dhikr": "Dhikr"
+    },
+    "listLabel": {
+      "sabah": "Azkar Sabah",
+      "masa": "Azkar Masa'",
+      "dhikr": "Dhikr zum Zählen"
+    },
+    "entryCount": "{{value}} Azkar",
+    "openCounter": "{{title}} zählen",
     "counter": {
       "reset": "Zurücksetzen",
       "close": "Schließen",

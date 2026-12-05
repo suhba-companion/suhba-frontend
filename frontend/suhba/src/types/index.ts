@@ -1,18 +1,23 @@
+// Azkar und Duas stammen aus Suhba_Azkar_Duas_Alltag_bereinigt.xlsx. Die Tabelle
+// führt nur Belegtes: alles hier steht im Qur'an oder ist sahih, hasan reicht
+// nicht. `source` und `grading` tragen diesen Beleg bis in die Karte.
 export interface Dhikr {
   id: string;
-  ar: string;
-  latin: string;
-  de: string;
-  count: string;
-  hadithInfo: string;
-}
-
-export interface Duaa {
-  id: string;
+  // Anlass, z. B. "Sayyid al-Istighfār" oder "Nach dem Aufwachen".
   title: string;
   ar: string;
   latin: string;
   de: string;
+  // Wie oft am Stück, als Anzeige: "1×", "3×", "100×". Der Zähler liest die Zahl daraus.
+  count: string;
+  // Der volle Zeitpunkt aus der Tabelle, z. B. "3x morgens, 3x abends".
+  when?: string;
+  // Hadith-Nummer nach gängiger Zählung oder Sure:Vers. Pflicht — ohne Beleg
+  // nimmt der Importer den Eintrag gar nicht erst auf.
+  source: string;
+  grading: string;
+  // Tugend oder Hinweis zur Ausführung.
+  note?: string;
 }
 
 export type SpotType = 'Moschee' | 'Gebetsort' | 'Sonstige';

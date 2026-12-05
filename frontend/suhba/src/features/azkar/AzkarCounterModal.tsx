@@ -79,7 +79,7 @@ export function AzkarCounterModal({ dhikr, onClose }: AzkarCounterModalProps): J
 
       <div className="px-6 shrink-0 text-center space-y-1 max-h-[38dvh] overflow-y-auto overscroll-contain">
         <p
-          className="font-amiri text-[clamp(1.15rem,5.5vw,1.6rem)] text-cream-card leading-relaxed m-0"
+          className="font-amiri text-[clamp(1.15rem,5.5vw,1.6rem)] text-cream-card leading-relaxed m-0 whitespace-pre-line"
           dir="rtl"
           lang="ar"
         >

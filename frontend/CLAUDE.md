@@ -36,7 +36,7 @@ Bottom navigation (4 tabs — always visible):
 - **Start (Home)**: Daily Dhikr card + quick access grid + nearby feed
 - **Orte (Spots)**: Prayer spots + mosques — list + map view
 - **Halal**: Halal business directory
-- **Azkar**: Azkar after prayer + Duaa collection
+- **Azkar**: Morgen-Azkar, Abend-Azkar und zählbare Dhikr
 
 ---
 
@@ -118,21 +118,31 @@ Purpose: Find halal-certified food and businesses in Vienna
 
 ---
 
-### Feature 4 — Azkar & Duaa
+### Feature 4 — Azkar
 Purpose: Daily spiritual practice
 
-- US-4.1 As a user, I want post-prayer Azkar with Arabic, transliteration, and meaning.
-- US-4.2 As a user, I want the repetition count clearly shown on each Azkar.
-- US-4.3 As a user, I want to switch between "Azkar" and "Duaa" tabs.
-- US-4.4 As a user, I want situational Duaa (waking up, leaving home, seeking knowledge) with title, Arabic, transliteration, meaning.
-- US-4.5 As a user, I want a "Tipp des Tages" gradient card at the top so I learn something beneficial daily.
+- US-4.1 As a user, I want the morning and evening Azkar with Arabic, transliteration, and meaning.
+- US-4.2 As a user, I want the repetition count clearly shown on each entry.
+- US-4.3 As a user, I want three collections as cards — Sabah, Masa', Dhikr — and tapping one shows its list.
+- US-4.4 As a user, I want a Dhikr collection of short countable formulas so the tasbih counter has something to count.
+- US-4.5 As a user, I want the evening list worded for the evening (أَمْسَيْنَا), never the morning form with a parenthetical.
+- US-4.6 As a user, I want the occasion, the source and its grading on each card so I can trust and look up what I am reciting.
+
+**Belegregel (hart):** Nur was wörtlich im Qur'an steht oder in einem sahih Hadith
+überliefert ist. Hasan reicht nicht, auch nicht als "Hasan / Sahih". Der Importer
+überspringt alles andere und listet es am Ende auf; `src/data/sources.test.ts` prüft
+jeden ausgelieferten Eintrag auf Quelle, Einstufung, echten arabischen Text und
+darauf, dass kein Redaktionsvermerk aus der Tabelle auf einer Karte landet.
 
 **Requirements:**
-- Two tabs: Azkar | Duaa (active = bottom border)
-- Azkar cards: Arabic RTL (Amiri), transliteration (Georgia italic), meaning, count badge
-- Duaa cards: situation title bold, Arabic, transliteration, meaning
-- Daily tip: gradient card (#485530 → #5A6840)
-- Data: ships as static JSON in `src/data/dhikr.json` + `src/data/duaa.json` — no API
+- Drei Karten als Tablist: Sabah und Masa' nebeneinander, Dhikr in voller Breite darunter
+- Verteilung: Sabah und Masa' führen nur, was die Quelle an diese Tageszeit bindet.
+  Was an keine gebunden ist ("100x am Tag", "jederzeit", "nach jedem Pflichtgebet"),
+  steht allein in der Dhikr-Liste, nicht zusätzlich morgens und abends
+- Karten: Anlass, Zeitpunkt, Arabisch RTL (Amiri), Umschrift (Georgia kursiv), Deutsch, Quellzeile
+- Zähler: eigener Tasbih-Icon-Button auf der Karte — die Karte selbst ist nie klickbar
+- `count` "∞" heißt: an keine Zahl gebunden, der Zähler nimmt 33 als Vorgabe
+- Daten: generiertes TypeScript in `src/data/` aus `scripts/azkar-import/` — keine API
 
 **Out of scope:** Tap counter, audio, custom Azkar, notifications
 
@@ -191,21 +201,19 @@ textMuted:   "#5E5E46"   // labels, secondary
 
 ## 8. Data Model
 ```ts
+// Azkar und Duas werden aus Suhba_Azkar_Duas_Alltag_bereinigt.xlsx generiert — siehe
+// scripts/azkar-import/import_azkar.py. Die Dateien in src/data/ nicht von Hand ändern.
 interface Dhikr {
   id: string;
+  title: string;        // "Sayyid al-Istighfār"
   ar: string;
   latin: string;
   de: string;
   count: string;        // "100×"
-  hadithInfo: string;
-}
-
-interface Duaa {
-  id: string;
-  title: string;        // "Beim Aufwachen"
-  ar: string;
-  latin: string;
-  de: string;
+  when?: string;        // "3x morgens, 3x abends"
+  source: string;       // "al-Bukhārī 6306" oder "Qur'an 2:255"
+  grading: string;      // nur "Qur'an…" oder "Sahih…" — hasan wird nicht aufgenommen
+  note?: string;        // Tugend oder Hinweis zur Ausführung
 }
 
 interface PrayerSpot {
@@ -273,8 +281,7 @@ GET /masjid/{id}/iqamah
 - Free, no key. Package: `leaflet` + `react-leaflet`. Always lazy-load.
 
 ### Static Data
-- `src/data/dhikr.json` — Dhikr collection
-- `src/data/duaa.json` — Duaa collection
+- `src/data/azkarSabah.ts`, `azkarMasa.ts`, `dhikr.ts` — generiert aus der Azkar-Tabelle
 
 ### Suhba Backend — Custom Data
 Spring Boot API at `VITE_API_BASE_URL`, routes under `/api/v1` (admin under `/api/admin`).
@@ -320,7 +327,7 @@ VITE_API_BASE_URL=http://localhost:8080
 ## 11. Language
 - Primary: German (all UI labels)
 - Arabic: Dhikr, Duaa, app name — always Amiri font + `direction: rtl`
-- Meanings in Dhikr/Duaa/Azkar cards are German — the `de` field on `Dhikr` and `Duaa`
+- Meanings in Dhikr/Azkar cards are German — the `de` field on `Dhikr`
 - All DE/EN strings via i18next — no hardcoded text in components
 - CSS logical properties from day one
 
@@ -328,7 +335,7 @@ VITE_API_BASE_URL=http://localhost:8080
 
 ## 12. PWA Requirements
 - Installable (Web App Manifest)
-- Offline: Dhikr/Duaa always available (static JSON), previously viewed spots cached
+- Offline: Azkar und Dhikr always available (generiertes TypeScript), previously viewed spots cached
 - Service worker: `vite-plugin-pwa`
 - Target: Lighthouse mobile ≥ 90
 
@@ -340,7 +347,7 @@ VITE_API_BASE_URL=http://localhost:8080
 3. `spots` → list + map + filters + Route button
 4. `spot-detail` → hero, info table, map, reviews
 5. `halal` → featured row, filtered list
-6. `azkar` → tabs, Azkar cards, Duaa cards, daily tip
+6. `azkar` → Sammlungskarten, Azkar-Karten, Tasbih-Zähler
 7. `submit-forms` → spot + business submission
 8. `pwa` → manifest, service worker, offline
 9. `i18n` → wire i18next across all screens
@@ -350,7 +357,7 @@ VITE_API_BASE_URL=http://localhost:8080
 ## 14. Build Rules for Claude Code
 - One feature per session, scope to `src/features/[name]` only
 - After each feature: `npm run typecheck && npm run lint && npm run test`
-- Dhikr + Duaa: static JSON in `src/data/` — no API calls
+- Azkar + Dhikr: generiert nach `src/data/` — no API calls
 - Arabic text: always `fontFamily: "'Amiri', serif"` + `direction: "rtl"`
 - Distance + walk: computed from geolocation at runtime, never stored
 - Map: always `React.lazy()` — never block initial render

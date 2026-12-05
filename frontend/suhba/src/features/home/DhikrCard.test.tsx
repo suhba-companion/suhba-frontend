@@ -9,7 +9,9 @@ const MOCK_DHIKR: Dhikr = {
   latin: 'Subḥānallāh',
   de: 'Gepriesen sei Allah',
   count: '33×',
-  hadithInfo: 'Hadith-Quelle für Tests.',
+  title: 'Tasbīḥ',
+  source: 'Muslim 597',
+  grading: 'Sahih',
 }
 
 function renderCard(overrides?: Partial<Parameters<typeof DhikrCard>[0]>): ReturnType<typeof render> {

@@ -1,19 +1,26 @@
 import { useState } from 'react'
-import type { Dhikr, Duaa } from '../../types'
+import type { Dhikr } from '../../types'
 import { DHIKR_LIST } from '../../data/dhikr'
-import { DUAA_LIST } from '../../data/duaa'
 import { AZKAR_SABAH } from '../../data/azkarSabah'
 import { AZKAR_MASA } from '../../data/azkarMasa'
 
-export type AzkarTab = 'sabah' | 'masa' | 'azkar' | 'duaa'
+// Drei Sammlungen, in der Reihenfolge des Tages: morgens, abends, und das freie
+// Gedenken, das an keine Tageszeit gebunden ist.
+export type AzkarTab = 'sabah' | 'masa' | 'dhikr'
+
+export const AZKAR_COLLECTIONS: AzkarTab[] = ['sabah', 'masa', 'dhikr']
+
+const LISTS: Record<AzkarTab, Dhikr[]> = {
+  sabah: AZKAR_SABAH,
+  masa: AZKAR_MASA,
+  dhikr: DHIKR_LIST,
+}
 
 interface UseAzkarReturn {
   activeTab: AzkarTab
   setTab: (tab: AzkarTab) => void
-  dhikrList: Dhikr[]
-  duaaList: Duaa[]
-  sabahList: Dhikr[]
-  masaList: Dhikr[]
+  activeList: Dhikr[]
+  listFor: (tab: AzkarTab) => Dhikr[]
 }
 
 export function useAzkar(): UseAzkarReturn {
@@ -22,9 +29,7 @@ export function useAzkar(): UseAzkarReturn {
   return {
     activeTab,
     setTab,
-    dhikrList: DHIKR_LIST,
-    duaaList: DUAA_LIST,
-    sabahList: AZKAR_SABAH,
-    masaList: AZKAR_MASA,
+    activeList: LISTS[activeTab],
+    listFor: (tab) => LISTS[tab],
   }
 }

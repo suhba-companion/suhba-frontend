@@ -1,12 +1,13 @@
 import { renderHook, act } from '@testing-library/react'
 import { useDhikr } from './useDhikr'
+import { DHIKR_LIST } from '../../data/dhikr'
 
 describe('useDhikr', () => {
   it('starts at index 0 with a valid dhikr', () => {
     const { result } = renderHook(() => useDhikr())
     expect(result.current.index).toBe(0)
     expect(result.current.current).toBeDefined()
-    expect(result.current.current.id).toBe('dhikr-1')
+    expect(result.current.current.id).toBe(DHIKR_LIST[0].id)
   })
 
   it('has the full dhikr list loaded', () => {
@@ -33,7 +34,7 @@ describe('useDhikr', () => {
     const { result } = renderHook(() => useDhikr())
     act(() => result.current.goTo(2))
     expect(result.current.index).toBe(2)
-    expect(result.current.current.id).toBe('dhikr-3')
+    expect(result.current.current.id).toBe(DHIKR_LIST[2].id)
   })
 
   it('goTo ignores negative indices', () => {

@@ -1,76 +1,47 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AzkarPage } from './AzkarPage'
+import { AZKAR_SABAH } from '../../data/azkarSabah'
+import { AZKAR_MASA } from '../../data/azkarMasa'
+import { DHIKR_LIST } from '../../data/dhikr'
+
+const card = (name: RegExp): HTMLElement => screen.getByRole('tab', { name })
 
 describe('AzkarPage', () => {
-  it('renders Azkar Sabah nav card', () => {
+  it('renders a card for each of the three collections', () => {
     render(<AzkarPage />)
-    expect(screen.getByText(/azkar sabah/i)).toBeInTheDocument()
+    expect(screen.getAllByRole('tab')).toHaveLength(3)
+    expect(card(/azkar sabah/i)).toBeInTheDocument()
+    expect(card(/azkar masa/i)).toBeInTheDocument()
+    expect(card(/dhikr/i)).toBeInTheDocument()
   })
 
-  it('renders Azkar Masa nav card', () => {
+  it('shows the sabah list on load', () => {
     render(<AzkarPage />)
-    expect(screen.getByText(/azkar masa/i)).toBeInTheDocument()
-  })
-
-  it('renders Azkar and Duaa tabs', () => {
-    render(<AzkarPage />)
-    expect(screen.getByRole('tab', { name: 'Azkar' })).toBeInTheDocument()
-    expect(screen.getByRole('tab', { name: 'Duaa' })).toBeInTheDocument()
-    expect(screen.queryByRole('tab', { name: 'Sabah' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('tab', { name: "Masa'" })).not.toBeInTheDocument()
-  })
-
-  it('Sabah nav card is active by default', () => {
-    render(<AzkarPage />)
-    expect(screen.getAllByRole('button')[0]).toHaveAttribute('aria-pressed', 'true')
-  })
-
-  it('shows sabah azkar list on load', () => {
-    render(<AzkarPage />)
+    expect(card(/azkar sabah/i)).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('tabpanel', { name: /azkar sabah/i })).toBeInTheDocument()
+    expect(screen.getByText(AZKAR_SABAH[0].title)).toBeInTheDocument()
   })
 
-  it('shows sabah arabic text by default', () => {
+  it('switches to the evening list', async () => {
     render(<AzkarPage />)
-    expect(screen.getByText('أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ')).toBeInTheDocument()
-  })
-
-  it('clicking Masa nav card shows masa list', async () => {
-    render(<AzkarPage />)
-    await userEvent.click(screen.getAllByRole('button')[1])
+    await userEvent.click(card(/azkar masa/i))
     expect(screen.getByRole('tabpanel', { name: /azkar masa/i })).toBeInTheDocument()
+    expect(screen.getByText(AZKAR_MASA[0].title)).toBeInTheDocument()
   })
 
-  it('switches to azkar tab and shows dhikr list', async () => {
+  it('switches to the dhikr list', async () => {
     render(<AzkarPage />)
-    await userEvent.click(screen.getByRole('tab', { name: 'Azkar' }))
-    expect(screen.getByRole('tab', { name: 'Azkar' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel', { name: /azkar-liste/i })).toBeInTheDocument()
+    await userEvent.click(card(/dhikr/i))
+    expect(screen.getByRole('tabpanel', { name: /dhikr/i })).toBeInTheDocument()
+    expect(screen.getByText(DHIKR_LIST[0].title)).toBeInTheDocument()
   })
 
-  it('shows dhikr arabic text in azkar tab', async () => {
+  it('opens the counter from a card', async () => {
     render(<AzkarPage />)
-    await userEvent.click(screen.getByRole('tab', { name: 'Azkar' }))
-    expect(screen.getByText('سُبْحَانَ اللّهِ')).toBeInTheDocument()
-  })
-
-  it('switches to duaa tab and shows duaa list', async () => {
-    render(<AzkarPage />)
-    await userEvent.click(screen.getByRole('tab', { name: 'Duaa' }))
-    expect(screen.getByRole('tab', { name: 'Duaa' })).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel', { name: /duaa-liste/i })).toBeInTheDocument()
-  })
-
-  it('shows duaa titles after switching to duaa tab', async () => {
-    render(<AzkarPage />)
-    await userEvent.click(screen.getByRole('tab', { name: 'Duaa' }))
-    expect(screen.getByText('Beim Aufwachen')).toBeInTheDocument()
-  })
-
-  it('clicking Masa nav card marks it as pressed', async () => {
-    render(<AzkarPage />)
-    await userEvent.click(screen.getAllByRole('button')[1])
-    expect(screen.getAllByRole('button')[1]).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(
+      screen.getByRole('button', { name: new RegExp(`${AZKAR_SABAH[0].title} zählen`) }),
+    )
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 })
