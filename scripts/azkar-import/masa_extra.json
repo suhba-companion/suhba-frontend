@@ -1,0 +1,7 @@
+{
+  "_hinweis": "Zeilen aus einer anderen Kategorie der Tabelle, die trotzdem in die Masa'-Liste gehören. Die Liste in main() zieht sonst nur 'Morgen & Abend'; was die Quelle an die Nacht bindet, steht dort nicht. Schlüssel ist der Titel aus der Tabelle, 'nach' der Titel der Karte, hinter der die neue stehen soll.",
+  "Die letzten zwei Verse der Sure al-Baqara": {
+    "nach": "Āyat al-Kursī",
+    "grund": "Die Nacht beginnt mit dem Maghrib: was 'in der Nacht' belegt ist, liest man am Abend. al-Bukhārī 5009 / Muslim 807: wer die beiden Verse in der Nacht liest, dem genügen sie."
+  }
+}

@@ -32,7 +32,8 @@ describe('useAzkar', () => {
       expect(d.de).toBeTruthy()
       expect(d.count).toBeTruthy()
       expect(d.source).toBeTruthy()
-      expect(d.grading).toBeTruthy()
+      // grading nur bei Hadithen; Qur'an-Karten tragen keines.
+      if (d.grading !== undefined) expect(d.grading).toBeTruthy()
     }
   })
 

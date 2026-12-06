@@ -1,0 +1,110 @@
+{
+  "_hinweis": "Welcher Hadith hinter einem Eintrag steht. Schlüssel ist der Titel aus der Tabelle. 'nummer' ist die Nummer in der Ausgabe von fawazahmed0/hadith-api, nicht die Zitierweise der Karte: bei al-Buḫārī, Abū Dāwūd und Ibn Māǧa sind beide gleich, bei Muslim zählt die Ausgabe durch (Muslim 2723 der Tabelle steht dort als 6908). Zitiert wird immer die Spalte 'Quelle' der Tabelle; die Nummer hier dient nur dem Abruf. Ein Eintrag kann auch eine Liste sein, wenn die Karte zwei Hadithe zitiert. 'pruefung' ist eine Wortfolge, die im arabischen Text stehen muss; fehlt sie, bricht fetch_hadith.py ab, statt den falschen Hadith zu holen. Āyat al-Kursī steht hier nicht: seine Tugend überliefern an-Nasāʾī (al-Kubrā) und al-Ḥākim, die diese Ausgabe nicht führt.",
+  "Die drei Quls (al-Ikhlāṣ, al-Falaq, an-Nās)": {
+    "sammlung": "abudawud",
+    "nummer": "5082",
+    "pruefung": "قل هو الله أحد والمعوذتين حين تمسي وحين تصبح"
+  },
+  "Sayyid al-Istighfār (Bestes Bitten um Vergebung)": {
+    "sammlung": "bukhari",
+    "nummer": "6306",
+    "pruefung": "سيد الاستغفار"
+  },
+  "Aṣbaḥnā wa aṣbaḥal-mulku lillāh": {
+    "sammlung": "muslim",
+    "nummer": "6908",
+    "pruefung": "وإذا أصبح قال ذلك أيضا"
+  },
+  "Amsaynā wa amsal-mulku lillāh": {
+    "sammlung": "muslim",
+    "nummer": "6908",
+    "pruefung": "أمسينا وأمسى الملك لله"
+  },
+  "Subḥānallāhi wa bi-ḥamdih": {
+    "sammlung": "muslim",
+    "nummer": "6843",
+    "pruefung": "من قال حين يصبح وحين يمسي سبحان الله وبحمده مائة مرة"
+  },
+  "Aʿūdhu bi-kalimātillāh (nur abends)": {
+    "sammlung": "ibnmajah",
+    "nummer": "3518",
+    "pruefung": "أعوذ بكلمات الله التامات من شر ما خلق"
+  },
+  "Subḥānallāhi ʿadada khalqih (nur morgens)": {
+    "sammlung": "muslim",
+    "nummer": "6913",
+    "pruefung": "عدد خلقه"
+  },
+  "Bitte um Wohlergehen (al-ʿĀfiya)": {
+    "sammlung": "abudawud",
+    "nummer": "5074",
+    "pruefung": "أسألك العافية في الدنيا والآخرة"
+  },
+  "Schutz vor dem Übel der eigenen Seele": {
+    "sammlung": "abudawud",
+    "nummer": "5067",
+    "pruefung": "مرني بكلمات أقولهن إذا أصبحت وإذا أمسيت"
+  },
+  "Bika aṣbaḥnā": {
+    "sammlung": "abudawud",
+    "nummer": "5068",
+    "pruefung": "اللهم بك أصبحنا وبك أمسينا"
+  },
+  "Bismillāhilladhī lā yaḍurru": {
+    "sammlung": "abudawud",
+    "nummer": "5088",
+    "pruefung": "بسم الله الذي لا يضر مع اسمه شيء"
+  },
+  "Die letzten zwei Verse der Sure al-Baqara": {
+    "sammlung": "bukhari",
+    "nummer": "5009",
+    "pruefung": "من قرأ بالآيتين من آخر سورة البقرة في ليلة كفتاه"
+  },
+  "Tasbīḥ": {
+    "sammlung": "muslim",
+    "nummer": "1352",
+    "pruefung": "من سبح الله في دبر كل صلاة ثلاثا وثلاثين"
+  },
+  "Taḥmīd": {
+    "sammlung": "muslim",
+    "nummer": "1352",
+    "pruefung": "وحمد الله ثلاثا وثلاثين"
+  },
+  "Takbīr": {
+    "sammlung": "muslim",
+    "nummer": "1352",
+    "pruefung": "وكبر الله ثلاثا وثلاثين"
+  },
+  "Lā ilāha illallāhu waḥdahū (Tahlīl)": {
+    "sammlung": "bukhari",
+    "nummer": "3293",
+    "pruefung": "في يوم مائة مرة"
+  },
+  "Die vier liebsten Worte": {
+    "sammlung": "muslim",
+    "nummer": "5601",
+    "pruefung": "أحب الكلام إلى الله أربع"
+  },
+  "Zwei leichte Worte, schwer auf der Waage": {
+    "sammlung": "bukhari",
+    "nummer": "6406",
+    "pruefung": "كلمتان خفيفتان على اللسان"
+  },
+  "Lā ḥawla wa lā quwwata illā billāh": {
+    "sammlung": "bukhari",
+    "nummer": "6384",
+    "pruefung": "كنز من كنوز الجنة"
+  },
+  "Istighfār": [
+    {
+      "sammlung": "bukhari",
+      "nummer": "6307",
+      "pruefung": "وأتوب إليه في اليوم أكثر من سبعين مرة"
+    },
+    {
+      "sammlung": "muslim",
+      "nummer": "6859",
+      "pruefung": "توبوا إلى الله فإني أتوب في اليوم إليه مائة مرة"
+    }
+  ]
+}

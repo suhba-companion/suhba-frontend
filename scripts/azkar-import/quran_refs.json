@@ -1,14 +1,35 @@
 {
-  "_hinweis": "Titel aus der Tabelle -> Qur'an-Stellen. 'n' = ganze Sure (mit Basmala), 'n:m' = einzelner Vers. fetch_quran.py holt Arabisch und Übersetzung und schreibt sie nach full_texts.json. 'einzelkarten' macht aus einem Tabelleneintrag je eine Karte pro Stelle. 'umschriftAusQuelle' zieht zusätzlich die Umschrift aus Tanzil en.transliteration — nötig dort, wo die Tabelle keine vollständige führt; ohne das Flag bleibt die Umschrift der Tabelle stehen.",
+  "_hinweis": "Titel aus der Tabelle -> Qur'an-Stellen. 'n' = ganze Sure (mit Basmala), 'n:m' = einzelner Vers. fetch_quran.py holt Arabisch und Übersetzung und schreibt sie nach full_texts.json. 'einzelkarten' macht aus einem Tabelleneintrag je eine Karte pro Stelle. 'umschriftAusQuelle' zieht zusätzlich die Umschrift aus Tanzil en.transliteration — nötig dort, wo die Tabelle keine vollständige führt; ohne das Flag bleibt die Umschrift der Tabelle stehen. 'titelEn' ist der englische Kartentitel; ohne Angabe gilt der deutsche. 'tugend' / 'tugendEn' setzen eine Tugend vor den Übersetzungsnachweis, wo sie sonst nirgends stünde; der Hinweis aus der Tabelle landet bei diesen Zeilen nie auf der Karte.",
   "Āyat al-Kursī": {
-    "stellen": ["2:255"]
+    "stellen": [
+      "2:255"
+    ]
   },
   "Die drei Quls (al-Ikhlāṣ, al-Falaq, an-Nās)": {
     "umschriftAusQuelle": true,
     "einzelkarten": [
-      { "stelle": "112", "titel": "Sure al-Ikhlāṣ" },
-      { "stelle": "113", "titel": "Sure al-Falaq" },
-      { "stelle": "114", "titel": "Sure an-Nās" }
+      {
+        "stelle": "112",
+        "titel": "Sure al-Ikhlāṣ",
+        "titelEn": "Surah al-Ikhlāṣ"
+      },
+      {
+        "stelle": "113",
+        "titel": "Sure al-Falaq",
+        "titelEn": "Surah al-Falaq"
+      },
+      {
+        "stelle": "114",
+        "titel": "Sure an-Nās",
+        "titelEn": "Surah an-Nās"
+      }
+    ]
+  },
+  "Die letzten zwei Verse der Sure al-Baqara": {
+    "umschriftAusQuelle": true,
+    "stellen": [
+      "2:285",
+      "2:286"
     ]
   }
 }

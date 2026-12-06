@@ -1,0 +1,83 @@
+{
+  "_hinweis": "Der Hadith, der einen Eintrag belegt, in Worten. Schlüssel ist der Titel aus der Tabelle, dieselben Schlüssel wie in hadith_refs.json. Gesetzt von Hand nach dem arabischen Wortlaut in hadith_texts.json, gekürzt um den Isnād und um die Formel selbst, die ja schon auf der Karte steht; wo sie gekürzt ist, steht ein Auslassungszeichen. Nichts hier steht ohne arabische Vorlage daneben: import_azkar.py bricht ab, wenn ein Beleg ohne Wortlaut oder ein Wortlaut ohne Beleg dasteht.",
+  "Die drei Quls (al-Ikhlāṣ, al-Falaq, an-Nās)": {
+    "de": "ʿAbdullāh ibn Khubayb berichtete: Der Prophet ﷺ sagte zu mir: „Sprich: Qul huwa llāhu aḥad und die beiden Schutzsuren, je dreimal am Abend und am Morgen; sie genügen dir gegen alles.“",
+    "en": "ʿAbdullāh ibn Khubayb reported: The Prophet ﷺ said to me: \"Recite Qul huwa llāhu aḥad and the two sūras of refuge, three times each in the evening and in the morning; they will suffice you against everything.\""
+  },
+  "Sayyid al-Istighfār (Bestes Bitten um Vergebung)": {
+    "de": "Shaddād ibn Aus berichtete: Der Prophet ﷺ sagte: „Das beste Bitten um Vergebung ist, dass du sprichst: ‚Allāhumma anta rabbī …‘ Wer es am Tag mit fester Überzeugung spricht und noch am selben Tag stirbt, gehört zu den Leuten des Paradieses; und wer es in der Nacht mit fester Überzeugung spricht und vor dem Morgen stirbt, gehört zu den Leuten des Paradieses.“",
+    "en": "Shaddād ibn Aws reported: The Prophet ﷺ said: \"The best way of asking forgiveness is to say: 'Allāhumma anta rabbī …' Whoever says it during the day with firm conviction and dies that same day is among the people of Paradise; and whoever says it at night with firm conviction and dies before morning is among the people of Paradise.\""
+  },
+  "Aṣbaḥnā wa aṣbaḥal-mulku lillāh": {
+    "de": "ʿAbdullāh ibn Masʿūd berichtete: Wenn der Prophet ﷺ in den Abend kam, sprach er: „Amsaynā wa amsal-mulku lillāh …“, und wenn er in den Morgen kam, sprach er dasselbe mit „Aṣbaḥnā wa aṣbaḥal-mulku lillāh“.",
+    "en": "ʿAbdullāh ibn Masʿūd reported: When the Prophet ﷺ reached the evening he would say: \"Amsaynā wa amsal-mulku lillāh …\", and when he reached the morning he would say the same with \"Aṣbaḥnā wa aṣbaḥal-mulku lillāh\"."
+  },
+  "Amsaynā wa amsal-mulku lillāh": {
+    "de": "ʿAbdullāh ibn Masʿūd berichtete: Wenn der Prophet ﷺ in den Abend kam, sprach er: „Amsaynā wa amsal-mulku lillāh …“, und wenn er in den Morgen kam, sprach er dasselbe mit „Aṣbaḥnā wa aṣbaḥal-mulku lillāh“.",
+    "en": "ʿAbdullāh ibn Masʿūd reported: When the Prophet ﷺ reached the evening he would say: \"Amsaynā wa amsal-mulku lillāh …\", and when he reached the morning he would say the same with \"Aṣbaḥnā wa aṣbaḥal-mulku lillāh\"."
+  },
+  "Subḥānallāhi wa bi-ḥamdih": {
+    "de": "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer am Morgen und am Abend hundertmal ‚Subḥānallāhi wa bi-ḥamdih‘ spricht, mit dem kommt am Tag der Auferstehung niemand mit etwas Besserem, als er gebracht hat, außer wer dasselbe gesagt hat oder mehr.“",
+    "en": "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says in the morning and in the evening a hundred times 'Subḥānallāhi wa bi-ḥamdih', no one will come on the Day of Resurrection with anything better than what he brings, except one who said the same or more.\""
+  },
+  "Aʿūdhu bi-kalimātillāh (nur abends)": {
+    "de": "Abū Huraira berichtete: Ein Mann wurde von einem Skorpion gestochen und fand die ganze Nacht keinen Schlaf. Als man es dem Propheten ﷺ erzählte, sagte er: „Hätte er am Abend gesagt: ‚Aʿūdhu bi-kalimātillāhit-tāmmāti min sharri mā khalaq‘, hätte ihm der Stich bis zum Morgen nicht geschadet.“",
+    "en": "Abū Hurayra reported: A man was stung by a scorpion and did not sleep all night. When the Prophet ﷺ was told, he said: \"Had he said in the evening: 'Aʿūdhu bi-kalimātillāhit-tāmmāti min sharri mā khalaq', the sting would not have harmed him until morning.\""
+  },
+  "Subḥānallāhi ʿadada khalqih (nur morgens)": {
+    "de": "Ǧuwayriya berichtete: Der Prophet ﷺ ging am frühen Morgen fort, als sie an ihrem Gebetsplatz saß, und kam am Vormittag zurück, als sie noch immer dort saß. Er sagte: „Ich habe nach dir vier Worte dreimal gesagt; wöge man sie gegen alles auf, was du seit dem Morgen gesagt hast, wögen sie schwerer: ‚Subḥānallāhi wa bi-ḥamdihi ʿadada khalqih …‘“",
+    "en": "Juwayriya reported: The Prophet ﷺ left early in the morning while she was sitting at her place of prayer, and came back in the forenoon while she was still sitting there. He said: \"Since I left you I have said four words three times; weighed against everything you have said since the morning, they would outweigh it: 'Subḥānallāhi wa bi-ḥamdihi ʿadada khalqih …'\""
+  },
+  "Bitte um Wohlergehen (al-ʿĀfiya)": {
+    "de": "ʿAbdullāh ibn ʿUmar berichtete: Der Prophet ﷺ ließ diese Bittworte morgens und abends nie aus: „Allāhumma innī asʾaluka l-ʿāfiyata fid-dunyā wal-āḫira …“",
+    "en": "ʿAbdullāh ibn ʿUmar reported: The Prophet ﷺ never omitted these words in the morning and in the evening: \"Allāhumma innī asʾaluka l-ʿāfiyata fid-dunyā wal-āḫira …\""
+  },
+  "Schutz vor dem Übel der eigenen Seele": {
+    "de": "Abū Huraira berichtete: Abū Bakr aṣ-Ṣiddīq sagte: „Gesandter Allahs, trag mir Worte auf, die ich morgens und abends spreche.“ Er sagte: „Sprich: ‚Allāhumma fāṭira s-samāwāti wal-arḍ …‘“, und fügte hinzu: „Sprich sie morgens, abends und wenn du dich schlafen legst.“",
+    "en": "Abū Hurayra reported: Abū Bakr aṣ-Ṣiddīq said: \"Messenger of Allah, teach me words to say in the morning and in the evening.\" He said: \"Say: 'Allāhumma fāṭira s-samāwāti wal-arḍ …'\", and he added: \"Say them in the morning, in the evening, and when you lie down to sleep.\""
+  },
+  "Bika aṣbaḥnā": {
+    "de": "Abū Huraira berichtete: Am Morgen sprach der Prophet ﷺ: „Allāhumma bika aṣbaḥnā wa bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr“, und am Abend: „Allāhumma bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr.“",
+    "en": "Abū Hurayra reported: In the morning the Prophet ﷺ would say: \"Allāhumma bika aṣbaḥnā wa bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr\", and in the evening: \"Allāhumma bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr.\""
+  },
+  "Bismillāhilladhī lā yaḍurru": {
+    "de": "ʿUthmān ibn ʿAffān berichtete: Ich hörte den Propheten ﷺ sagen: „Wer am Abend dreimal spricht: ‚Bismillāhilladhī lā yaḍurru maʿa smihi shayʾun fil-arḍi wa lā fis-samāʾi wa huwa s-samīʿu l-ʿalīm‘, den trifft bis zum Morgen kein plötzliches Unheil; und wer es am Morgen spricht, den trifft bis zum Abend kein plötzliches Unheil.“",
+    "en": "ʿUthmān ibn ʿAffān reported: I heard the Prophet ﷺ say: \"Whoever says three times in the evening: 'Bismillāhilladhī lā yaḍurru maʿa smihi shayʾun fil-arḍi wa lā fis-samāʾi wa huwa s-samīʿu l-ʿalīm', no sudden affliction will strike him until morning; and whoever says it in the morning, none will strike him until evening.\""
+  },
+  "Die letzten zwei Verse der Sure al-Baqara": {
+    "de": "Abū Masʿūd berichtete: Der Prophet ﷺ sagte: „Wer die beiden Verse vom Ende der Sure al-Baqara in der Nacht liest, dem genügen sie.“",
+    "en": "Abū Masʿūd reported: The Prophet ﷺ said: \"Whoever recites the last two verses of Sūrat al-Baqara at night, they will suffice him.\""
+  },
+  "Tasbīḥ": {
+    "de": "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer nach jedem Gebet dreiunddreißigmal ‚Subḥānallāh‘, dreiunddreißigmal ‚Al-ḥamdu lillāh‘ und dreiunddreißigmal ‚Allāhu akbar‘ spricht, das sind neunundneunzig, und als Hundertstes sagt: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem werden seine Sünden vergeben, auch wenn sie wie der Schaum des Meeres wären.“",
+    "en": "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says after every prayer thirty-three times 'Subḥānallāh', thirty-three times 'Al-ḥamdu lillāh' and thirty-three times 'Allāhu akbar', that is ninety-nine, and says as the hundredth: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', his sins are forgiven him, even if they were like the foam of the sea.\""
+  },
+  "Lā ilāha illallāhu waḥdahū (Tahlīl)": {
+    "de": "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer an einem Tag hundertmal spricht: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem wird es angerechnet, als hätte er zehn Sklaven freigelassen; ihm werden hundert gute Taten aufgeschrieben und hundert schlechte getilgt, und er ist an diesem Tag bis zum Abend vor dem Satan geschützt. Niemand bringt etwas Besseres als er, außer wer mehr spricht als das.“",
+    "en": "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says a hundred times in one day: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', it is counted for him as freeing ten slaves; a hundred good deeds are written for him and a hundred bad ones wiped out, and that day he is guarded from Satan until evening. No one brings anything better than he does, except one who says more than that.\""
+  },
+  "Die vier liebsten Worte": {
+    "de": "Samura ibn Ǧundub berichtete: Der Prophet ﷺ sagte: „Die Allah liebsten Worte sind vier: Subḥānallāh, al-ḥamdu lillāh, lā ilāha illallāh und Allāhu akbar. Es schadet dir nicht, mit welchem von ihnen du beginnst.“",
+    "en": "Samura ibn Jundub reported: The Prophet ﷺ said: \"The words dearest to Allah are four: Subḥānallāh, al-ḥamdu lillāh, lā ilāha illallāh and Allāhu akbar. It does no harm which of them you begin with.\""
+  },
+  "Zwei leichte Worte, schwer auf der Waage": {
+    "de": "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Zwei Worte, leicht auf der Zunge, schwer auf der Waage und dem Allerbarmer lieb: ‚Subḥānallāhi wa bi-ḥamdih, subḥānallāhil-ʿaẓīm.‘“",
+    "en": "Abū Hurayra reported: The Prophet ﷺ said: \"Two words light on the tongue, heavy on the scale and beloved to the Most Merciful: 'Subḥānallāhi wa bi-ḥamdih, subḥānallāhil-ʿaẓīm.'\""
+  },
+  "Lā ḥawla wa lā quwwata illā billāh": {
+    "de": "Abū Mūsā al-Ashʿarī berichtete: Wir waren mit dem Propheten ﷺ auf einer Reise. Er sagte zu mir: „ʿAbdallāh ibn Qais, sprich: ‚Lā ḥawla wa lā quwwata illā billāh‘, denn es ist ein Schatz aus den Schätzen des Paradieses.“",
+    "en": "Abū Mūsā al-Ashʿarī reported: We were with the Prophet ﷺ on a journey. He said to me: \"ʿAbdallāh ibn Qays, say: 'Lā ḥawla wa lā quwwata illā billāh', for it is a treasure from the treasures of Paradise.\""
+  },
+  "Istighfār": {
+    "de": "Abū Huraira berichtete: Ich hörte den Gesandten Allahs ﷺ sagen: „Bei Allah, ich bitte Allah um Vergebung und kehre reuig zu Ihm um mehr als siebzigmal am Tag.“ Bei Muslim überliefert Ibn ʿUmar seine Worte: „Ihr Menschen, kehrt reuig zu Allah um, denn ich kehre an einem Tag hundertmal reuig zu Ihm um.“",
+    "en": "Abū Hurayra reported: I heard the Messenger of Allah ﷺ say: \"By Allah, I ask Allah for forgiveness and turn to Him in repentance more than seventy times a day.\" In Muslim, Ibn ʿUmar reports his words: \"O people, turn to Allah in repentance, for I turn to Him a hundred times a day.\""
+  },
+  "Taḥmīd": {
+    "de": "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer nach jedem Gebet dreiunddreißigmal ‚Subḥānallāh‘, dreiunddreißigmal ‚Al-ḥamdu lillāh‘ und dreiunddreißigmal ‚Allāhu akbar‘ spricht, das sind neunundneunzig, und als Hundertstes sagt: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem werden seine Sünden vergeben, auch wenn sie wie der Schaum des Meeres wären.“",
+    "en": "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says after every prayer thirty-three times 'Subḥānallāh', thirty-three times 'Al-ḥamdu lillāh' and thirty-three times 'Allāhu akbar', that is ninety-nine, and says as the hundredth: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', his sins are forgiven him, even if they were like the foam of the sea.\""
+  },
+  "Takbīr": {
+    "de": "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer nach jedem Gebet dreiunddreißigmal ‚Subḥānallāh‘, dreiunddreißigmal ‚Al-ḥamdu lillāh‘ und dreiunddreißigmal ‚Allāhu akbar‘ spricht, das sind neunundneunzig, und als Hundertstes sagt: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem werden seine Sünden vergeben, auch wenn sie wie der Schaum des Meeres wären.“",
+    "en": "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says after every prayer thirty-three times 'Subḥānallāh', thirty-three times 'Al-ḥamdu lillāh' and thirty-three times 'Allāhu akbar', that is ninety-nine, and says as the hundredth: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', his sins are forgiven him, even if they were like the foam of the sea.\""
+  }
+}

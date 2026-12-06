@@ -167,6 +167,16 @@
     },
     "entryCount": "{{value}} Azkar",
     "openCounter": "{{title}} zählen",
+    "details": {
+      "show": "Quelle zu {{title}} anzeigen",
+      "hide": "Quelle zu {{title}} ausblenden",
+      "tip": "Quelle anzeigen",
+      "tipHide": "Quelle ausblenden",
+      "when": "Zeitpunkt",
+      "source": "Quelle",
+      "grading": "Einstufung",
+      "note": "Hinweis"
+    },
     "counter": {
       "reset": "Zurücksetzen",
       "close": "Schließen",
@@ -174,7 +184,8 @@
       "progress": "{{current}} von {{target}}",
       "tapToCount": "Tippe zum Zählen",
       "done": "Fertig · Alhamdulillah"
-    }
+    },
+    "translationCredit": "Übersetzungen: Qur'an nach Bubenheim & Elyas. Bittgebete nach Hisn al-Muslim von Saʿīd al-Qaḥṭānī."
   },
   "submit": {
     "spot": {

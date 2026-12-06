@@ -1,0 +1,48 @@
+{
+  "_hinweis": "Karten, deren Titel in der Tabelle nur der Anfang der Umschrift war und damit dieselbe Zeile doppelt zeigte. Hier steht stattdessen ein kurzer deutscher Titel. Schluessel ist der Titel der fertigen Karte, bei Abendvarianten also die Form aus evening_variants.json. Echte Namen wie 'Ayat al-Kursi', 'Sure al-Ikhlas' oder 'Tasbih' gehoeren nicht hierher, die bleiben wie sie sind.",
+  "_herkunft": {
+    "art": "Redaktionelle Ueberschriften, keine Uebersetzung. Sie beschreiben, worum es auf der Karte geht, und stehen in keiner Ausgabe.",
+    "warum": "Hisn al-Muslim betitelt das Kapitel ('Remembrance in the morning and evening'), nicht die einzelnen Bittgebete. Darum fuehrt en_translations.json bei genau diesen Eintraegen als title nur die Umschrift: es gab nichts zu uebersetzen.",
+    "warum_nicht_zitiert": "Ein woertlicher Satzanfang scheidet aus, weil diese Duas mit derselben Formel beginnen. 'Bika asbahna' und 'Bika amsayna' ergaeben beide 'O Allah', 'Subhanallahi wa bi-hamdih' und 'Subhanallahi adada khalqih' beide 'Gepriesen sei Allah und gelobt sei Er'. Eine Ueberschrift muss unterscheiden.",
+    "geprueft": "Jeder Titel wurde gegen den arabischen Text und die Bedeutung der Karte gelesen. Stand 06.12.2026, von der Nutzerin so bestaetigt.",
+    "abgrenzung": "Nur die Ueberschrift ist redaktionell. ar, de, en und note bleiben an ihre Ausgaben gebunden, siehe en_translations.json und full_texts.json."
+  },
+  "titel": {
+    "Aṣbaḥnā wa aṣbaḥal-mulku lillāh": {
+      "de": "Um das Gute des Tages bitten",
+      "en": "Asking for the good of the day"
+    },
+    "Amsaynā wa amsal-mulku lillāh": {
+      "de": "Um das Gute der Nacht bitten",
+      "en": "Asking for the good of the night"
+    },
+    "Subḥānallāhi wa bi-ḥamdih": {
+      "de": "Preis und Lob Allahs",
+      "en": "Glory and praise to Allah"
+    },
+    "Subḥānallāhi ʿadada khalqih": {
+      "de": "Lobpreis nach der Zahl Seiner Geschöpfe",
+      "en": "Glorification by the number of His creation"
+    },
+    "Bika aṣbaḥnā": {
+      "de": "Durch Dich treten wir in den Morgen",
+      "en": "By You we enter the morning"
+    },
+    "Bika amsaynā": {
+      "de": "Durch Dich treten wir in den Abend",
+      "en": "By You we enter the evening"
+    },
+    "Bismillāhilladhī lā yaḍurru": {
+      "de": "Schutz im Namen Allahs",
+      "en": "Protection in the name of Allah"
+    },
+    "Aʿūdhu bi-kalimātillāh": {
+      "de": "Zuflucht in den Worten Allahs",
+      "en": "Refuge in the words of Allah"
+    },
+    "Lā ḥawla wa lā quwwata illā billāh": {
+      "de": "Keine Kraft außer bei Allah",
+      "en": "No power except with Allah"
+    }
+  }
+}

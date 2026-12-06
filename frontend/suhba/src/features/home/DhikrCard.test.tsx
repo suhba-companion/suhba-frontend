@@ -44,6 +44,28 @@ describe('DhikrCard', () => {
     expect(screen.getByText('Gepriesen sei Allah')).toBeInTheDocument()
   })
 
+  it('shows the hadith only after the info button', async () => {
+    const withHadith = {
+      ...MOCK_DHIKR,
+      hadith: 'Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer nach jedem Gebet …“',
+    }
+    renderCard({ current: withHadith })
+    expect(screen.queryByText(/Abū Huraira berichtete/)).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: /Quelle zu Tasbīḥ anzeigen/ }))
+
+    expect(screen.getByText(/Abū Huraira berichtete/)).toBeInTheDocument()
+    expect(screen.getByText('Sahih')).toBeInTheDocument()
+  })
+
+  it('carries the info button even without a hadith', async () => {
+    renderCard()
+
+    await userEvent.click(screen.getByRole('button', { name: /Quelle zu Tasbīḥ anzeigen/ }))
+
+    expect(screen.getByText(/Muslim 597/)).toBeInTheDocument()
+  })
+
   it('renders count badge', () => {
     renderCard()
     expect(screen.getByText('33×')).toBeInTheDocument()

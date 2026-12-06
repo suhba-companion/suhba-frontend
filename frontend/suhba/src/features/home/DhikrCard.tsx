@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight } from '@phosphor-icons/react'
-import { TasbihCounterIcon, Tooltip } from '@components'
-import { AzkarCounterModal } from '@features/azkar'
+import { InfoToggleButton, TasbihCounterIcon, Tooltip } from '@components'
+import { AzkarCounterModal, DhikrDetails, localizeDhikr } from '@features/azkar'
 import type { Dhikr } from '../../types'
+
+// Zähl-Knopf und Info-Knopf stehen nebeneinander und tragen deshalb dieselbe Größe.
+const ICON_SIZE = 22
 
 interface DhikrCardProps {
   current: Dhikr
@@ -14,8 +17,11 @@ interface DhikrCardProps {
 }
 
 export function DhikrCard({ current, total, index, onNext, onGoTo }: DhikrCardProps): JSX.Element {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [counting, setCounting] = useState(false)
+  const [showDetails, setShowDetails] = useState(false)
+  const detailsId = useId()
+  const text = localizeDhikr(current, i18n.language)
 
   return (
     <>
@@ -46,9 +52,11 @@ export function DhikrCard({ current, total, index, onNext, onGoTo }: DhikrCardPr
           {current.ar}
         </p>
         <p className="text-sm italic text-cream-card/80 mb-1">{current.latin}</p>
-        <p className="text-sm text-cream-card/70 mb-4">{current.de}</p>
+        <p className="text-sm text-cream-card/70 mb-4">{text.text}</p>
 
-        <div className="flex items-center justify-between">
+        {showDetails && <DhikrDetails id={detailsId} dhikr={current} tone="hero" />}
+
+        <div className="relative flex items-center justify-between">
           <div className="flex items-center gap-2" role="group" aria-label={t('dhikr.navGroup')}>
             {Array.from({ length: total }).map((_, i) => (
               <button
@@ -67,6 +75,18 @@ export function DhikrCard({ current, total, index, onNext, onGoTo }: DhikrCardPr
             ))}
           </div>
           <div className="flex items-center gap-3">
+            <Tooltip label={t(showDetails ? 'azkar.details.tipHide' : 'azkar.details.tip')} align="end">
+              <InfoToggleButton
+                expanded={showDetails}
+                onToggle={() => setShowDetails((open) => !open)}
+                controls={detailsId}
+                label={t(showDetails ? 'azkar.details.hide' : 'azkar.details.show', {
+                  title: text.title,
+                })}
+                size={ICON_SIZE}
+                className={showDetails ? 'text-cream-card' : 'text-cream-card/80 hover:text-cream-card'}
+              />
+            </Tooltip>
             <Tooltip label={t('azkar.counter.tapToCount')} align="end">
               <button
                 type="button"
@@ -74,7 +94,7 @@ export function DhikrCard({ current, total, index, onNext, onGoTo }: DhikrCardPr
                 aria-label={t('dhikr.openCounter')}
                 className="text-cream-card/80 hover:text-cream-card active:scale-95 transition"
               >
-                <TasbihCounterIcon size={22} />
+                <TasbihCounterIcon size={ICON_SIZE} />
               </button>
             </Tooltip>
             <button

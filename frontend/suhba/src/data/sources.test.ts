@@ -7,7 +7,12 @@ import type { Dhikr } from '../types'
 // Quelle, und der Text steht entweder im Qur'an oder in einem sahih Hadith. Hasan
 // reicht nicht, auch nicht als "Hasan / Sahih". Was hier durchfällt, darf niemand
 // zu lesen bekommen.
-const TRUSTED_GRADING = /^(Qur'an|Sahih)/
+// Der Beleg sitzt in der Quelle, nicht in der Einstufung: ein Qur'an-Vers trägt
+// gar keine Einstufung mehr, und wo eine steht, gehört sie zu einem Hadith.
+const QURAN_SOURCE = /^Qur'an/
+const SAHIH_GRADING = /^Sahih/
+const trusted = (e: Dhikr): boolean =>
+  QURAN_SOURCE.test(e.source) || (e.grading !== undefined && SAHIH_GRADING.test(e.grading))
 // Ein Eintrag ohne arabische Schrift wäre eine Karte, die in der Amiri-Zeile einen
 // deutschen Satz zeigt.
 const ARABIC = /[؀-ۿ]/
@@ -23,7 +28,9 @@ const COLLECTIONS: Array<[string, Dhikr[]]> = [
 // ("100x am Tag", "jederzeit", "nach jedem Pflichtgebet"), steht in der
 // Dhikr-Liste, und zwar dort allein, statt zusätzlich morgens und abends.
 const MORNING = /morgens|Sonnenaufgang|Fajr/
-const EVENING = /abends|Sonnenuntergang/
+// Die Nacht beginnt mit dem Maghrib: was die Quelle an die Nacht bindet, liest man
+// am Abend, etwa die letzten zwei Verse der Sure al-Baqara.
+const EVENING = /abends|Sonnenuntergang|in der Nacht/
 
 describe.each(COLLECTIONS)('%s', (_name, entries) => {
   it('has entries', () => {
@@ -38,9 +45,17 @@ describe.each(COLLECTIONS)('%s', (_name, entries) => {
     expect(entries.filter((e) => e.source.trim() === '').map((e) => e.title)).toEqual([])
   })
 
-  it('carries a trusted grading on every entry', () => {
-    const untrusted = entries.filter((e) => !TRUSTED_GRADING.test(e.grading))
-    expect(untrusted.map((e) => `${e.title}: ${e.grading}`)).toEqual([])
+  it('rests on the Qur\'an or a sahih hadith, never on hasan alone', () => {
+    const untrusted = entries.filter((e) => !trusted(e))
+    expect(untrusted.map((e) => `${e.title}: ${e.source} / ${e.grading}`)).toEqual([])
+  })
+
+  // Eine Einstufung ist eine Hadith-Kategorie. Steht sie auf einer Karte, deren
+  // Text aus dem Qur'an kommt, betrifft sie die Tugend oder die Überlieferung,
+  // nie den Vers selbst — und "Qur'an" als Einstufung ergibt gar keinen Sinn.
+  it('never grades the Qur\'an itself', () => {
+    const graded = entries.filter((e) => e.grading !== undefined && /Qur'an/.test(e.grading))
+    expect(graded.map((e) => `${e.title}: ${e.grading}`)).toEqual([])
   })
 
   it('shows real Arabic, not a placeholder', () => {
@@ -63,6 +78,25 @@ describe.each(COLLECTIONS)('%s', (_name, entries) => {
       }),
     )
     expect(repeated.map((e) => e.title)).toEqual([])
+  })
+
+  // Dieselbe Formel zweimal in einer Liste sieht aus wie ein Anzeigefehler, auch
+  // wenn zwei Hadithe sie an zwei Anlässe binden. Dann gehört sie auf eine Karte,
+  // die beide nennt.
+  it('shows the same formula only once', () => {
+    const seen = new Map<string, number>()
+    entries.forEach((e) => seen.set(e.ar, (seen.get(e.ar) ?? 0) + 1))
+    const twice = entries.filter((e) => (seen.get(e.ar) ?? 0) > 1)
+    expect(twice.map((e) => e.title)).toEqual([])
+  })
+
+  // Der Hinweis stand einmal für das, was jetzt der Hadith sagt. Beides zusammen
+  // hieße: dieselbe Auskunft zweimal untereinander. Neben dem Hadith bleibt nur
+  // stehen, wessen Übersetzung auf der Karte zu lesen ist.
+  it('keeps a note beside the hadith only for the translation credit', () => {
+    const both = entries.filter((e) => e.hadith !== undefined && e.note !== undefined)
+    const other = both.filter((e) => !/^(Übersetzung|Translation)/.test(e.note ?? ''))
+    expect(other.map((e) => `${e.title}: ${e.note}`)).toEqual([])
   })
 
   it('leaves no morning/evening variant hint in the text', () => {

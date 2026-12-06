@@ -126,7 +126,8 @@ Purpose: Daily spiritual practice
 - US-4.3 As a user, I want three collections as cards — Sabah, Masa', Dhikr — and tapping one shows its list.
 - US-4.4 As a user, I want a Dhikr collection of short countable formulas so the tasbih counter has something to count.
 - US-4.5 As a user, I want the evening list worded for the evening (أَمْسَيْنَا), never the morning form with a parenthetical.
-- US-4.6 As a user, I want the occasion, the source and its grading on each card so I can trust and look up what I am reciting.
+- US-4.6 As a user, I want an ℹ button in the bottom right of each card that expands the source and its grading, so I can trust and look up what I am reciting without the card drowning in small print.
+- US-4.7 As a user, I want the hadith behind an entry written out in that panel, not just a number, so I can read what the Prophet ﷺ actually said about it.
 
 **Belegregel (hart):** Nur was wörtlich im Qur'an steht oder in einem sahih Hadith
 überliefert ist. Hasan reicht nicht, auch nicht als "Hasan / Sahih". Der Importer
@@ -138,8 +139,29 @@ darauf, dass kein Redaktionsvermerk aus der Tabelle auf einer Karte landet.
 - Drei Karten als Tablist: Sabah und Masa' nebeneinander, Dhikr in voller Breite darunter
 - Verteilung: Sabah und Masa' führen nur, was die Quelle an diese Tageszeit bindet.
   Was an keine gebunden ist ("100x am Tag", "jederzeit", "nach jedem Pflichtgebet"),
-  steht allein in der Dhikr-Liste, nicht zusätzlich morgens und abends
-- Karten: Anlass, Zeitpunkt, Arabisch RTL (Amiri), Umschrift (Georgia kursiv), Deutsch, Quellzeile
+  steht allein in der Dhikr-Liste, nicht zusätzlich morgens und abends. Die Nacht
+  beginnt mit dem Maghrib: was "in der Nacht" belegt ist, steht im Abend
+  (`masa_extra.json`)
+- Dieselbe Formel steht nie zweimal in einer Liste. Binden zwei Hadithe sie an zwei
+  Anlässe, zieht `dhikr_selection.json` beide Zeilen auf eine Karte zusammen, die
+  beide Anlässe und beide Quellen nennt; Importer und `sources.test.ts` brechen ab,
+  wenn doch zwei Karten mit gleichem Wortlaut entstehen
+- Karten: Anlass, Arabisch RTL (Amiri), Umschrift (Georgia kursiv), Deutsch. Quelle,
+  Einstufung und Hinweis stehen nicht auf der Karte, sondern im Panel, das der ℹ-Knopf
+  unten rechts aufklappt (`DhikrDetails`): auf der Azkar-Karte und auf der Dhikr-Karte
+  der Startseite dasselbe Panel, nur in einem anderen Farbton
+- Unter QUELLE steht der Hadith ausformuliert, die Fundstelle darunter. Wo der Hadith
+  steht, fällt der Hinweis der Tabelle weg; daneben bleibt allein der Übersetzungsnachweis
+- Den ℹ-Knopf trägt jede Karte, auch die ohne Hadith: ein Knopf, der mal da ist und mal
+  nicht, irritiert mehr als ein kurzes Panel
+- Die Einstufung steht nur im Panel, wenn sie mehr sagt als die Fundstelle. Beginnt die
+  Quelle schon mit ihr ("Qur'an 2:255" neben "Qur'an"), fällt die Zeile weg; "Qur'an /
+  Tugend hasan" neben "Qur'an 112" bleibt
+- Der Zeitpunkt steht nirgends als eigene Zeile: wie oft sagt das Zähl-Badge, morgens
+  oder abends sagt die Sammlung
+- Der Hinweis der Tabelle gehört dem Lesenden, nicht der Redaktion. Bei den
+  Qur'an-Zeilen ist er an die Redaktion gerichtet und fällt weg; was dort auf die Karte
+  soll, steht als `tugend` in `quran_refs.json`
 - Zähler: eigener Tasbih-Icon-Button auf der Karte — die Karte selbst ist nie klickbar
 - `count` "∞" heißt: an keine Zahl gebunden, der Zähler nimmt 33 als Vorgabe
 - Daten: generiertes TypeScript in `src/data/` aus `scripts/azkar-import/` — keine API
@@ -214,6 +236,7 @@ interface Dhikr {
   source: string;       // "al-Bukhārī 6306" oder "Qur'an 2:255"
   grading: string;      // nur "Qur'an…" oder "Sahih…" — hasan wird nicht aufgenommen
   note?: string;        // Tugend oder Hinweis zur Ausführung
+  hadith?: string;      // der belegende Hadith in Worten, nach dem arabischen Original
 }
 
 interface PrayerSpot {
@@ -282,6 +305,10 @@ GET /masjid/{id}/iqamah
 
 ### Static Data
 - `src/data/azkarSabah.ts`, `azkarMasa.ts`, `dhikr.ts` — generiert aus der Azkar-Tabelle
+- Hadith-Wortlaut: `scripts/azkar-import/hadith_refs.json` nennt Sammlung und Nummer,
+  `fetch_hadith.py` holt den arabischen Text dazu nach `hadith_texts.json` und prüft ihn
+  gegen eine Wortfolge, `hadith_wortlaut.json` trägt die deutsche und englische Fassung.
+  Kein Wortlaut ohne Beleg und kein Beleg ohne Wortlaut, sonst bricht der Import ab
 
 ### Suhba Backend — Custom Data
 Spring Boot API at `VITE_API_BASE_URL`, routes under `/api/v1` (admin under `/api/admin`).

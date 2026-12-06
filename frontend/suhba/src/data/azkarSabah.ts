@@ -12,9 +12,12 @@ export const AZKAR_SABAH: Dhikr[] = [
     de: "Allah - es gibt keinen Gott außer Ihm, dem Lebendigen und Beständigen. Ihn überkommt weder Schlummer noch Schlaf. Ihm gehört (alles), was in den Himmeln und was auf der Erde ist. Wer ist es denn, der bei Ihm Fürsprache einlegen könnte - außer mit Seiner Erlaubnis? Er weiß, was vor ihnen und was hinter ihnen liegt, sie aber umfassen nichts von Seinem Wissen - außer, was Er will. Sein Thronschemel umfaßt die Himmel und die Erde, und ihre Behütung beschwert Ihn nicht. Er ist der Erhabene und Allgewaltige.",
     count: "1×",
     when: "1x morgens, 1x abends",
-    source: "Qur'an 2:255; Tugend morgens/abends: an-Nasāʾī (al-Kubrā), al-Ḥākim",
-    grading: "Qur'an",
-    note: "Übersetzung: Bubenheim & Elyas"
+    source: "Qur'an 2:255",
+    titleEn: "Āyat al-Kursī",
+    whenEn: "1x in the morning, 1x in the evening",
+    en: "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+    note: "Übersetzung: Bubenheim & Elyas",
+    noteEn: "Translation: Saheeh International"
   },
   {
     id: "sabah-2",
@@ -24,9 +27,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     de: "Im Namen Allahs, des Allerbarmers, des Barmherzigen.\nSag: Er ist Allah, ein Einer, Allah, der Überlegene. Er hat nicht gezeugt und ist nicht gezeugt worden, und niemand ist Ihm jemals gleich.",
     count: "3×",
     when: "je 3x morgens, 3x abends",
-    source: "Qur'an 112; Tugend morgens/abends: Abū Dāwūd 5082, at-Tirmidhī 3575",
-    grading: "Qur'an / Tugend hasan",
-    note: "Übersetzung: Bubenheim & Elyas · Umschrift: quran.com"
+    source: "Qur'an 112",
+    grading: "Tugend hasan",
+    hadith: "ʿAbdullāh ibn Khubayb berichtete: Der Prophet ﷺ sagte zu mir: „Sprich: Qul huwa llāhu aḥad und die beiden Schutzsuren, je dreimal am Abend und am Morgen; sie genügen dir gegen alles.“",
+    titleEn: "Surah al-Ikhlāṣ",
+    whenEn: "3x each in the morning and in the evening",
+    gradingEn: "virtue hasan",
+    hadithEn: "ʿAbdullāh ibn Khubayb reported: The Prophet ﷺ said to me: \"Recite Qul huwa llāhu aḥad and the two sūras of refuge, three times each in the evening and in the morning; they will suffice you against everything.\"",
+    en: "In the name of Allah, the Entirely Merciful, the Especially Merciful.\nSay, \"He is Allah, [who is] One, Allah, the Eternal Refuge. He neither begets nor is born, Nor is there to Him any equivalent.\"",
+    note: "Übersetzung: Bubenheim & Elyas · Umschrift: quran.com",
+    noteEn: "Translation: Saheeh International · Transliteration: quran.com"
   },
   {
     id: "sabah-3",
@@ -36,9 +46,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     de: "Im Namen Allahs, des Allerbarmers, des Barmherzigen.\nSag: Ich nehme Zuflucht beim Herrn des Tagesanbruchs vor dem Übel dessen, was Er erschaffen hat, und vor dem Übel der Dunkelheit, wenn sie zunimmt, und vor dem Übel der Knotenanbläserinnen und vor dem Übel eines (jeden) Neidenden, wenn er neidet.",
     count: "3×",
     when: "je 3x morgens, 3x abends",
-    source: "Qur'an 113; Tugend morgens/abends: Abū Dāwūd 5082, at-Tirmidhī 3575",
-    grading: "Qur'an / Tugend hasan",
-    note: "Übersetzung: Bubenheim & Elyas · Umschrift: quran.com"
+    source: "Qur'an 113",
+    grading: "Tugend hasan",
+    hadith: "ʿAbdullāh ibn Khubayb berichtete: Der Prophet ﷺ sagte zu mir: „Sprich: Qul huwa llāhu aḥad und die beiden Schutzsuren, je dreimal am Abend und am Morgen; sie genügen dir gegen alles.“",
+    titleEn: "Surah al-Falaq",
+    whenEn: "3x each in the morning and in the evening",
+    gradingEn: "virtue hasan",
+    hadithEn: "ʿAbdullāh ibn Khubayb reported: The Prophet ﷺ said to me: \"Recite Qul huwa llāhu aḥad and the two sūras of refuge, three times each in the evening and in the morning; they will suffice you against everything.\"",
+    en: "In the name of Allah, the Entirely Merciful, the Especially Merciful.\nSay, \"I seek refuge in the Lord of daybreak From the evil of that which He created And from the evil of darkness when it settles And from the evil of the blowers in knots And from the evil of an envier when he envies.\"",
+    note: "Übersetzung: Bubenheim & Elyas · Umschrift: quran.com",
+    noteEn: "Translation: Saheeh International · Transliteration: quran.com"
   },
   {
     id: "sabah-4",
@@ -48,9 +65,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     de: "Im Namen Allahs, des Allerbarmers, des Barmherzigen.\nSag: Ich nehme Zuflucht beim Herrn der Menschen, dem König der Menschen, dem Gott der Menschen, vor dem Übel des Einflüsterers, des Davonschleichers, der in die Brüste der Menschen einflüstert, von den Ginn und den Menschen.",
     count: "3×",
     when: "je 3x morgens, 3x abends",
-    source: "Qur'an 114; Tugend morgens/abends: Abū Dāwūd 5082, at-Tirmidhī 3575",
-    grading: "Qur'an / Tugend hasan",
-    note: "Übersetzung: Bubenheim & Elyas · Umschrift: quran.com"
+    source: "Qur'an 114",
+    grading: "Tugend hasan",
+    hadith: "ʿAbdullāh ibn Khubayb berichtete: Der Prophet ﷺ sagte zu mir: „Sprich: Qul huwa llāhu aḥad und die beiden Schutzsuren, je dreimal am Abend und am Morgen; sie genügen dir gegen alles.“",
+    titleEn: "Surah an-Nās",
+    whenEn: "3x each in the morning and in the evening",
+    gradingEn: "virtue hasan",
+    hadithEn: "ʿAbdullāh ibn Khubayb reported: The Prophet ﷺ said to me: \"Recite Qul huwa llāhu aḥad and the two sūras of refuge, three times each in the evening and in the morning; they will suffice you against everything.\"",
+    en: "In the name of Allah, the Entirely Merciful, the Especially Merciful.\nSay, \"I seek refuge in the Lord of mankind, The Sovereign of mankind. The God of mankind, From the evil of the retreating whisperer - Who whispers [evil] into the breasts of mankind - From among the jinn and mankind.\"",
+    note: "Übersetzung: Bubenheim & Elyas · Umschrift: quran.com",
+    noteEn: "Translation: Saheeh International · Transliteration: quran.com"
   },
   {
     id: "sabah-5",
@@ -62,11 +86,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "1x morgens, 1x abends",
     source: "al-Bukhārī 6306",
     grading: "Sahih",
-    note: "Wer es mit Überzeugung sagt und am selben Tag bzw. in derselben Nacht stirbt, gehört zu den Leuten des Paradieses."
+    hadith: "Shaddād ibn Aus berichtete: Der Prophet ﷺ sagte: „Das beste Bitten um Vergebung ist, dass du sprichst: ‚Allāhumma anta rabbī …‘ Wer es am Tag mit fester Überzeugung spricht und noch am selben Tag stirbt, gehört zu den Leuten des Paradieses; und wer es in der Nacht mit fester Überzeugung spricht und vor dem Morgen stirbt, gehört zu den Leuten des Paradieses.“",
+    titleEn: "Sayyid al-Istighfār (the best way of seeking forgiveness)",
+    en: "O Allah, You are my Lord, none has the right to be worshipped except You, You created me and I am Your servant and I abide to Your covenant and promise as best I can, I take refuge in You from the evil of which I have committed. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for verily none can forgive sin except You.",
+    whenEn: "1x in the morning, 1x in the evening",
+    gradingEn: "Sahih",
+    hadithEn: "Shaddād ibn Aws reported: The Prophet ﷺ said: \"The best way of asking forgiveness is to say: 'Allāhumma anta rabbī …' Whoever says it during the day with firm conviction and dies that same day is among the people of Paradise; and whoever says it at night with firm conviction and dies before morning is among the people of Paradise.\""
   },
   {
     id: "sabah-6",
-    title: "Aṣbaḥnā wa aṣbaḥal-mulku lillāh",
+    title: "Um das Gute des Tages bitten",
     ar: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
     latin: "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ʿalā kulli shay'in qadīr, rabbi as'aluka khayra mā fī hādhal-yawmi wa khayra mā baʿdah, wa aʿūdhu bika min sharri mā fī hādhal-yawmi wa sharri mā baʿdah, rabbi aʿūdhu bika minal-kasali wa sū'il-kibar, rabbi aʿūdhu bika min ʿadhābin fin-nāri wa ʿadhābin fil-qabr",
     de: "Wir sind in den Morgen eingetreten, und die ganze Herrschaft gehört Allah. Alles Lob gebührt Allah. Es gibt keinen Gott außer Allah allein, ohne Partner. Ihm gehört die Herrschaft und das Lob, und Er hat Macht über alle Dinge. Mein Herr, ich bitte Dich um das Gute dieses Tages und das Gute danach, und ich suche Zuflucht bei Dir vor dem Übel dieses Tages und dem Übel danach. Mein Herr, ich suche Zuflucht bei Dir vor Faulheit und den Beschwerden des Alters. Mein Herr, ich suche Zuflucht bei Dir vor der Strafe im Feuer und der Strafe im Grab.",
@@ -74,11 +103,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "1x morgens",
     source: "Muslim 2723",
     grading: "Sahih",
-    note: "Muslim 2723 überliefert die Abendform und hält ausdrücklich fest: „Und wenn er in den Morgen kam, sagte er dasselbe: Aṣbaḥnā wa aṣbaḥal-mulku lillāh.“"
+    hadith: "ʿAbdullāh ibn Masʿūd berichtete: Wenn der Prophet ﷺ in den Abend kam, sprach er: „Amsaynā wa amsal-mulku lillāh …“, und wenn er in den Morgen kam, sprach er dasselbe mit „Aṣbaḥnā wa aṣbaḥal-mulku lillāh“.",
+    titleEn: "Asking for the good of the day",
+    en: "We have reached the morning and at this very time unto Allah belongs all sovereignty, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without any partner, to Him belong all sovereignty and praise and He is over all things omnipotent. My Lord, I ask You for the good of this day and the good of what follows it and I take refuge in You from the evil of this day and the evil of what follows it. My Lord, I take refuge in You from laziness and senility. My Lord, I take refuge in You from torment in the Fire and punishment in the grave.",
+    whenEn: "1x in the morning",
+    gradingEn: "Sahih",
+    hadithEn: "ʿAbdullāh ibn Masʿūd reported: When the Prophet ﷺ reached the evening he would say: \"Amsaynā wa amsal-mulku lillāh …\", and when he reached the morning he would say the same with \"Aṣbaḥnā wa aṣbaḥal-mulku lillāh\"."
   },
   {
     id: "sabah-7",
-    title: "Subḥānallāhi wa bi-ḥamdih",
+    title: "Preis und Lob Allahs",
     ar: "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ",
     latin: "Subḥānallāhi wa bi-ḥamdih",
     de: "Gepriesen sei Allah und gelobt sei Er.",
@@ -86,11 +120,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "100x morgens, 100x abends",
     source: "Muslim 2692",
     grading: "Sahih",
-    note: "Muslim 2692: „Wer morgens und abends hundertmal sagt …, kommt am Tag der Auferstehung mit nichts Besserem, außer jemand sagt dasselbe oder mehr.“"
+    hadith: "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer am Morgen und am Abend hundertmal ‚Subḥānallāhi wa bi-ḥamdih‘ spricht, mit dem kommt am Tag der Auferstehung niemand mit etwas Besserem, als er gebracht hat, außer wer dasselbe gesagt hat oder mehr.“",
+    titleEn: "Glory and praise to Allah",
+    en: "How perfect Allah is and I praise Him.",
+    whenEn: "100x in the morning, 100x in the evening",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says in the morning and in the evening a hundred times 'Subḥānallāhi wa bi-ḥamdih', no one will come on the Day of Resurrection with anything better than what he brings, except one who said the same or more.\""
   },
   {
     id: "sabah-8",
-    title: "Subḥānallāhi ʿadada khalqih",
+    title: "Lobpreis nach der Zahl Seiner Geschöpfe",
     ar: "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
     latin: "Subḥānallāhi wa bi-ḥamdihī ʿadada khalqih, wa riḍā nafsih, wa zinata ʿarshih, wa midāda kalimātih",
     de: "Gepriesen sei Allah und gelobt sei Er, so viel wie die Zahl Seiner Geschöpfe, so viel wie Sein Wohlgefallen, so schwer wie Sein Thron und so viel wie die Tinte Seiner Worte.",
@@ -98,7 +137,12 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "3x morgens",
     source: "Muslim 2726",
     grading: "Sahih",
-    note: "Der Prophet ﷺ sagte zu Ǧuwayriya: Diese vier Worte, dreimal gesagt, wiegen schwerer als alles, was du seit dem Morgen gesagt hast."
+    hadith: "Ǧuwayriya berichtete: Der Prophet ﷺ ging am frühen Morgen fort, als sie an ihrem Gebetsplatz saß, und kam am Vormittag zurück, als sie noch immer dort saß. Er sagte: „Ich habe nach dir vier Worte dreimal gesagt; wöge man sie gegen alles auf, was du seit dem Morgen gesagt hast, wögen sie schwerer: ‚Subḥānallāhi wa bi-ḥamdihi ʿadada khalqih …‘“",
+    titleEn: "Glorification by the number of His creation",
+    en: "How perfect Allah is and I praise Him by the number of His creation and His pleasure, and by the weight of His throne, and the ink of His words.",
+    whenEn: "3x in the morning",
+    gradingEn: "Sahih",
+    hadithEn: "Juwayriya reported: The Prophet ﷺ left early in the morning while she was sitting at her place of prayer, and came back in the forenoon while she was still sitting there. He said: \"Since I left you I have said four words three times; weighed against everything you have said since the morning, they would outweigh it: 'Subḥānallāhi wa bi-ḥamdihi ʿadada khalqih …'\""
   },
   {
     id: "sabah-9",
@@ -110,7 +154,12 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "1x morgens, 1x abends",
     source: "Abū Dāwūd 5074",
     grading: "Sahih",
-    note: "Ibn ʿUmar: Der Prophet ﷺ ließ diese Bittworte morgens und abends nie aus. Wortlaut nach Abū Dāwūd 5074; Ibn Māǧa 3871 überliefert ihn leicht abweichend."
+    hadith: "ʿAbdullāh ibn ʿUmar berichtete: Der Prophet ﷺ ließ diese Bittworte morgens und abends nie aus: „Allāhumma innī asʾaluka l-ʿāfiyata fid-dunyā wal-āḫira …“",
+    titleEn: "Asking for well-being (al-ʿĀfiya)",
+    en: "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religious and worldly affairs, and my family and my wealth. O Allah, veil my weaknesses and set at ease my dismay. O Allah, preserve me from the front and from behind and on my right and on my left and from above, and I take refuge with You lest I be swallowed up by the earth.",
+    whenEn: "1x in the morning, 1x in the evening",
+    gradingEn: "Sahih",
+    hadithEn: "ʿAbdullāh ibn ʿUmar reported: The Prophet ﷺ never omitted these words in the morning and in the evening: \"Allāhumma innī asʾaluka l-ʿāfiyata fid-dunyā wal-āḫira …\""
   },
   {
     id: "sabah-10",
@@ -122,11 +171,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "1x morgens, 1x abends, vor dem Schlafen",
     source: "Abū Dāwūd 5067",
     grading: "Sahih",
-    note: "Abū Bakr bat den Propheten ﷺ um Worte für Morgen und Abend; er wies ihn an, sie morgens, abends und beim Zubettgehen zu sagen."
+    hadith: "Abū Huraira berichtete: Abū Bakr aṣ-Ṣiddīq sagte: „Gesandter Allahs, trag mir Worte auf, die ich morgens und abends spreche.“ Er sagte: „Sprich: ‚Allāhumma fāṭira s-samāwāti wal-arḍ …‘“, und fügte hinzu: „Sprich sie morgens, abends und wenn du dich schlafen legst.“",
+    titleEn: "Refuge from the evil of one's own soul",
+    en: "O Allah, Knower of the unseen and the seen, Creator of the heavens and the Earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You. I take refuge in You from the evil of my soul and from the evil and shirk of the devil, and from committing wrong against my soul or bringing such upon another Muslim.",
+    whenEn: "1x in the morning, 1x in the evening, before sleeping",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: Abū Bakr aṣ-Ṣiddīq said: \"Messenger of Allah, teach me words to say in the morning and in the evening.\" He said: \"Say: 'Allāhumma fāṭira s-samāwāti wal-arḍ …'\", and he added: \"Say them in the morning, in the evening, and when you lie down to sleep.\""
   },
   {
     id: "sabah-11",
-    title: "Bika aṣbaḥnā",
+    title: "Durch Dich treten wir in den Morgen",
     ar: "اللّٰهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
     latin: "Allāhumma bika aṣbaḥnā, wa bika amsaynā, wa bika naḥyā, wa bika namūt, wa ilaykan-nushūr",
     de: "O Allah, durch Dich treten wir in den Morgen und in den Abend ein, durch Dich leben wir und durch Dich sterben wir, und zu Dir ist die Auferstehung.",
@@ -134,11 +188,16 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "1x morgens, 1x abends",
     source: "Abū Dāwūd 5068",
     grading: "Sahih",
-    note: "Abendform nach Abū Dāwūd 5068: „Allāhumma bika amsaynā …“, ohne „wa bika aṣbaḥnā“ und ebenfalls mit „wa ilaykan-nushūr“."
+    hadith: "Abū Huraira berichtete: Am Morgen sprach der Prophet ﷺ: „Allāhumma bika aṣbaḥnā wa bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr“, und am Abend: „Allāhumma bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr.“",
+    titleEn: "By You we enter the morning",
+    en: "O Allah, by Your leave we have reached the morning and by Your leave we have reached the evening, by Your leave we live and die and unto You is our resurrection.",
+    whenEn: "1x in the morning, 1x in the evening",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: In the morning the Prophet ﷺ would say: \"Allāhumma bika aṣbaḥnā wa bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr\", and in the evening: \"Allāhumma bika amsaynā, wa bika naḥyā wa bika namūt, wa ilayka n-nushūr.\""
   },
   {
     id: "sabah-12",
-    title: "Bismillāhilladhī lā yaḍurru",
+    title: "Schutz im Namen Allahs",
     ar: "بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
     latin: "Bismillāhil-ladhī lā yaḍurru maʿasmihī shay'un fil-arḍi wa lā fis-samā', wa huwas-samīʿul-ʿalīm",
     de: "Im Namen Allahs, mit dessen Namen nichts auf der Erde und nichts im Himmel schaden kann. Er ist der Allhörende, der Allwissende.",
@@ -146,6 +205,11 @@ export const AZKAR_SABAH: Dhikr[] = [
     when: "3x morgens, 3x abends",
     source: "Abū Dāwūd 5088",
     grading: "Sahih",
-    note: "Wer das dreimal sagt, den trifft kein plötzliches Unheil bis zum Abend bzw. bis zum Morgen."
+    hadith: "ʿUthmān ibn ʿAffān berichtete: Ich hörte den Propheten ﷺ sagen: „Wer am Abend dreimal spricht: ‚Bismillāhilladhī lā yaḍurru maʿa smihi shayʾun fil-arḍi wa lā fis-samāʾi wa huwa s-samīʿu l-ʿalīm‘, den trifft bis zum Morgen kein plötzliches Unheil; und wer es am Morgen spricht, den trifft bis zum Abend kein plötzliches Unheil.“",
+    titleEn: "Protection in the name of Allah",
+    en: "In the name of Allah with whose name nothing is harmed on earth nor in the heavens and He is The All-Seeing, The All-Knowing.",
+    whenEn: "3x in the morning, 3x in the evening",
+    gradingEn: "Sahih",
+    hadithEn: "ʿUthmān ibn ʿAffān reported: I heard the Prophet ﷺ say: \"Whoever says three times in the evening: 'Bismillāhilladhī lā yaḍurru maʿa smihi shayʾun fil-arḍi wa lā fis-samāʾi wa huwa s-samīʿu l-ʿalīm', no sudden affliction will strike him until morning; and whoever says it in the morning, none will strike him until evening.\""
   }
 ]

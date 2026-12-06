@@ -3,7 +3,9 @@
 // nicht. `source` und `grading` tragen diesen Beleg bis in die Karte.
 export interface Dhikr {
   id: string;
-  // Anlass, z. B. "Sayyid al-Istighfār" oder "Nach dem Aufwachen".
+  // Anlass, z. B. "Sayyid al-Istighfār" oder "Nach dem Aufwachen". Titel, die
+  // nur der Anfang der Umschrift wären, ersetzt der Importer durch einen
+  // deutschen (scripts/azkar-import/titles.json).
   title: string;
   ar: string;
   latin: string;
@@ -15,9 +17,23 @@ export interface Dhikr {
   // Hadith-Nummer nach gängiger Zählung oder Sure:Vers. Pflicht — ohne Beleg
   // nimmt der Importer den Eintrag gar nicht erst auf.
   source: string;
-  grading: string;
+  // Nur bei Hadithen: ein Qur'an-Vers wird nicht eingestuft, da sagt die Quelle
+  // schon alles. Bei Qur'an-Einträgen fehlt das Feld deshalb.
+  grading?: string;
+  // Der belegende Hadith in Worten, gesetzt nach dem arabischen Original in
+  // scripts/azkar-import/hadith_texts.json. Fehlt, wo der Beleg kein Hadith ist
+  // oder die Ausgabe ihn nicht führt.
+  hadith?: string;
   // Tugend oder Hinweis zur Ausführung.
   note?: string;
+  // Englische Entsprechungen. Optional, weil nur die Felder übersetzt sind, die
+  // auf einer Karte stehen — fehlt eines, zeigt die Karte den deutschen Text.
+  titleEn?: string;
+  en?: string;
+  whenEn?: string;
+  gradingEn?: string;
+  hadithEn?: string;
+  noteEn?: string;
 }
 
 export type SpotType = 'Moschee' | 'Gebetsort' | 'Sonstige';

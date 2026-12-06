@@ -1,11 +1,19 @@
-[
-  "Tasbīḥ",
-  "Taḥmīd",
-  "Takbīr",
-  "Tahlīl zum Abschluss",
-  "Die vier liebsten Worte",
-  "Zwei leichte Worte, schwer auf der Waage",
-  "Lā ḥawla wa lā quwwata illā billāh",
-  "Lā ilāha illallāhu waḥdahū (Tahlīl)",
-  "Istighfār"
-]
+{
+  "_hinweis": "Reihenfolge der Dhikr-Liste. Ein Eintrag ist entweder ein Titel aus der Tabelle oder ein Objekt, das zwei Tabellenzeilen mit demselben Wortlaut zu einer Karte zusammenzieht: 'titel' bleibt, 'zusammen_mit' fällt weg, 'wann', 'wannEn' und 'quelle' nennen dann beide Anlässe. Der Importer prüft, dass beide Zeilen wirklich denselben arabischen Text führen.",
+  "auswahl": [
+    "Tasbīḥ",
+    "Taḥmīd",
+    "Takbīr",
+    {
+      "titel": "Lā ilāha illallāhu waḥdahū (Tahlīl)",
+      "zusammen_mit": "Tahlīl zum Abschluss",
+      "wann": "100x am Tag; 1x als Hundertstes nach jedem Pflichtgebet",
+      "wannEn": "100x a day; 1x as the hundredth after every obligatory prayer",
+      "quelle": "al-Bukhārī 3293, Muslim 2691; als Hundertstes nach dem Gebet: Muslim 597"
+    },
+    "Die vier liebsten Worte",
+    "Zwei leichte Worte, schwer auf der Waage",
+    "Lā ḥawla wa lā quwwata illā billāh",
+    "Istighfār"
+  ]
+}

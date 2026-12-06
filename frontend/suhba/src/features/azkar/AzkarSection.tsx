@@ -26,6 +26,11 @@ export function AzkarSection({ activeTab, activeList }: AzkarSectionProps): JSX.
         ))}
       </ul>
 
+      {/* Beide Ausgaben verlangen die Nennung ihrer Übersetzer. */}
+      <p className="text-[11px] text-text-muted/80 leading-relaxed mt-4 mb-0">
+        {t('azkar.translationCredit')}
+      </p>
+
       {selectedDhikr !== null && (
         <AzkarCounterModal dhikr={selectedDhikr} onClose={() => setSelectedDhikr(null)} />
       )}

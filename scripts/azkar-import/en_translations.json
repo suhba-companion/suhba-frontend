@@ -1,0 +1,111 @@
+{
+  "_hinweis": "Englische Entsprechungen der Tabellenspalten 'Anlass / Titel', 'Deutsch' und 'Hinweis'. Schlüssel ist der Titel aus der Tabelle, genau wie in evening_variants.json und quran_refs.json. Qur'an-Text steht hier nicht: den holt fetch_quran.py als Saheeh International nach full_texts.json. Fehlt ein Eintrag, bricht import_azkar.py ab.",
+  "_herkunft": {
+    "text": "Hisn al-Muslim von Saʿīd ibn ʿAlī ibn Wahf al-Qaḥṭānī, englische Ausgabe 'Fortification of the Muslim', übersetzt von Ismaʿeel Ibraaheem, bearbeitet von Aboo Safwaan Fareed Abdul-Waahid Haibataan, durchgesehen von Ismaʿeel Mahmood Allakhamee, verbreitet über invitationtoislam.com. Zweite Auflage.",
+    "note": "Die 'Hinweis'-Texte sind die Tugendangaben aus den Fußnoten derselben Ausgabe.",
+    "angepasst": "Einzige Änderung am Wortlaut: die Umschrift 'Allaah' wurde zu 'Allah' vereinheitlicht, damit sie zur übrigen App passt. Sonst steht der Text unverändert.",
+    "abendformen": "Amsaynā und Bika amsaynā folgen den Abendformen, die dieselbe Ausgabe angibt.",
+    "lizenz": "Frei verbreitete Daʿwa-Ausgabe. Vor Veröffentlichung die Nutzungsbedingungen prüfen und den Übersetzer nennen."
+  },
+  "Sayyid al-Istighfār (Bestes Bitten um Vergebung)": {
+    "title": "Sayyid al-Istighfār (the best way of seeking forgiveness)",
+    "text": "O Allah, You are my Lord, none has the right to be worshipped except You, You created me and I am Your servant and I abide to Your covenant and promise as best I can, I take refuge in You from the evil of which I have committed. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for verily none can forgive sin except You.",
+    "note": "Whoever says this being certain about it in the evening and then dies that night will enter Paradise, and the same applies for the morning."
+  },
+  "Aṣbaḥnā wa aṣbaḥal-mulku lillāh": {
+    "title": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh",
+    "text": "We have reached the morning and at this very time unto Allah belongs all sovereignty, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without any partner, to Him belong all sovereignty and praise and He is over all things omnipotent. My Lord, I ask You for the good of this day and the good of what follows it and I take refuge in You from the evil of this day and the evil of what follows it. My Lord, I take refuge in You from laziness and senility. My Lord, I take refuge in You from torment in the Fire and punishment in the grave.",
+    "note": "The same supplication is said in the evening with \"We have reached the evening\"."
+  },
+  "Amsaynā wa amsal-mulku lillāh": {
+    "title": "Amsaynā wa amsal-mulku lillāh",
+    "text": "We have reached the evening and at this very time unto Allah belongs all sovereignty, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without any partner, to Him belong all sovereignty and praise and He is over all things omnipotent. My Lord, I ask You for the good of this night and the good of what follows it and I take refuge in You from the evil of this night and the evil of what follows it. My Lord, I take refuge in You from laziness and senility. My Lord, I take refuge in You from torment in the Fire and punishment in the grave.",
+    "note": "The evening form of the morning supplication, as given in the same collection."
+  },
+  "Subḥānallāhi wa bi-ḥamdih": {
+    "title": "Subḥānallāhi wa bi-ḥamdih",
+    "text": "How perfect Allah is and I praise Him.",
+    "note": "No one will come on the Day of Resurrection with better than one who says this one hundred times in the morning and evening except one who says the same or more than this."
+  },
+  "Subḥānallāhi ʿadada khalqih (nur morgens)": {
+    "title": "Subḥānallāhi ʿadada khalqih",
+    "text": "How perfect Allah is and I praise Him by the number of His creation and His pleasure, and by the weight of His throne, and the ink of His words.",
+    "note": "Said three times in the morning."
+  },
+  "Bitte um Wohlergehen (al-ʿĀfiya)": {
+    "title": "Asking for well-being (al-ʿĀfiya)",
+    "text": "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religious and worldly affairs, and my family and my wealth. O Allah, veil my weaknesses and set at ease my dismay. O Allah, preserve me from the front and from behind and on my right and on my left and from above, and I take refuge with You lest I be swallowed up by the earth.",
+    "note": "Ibn ʿUmar: the Prophet ﷺ never omitted these words morning and evening."
+  },
+  "Schutz vor dem Übel der eigenen Seele": {
+    "title": "Refuge from the evil of one's own soul",
+    "text": "O Allah, Knower of the unseen and the seen, Creator of the heavens and the Earth, Lord and Sovereign of all things, I bear witness that none has the right to be worshipped except You. I take refuge in You from the evil of my soul and from the evil and shirk of the devil, and from committing wrong against my soul or bringing such upon another Muslim.",
+    "note": "Abū Bakr asked the Prophet ﷺ for words to say morning and evening; he instructed him to say them in the morning, in the evening and when going to bed."
+  },
+  "Bika aṣbaḥnā": {
+    "title": "Bika aṣbaḥnā",
+    "text": "O Allah, by Your leave we have reached the morning and by Your leave we have reached the evening, by Your leave we live and die and unto You is our resurrection.",
+    "note": "In the evening the same collection gives \"by Your leave we have reached the evening ... and unto You is our return\"."
+  },
+  "Bismillāhilladhī lā yaḍurru": {
+    "title": "Bismillāhilladhī lā yaḍurru",
+    "text": "In the name of Allah with whose name nothing is harmed on earth nor in the heavens and He is The All-Seeing, The All-Knowing.",
+    "note": "Whoever says it three times in the morning and evening will not be harmed by anything."
+  },
+  "Aʿūdhu bi-kalimātillāh (nur abends)": {
+    "title": "Aʿūdhu bi-kalimātillāh",
+    "text": "I take refuge in Allah's perfect words from the evil He has created.",
+    "note": "Said three times in the evening."
+  },
+  "Tasbīḥ": {
+    "title": "Tasbīḥ",
+    "text": "How perfect Allah is."
+  },
+  "Taḥmīd": {
+    "title": "Taḥmīd",
+    "text": "All praise is for Allah."
+  },
+  "Takbīr": {
+    "title": "Takbīr",
+    "text": "Allah is the greatest."
+  },
+  "Tahlīl zum Abschluss": {
+    "title": "Tahlīl to close",
+    "text": "None has the right to be worshipped except Allah, alone, without any partner, to Him belong all sovereignty and praise and He is over all things omnipotent.",
+    "note": "Said as the hundredth after the thirty-three each of tasbīḥ, taḥmīd and takbīr."
+  },
+  "Die vier liebsten Worte": {
+    "title": "The four most beloved words",
+    "text": "How perfect Allah is, all praise is for Allah. None has the right to be worshipped except Allah and Allah is the greatest.",
+    "note": "\"The most beloved words to Allah are four ... it does not matter which of them you start with.\""
+  },
+  "Zwei leichte Worte, schwer auf der Waage": {
+    "title": "Two light words, heavy on the scale",
+    "text": "How perfect Allah is and I praise Him. How perfect Allah is, The Supreme.",
+    "note": "\"Two words light on the tongue, heavy on the Scale and beloved to The Most Gracious.\""
+  },
+  "Lā ḥawla wa lā quwwata illā billāh": {
+    "title": "Lā ḥawla wa lā quwwata illā billāh",
+    "text": "There is no might nor power except with Allah.",
+    "note": "\"Shall I not inform you of a treasure from the treasures of Paradise?\""
+  },
+  "Lā ilāha illallāhu waḥdahū (Tahlīl)": {
+    "title": "Lā ilāha illallāhu waḥdahū (Tahlīl)",
+    "text": "None has the right to be worshipped except Allah, alone, without any partner, to Him belong all sovereignty and praise, and He is over all things omnipotent.",
+    "note": "The attested figure is 100 times a day."
+  },
+  "Istighfār": {
+    "title": "Istighfār",
+    "text": "I seek Allah's forgiveness and I turn to Him in repentance.",
+    "note": "Said one hundred times a day."
+  },
+  "Āyat al-Kursī": {
+    "title": "Āyat al-Kursī"
+  },
+  "Die drei Quls (al-Ikhlāṣ, al-Falaq, an-Nās)": {
+    "title": "The three Quls (al-Ikhlāṣ, al-Falaq, an-Nās)"
+  },
+  "Die letzten zwei Verse der Sure al-Baqara": {
+    "title": "The last two verses of Surah al-Baqara"
+  }
+}

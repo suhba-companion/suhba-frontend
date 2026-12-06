@@ -13,7 +13,13 @@ export const DHIKR_LIST: Dhikr[] = [
     count: "33×",
     when: "33x nach jedem Pflichtgebet",
     source: "Muslim 597",
-    grading: "Sahih"
+    grading: "Sahih",
+    hadith: "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer nach jedem Gebet dreiunddreißigmal ‚Subḥānallāh‘, dreiunddreißigmal ‚Al-ḥamdu lillāh‘ und dreiunddreißigmal ‚Allāhu akbar‘ spricht, das sind neunundneunzig, und als Hundertstes sagt: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem werden seine Sünden vergeben, auch wenn sie wie der Schaum des Meeres wären.“",
+    titleEn: "Tasbīḥ",
+    en: "How perfect Allah is.",
+    whenEn: "33x after every obligatory prayer",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says after every prayer thirty-three times 'Subḥānallāh', thirty-three times 'Al-ḥamdu lillāh' and thirty-three times 'Allāhu akbar', that is ninety-nine, and says as the hundredth: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', his sins are forgiven him, even if they were like the foam of the sea.\""
   },
   {
     id: "dhikr-2",
@@ -24,7 +30,13 @@ export const DHIKR_LIST: Dhikr[] = [
     count: "33×",
     when: "33x nach jedem Pflichtgebet",
     source: "Muslim 597",
-    grading: "Sahih"
+    grading: "Sahih",
+    hadith: "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer nach jedem Gebet dreiunddreißigmal ‚Subḥānallāh‘, dreiunddreißigmal ‚Al-ḥamdu lillāh‘ und dreiunddreißigmal ‚Allāhu akbar‘ spricht, das sind neunundneunzig, und als Hundertstes sagt: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem werden seine Sünden vergeben, auch wenn sie wie der Schaum des Meeres wären.“",
+    titleEn: "Taḥmīd",
+    en: "All praise is for Allah.",
+    whenEn: "33x after every obligatory prayer",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says after every prayer thirty-three times 'Subḥānallāh', thirty-three times 'Al-ḥamdu lillāh' and thirty-three times 'Allāhu akbar', that is ninety-nine, and says as the hundredth: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', his sins are forgiven him, even if they were like the foam of the sea.\""
   },
   {
     id: "dhikr-3",
@@ -35,19 +47,30 @@ export const DHIKR_LIST: Dhikr[] = [
     count: "33×",
     when: "33x nach jedem Pflichtgebet",
     source: "Muslim 597",
-    grading: "Sahih"
+    grading: "Sahih",
+    hadith: "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer nach jedem Gebet dreiunddreißigmal ‚Subḥānallāh‘, dreiunddreißigmal ‚Al-ḥamdu lillāh‘ und dreiunddreißigmal ‚Allāhu akbar‘ spricht, das sind neunundneunzig, und als Hundertstes sagt: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem werden seine Sünden vergeben, auch wenn sie wie der Schaum des Meeres wären.“",
+    titleEn: "Takbīr",
+    en: "Allah is the greatest.",
+    whenEn: "33x after every obligatory prayer",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says after every prayer thirty-three times 'Subḥānallāh', thirty-three times 'Al-ḥamdu lillāh' and thirty-three times 'Allāhu akbar', that is ninety-nine, and says as the hundredth: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', his sins are forgiven him, even if they were like the foam of the sea.\""
   },
   {
     id: "dhikr-4",
-    title: "Tahlīl zum Abschluss",
+    title: "Lā ilāha illallāhu waḥdahū (Tahlīl)",
     ar: "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
     latin: "Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shay'in qadīr",
     de: "Es gibt keinen Gott außer Allah allein, Er hat keinen Partner. Ihm gehört die Herrschaft und Ihm gebührt das Lob, und Er hat Macht über alle Dinge.",
-    count: "1×",
-    when: "1x als Hundertstes",
-    source: "Muslim 597",
+    count: "100×",
+    when: "100x am Tag; 1x als Hundertstes nach jedem Pflichtgebet",
+    source: "al-Bukhārī 3293, Muslim 2691",
     grading: "Sahih",
-    note: "Wer das sagt, dem werden seine Sünden vergeben, selbst wenn sie so viel wären wie der Schaum des Meeres."
+    hadith: "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Wer an einem Tag hundertmal spricht: ‚Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr‘, dem wird es angerechnet, als hätte er zehn Sklaven freigelassen; ihm werden hundert gute Taten aufgeschrieben und hundert schlechte getilgt, und er ist an diesem Tag bis zum Abend vor dem Satan geschützt. Niemand bringt etwas Besseres als er, außer wer mehr spricht als das.“",
+    titleEn: "Lā ilāha illallāhu waḥdahū (Tahlīl)",
+    en: "None has the right to be worshipped except Allah, alone, without any partner, to Him belong all sovereignty and praise, and He is over all things omnipotent.",
+    whenEn: "100x a day; 1x as the hundredth after every obligatory prayer",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: The Prophet ﷺ said: \"Whoever says a hundred times in one day: 'Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shayʾin qadīr', it is counted for him as freeing ten slaves; a hundred good deeds are written for him and a hundred bad ones wiped out, and that day he is guarded from Satan until evening. No one brings anything better than he does, except one who says more than that.\""
   },
   {
     id: "dhikr-5",
@@ -59,7 +82,12 @@ export const DHIKR_LIST: Dhikr[] = [
     when: "jederzeit",
     source: "Muslim 2137",
     grading: "Sahih",
-    note: "„Die Allah liebsten Worte sind vier … es schadet dir nicht, mit welchem du beginnst.“"
+    hadith: "Samura ibn Ǧundub berichtete: Der Prophet ﷺ sagte: „Die Allah liebsten Worte sind vier: Subḥānallāh, al-ḥamdu lillāh, lā ilāha illallāh und Allāhu akbar. Es schadet dir nicht, mit welchem von ihnen du beginnst.“",
+    titleEn: "The four most beloved words",
+    en: "How perfect Allah is, all praise is for Allah. None has the right to be worshipped except Allah and Allah is the greatest.",
+    whenEn: "any time",
+    gradingEn: "Sahih",
+    hadithEn: "Samura ibn Jundub reported: The Prophet ﷺ said: \"The words dearest to Allah are four: Subḥānallāh, al-ḥamdu lillāh, lā ilāha illallāh and Allāhu akbar. It does no harm which of them you begin with.\""
   },
   {
     id: "dhikr-6",
@@ -71,11 +99,16 @@ export const DHIKR_LIST: Dhikr[] = [
     when: "jederzeit",
     source: "al-Bukhārī 6406, Muslim 2694",
     grading: "Sahih",
-    note: "„Zwei Worte, leicht auf der Zunge, schwer auf der Waage, geliebt beim Allerbarmer.“"
+    hadith: "Abū Huraira berichtete: Der Prophet ﷺ sagte: „Zwei Worte, leicht auf der Zunge, schwer auf der Waage und dem Allerbarmer lieb: ‚Subḥānallāhi wa bi-ḥamdih, subḥānallāhil-ʿaẓīm.‘“",
+    titleEn: "Two light words, heavy on the scale",
+    en: "How perfect Allah is and I praise Him. How perfect Allah is, The Supreme.",
+    whenEn: "any time",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: The Prophet ﷺ said: \"Two words light on the tongue, heavy on the scale and beloved to the Most Merciful: 'Subḥānallāhi wa bi-ḥamdih, subḥānallāhil-ʿaẓīm.'\""
   },
   {
     id: "dhikr-7",
-    title: "Lā ḥawla wa lā quwwata illā billāh",
+    title: "Keine Kraft außer bei Allah",
     ar: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
     latin: "Lā ḥawla wa lā quwwata illā billāh",
     de: "Es gibt keine Kraft und keine Macht außer bei Allah.",
@@ -83,22 +116,15 @@ export const DHIKR_LIST: Dhikr[] = [
     when: "jederzeit",
     source: "al-Bukhārī 6384, Muslim 2704",
     grading: "Sahih",
-    note: "„Ein Schatz aus den Schätzen des Paradieses.“"
+    hadith: "Abū Mūsā al-Ashʿarī berichtete: Wir waren mit dem Propheten ﷺ auf einer Reise. Er sagte zu mir: „ʿAbdallāh ibn Qais, sprich: ‚Lā ḥawla wa lā quwwata illā billāh‘, denn es ist ein Schatz aus den Schätzen des Paradieses.“",
+    titleEn: "No power except with Allah",
+    en: "There is no might nor power except with Allah.",
+    whenEn: "any time",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Mūsā al-Ashʿarī reported: We were with the Prophet ﷺ on a journey. He said to me: \"ʿAbdallāh ibn Qays, say: 'Lā ḥawla wa lā quwwata illā billāh', for it is a treasure from the treasures of Paradise.\""
   },
   {
     id: "dhikr-8",
-    title: "Lā ilāha illallāhu waḥdahū (Tahlīl)",
-    ar: "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-    latin: "Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa ʿalā kulli shay'in qadīr",
-    de: "Es gibt keinen Gott außer Allah allein, Er hat keinen Partner. Ihm gehört die Herrschaft und Ihm gebührt das Lob, und Er hat Macht über alle Dinge.",
-    count: "100×",
-    when: "100x am Tag",
-    source: "al-Bukhārī 3293, Muslim 2691",
-    grading: "Sahih",
-    note: "Belegt ist die Zahl 100 am Tag. Die Variante „10× morgens und abends“ steht bei an-Nasāʾī und wurde gestrichen."
-  },
-  {
-    id: "dhikr-9",
     title: "Istighfār",
     ar: "أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ",
     latin: "Astaghfirullāha wa atūbu ilayh",
@@ -107,6 +133,11 @@ export const DHIKR_LIST: Dhikr[] = [
     when: "100x am Tag",
     source: "al-Bukhārī 6307 (70×), Muslim 2702 (100×)",
     grading: "Sahih",
-    note: "Die Quellen sagen „am Tag“, nicht „morgens“."
+    hadith: "Abū Huraira berichtete: Ich hörte den Gesandten Allahs ﷺ sagen: „Bei Allah, ich bitte Allah um Vergebung und kehre reuig zu Ihm um mehr als siebzigmal am Tag.“ Bei Muslim überliefert Ibn ʿUmar seine Worte: „Ihr Menschen, kehrt reuig zu Allah um, denn ich kehre an einem Tag hundertmal reuig zu Ihm um.“",
+    titleEn: "Istighfār",
+    en: "I seek Allah's forgiveness and I turn to Him in repentance.",
+    whenEn: "100x a day",
+    gradingEn: "Sahih",
+    hadithEn: "Abū Hurayra reported: I heard the Messenger of Allah ﷺ say: \"By Allah, I ask Allah for forgiveness and turn to Him in repentance more than seventy times a day.\" In Muslim, Ibn ʿUmar reports his words: \"O people, turn to Allah in repentance, for I turn to Him a hundred times a day.\""
   }
 ]

@@ -3,8 +3,10 @@
 
     python3 scripts/azkar-import/fetch_quran.py
 
-Arabisch: Tanzil-Uthmani-Text. Übersetzung: Bubenheim & Elyas (König-Fahd-Komplex),
-die in deutschsprachigen Moscheen gebräuchliche Ausgabe. Beides über api.alquran.cloud.
+Arabisch: Tanzil-Uthmani-Text. Deutsche Übersetzung: Bubenheim & Elyas (König-Fahd-
+Komplex), die in deutschsprachigen Moscheen gebräuchliche Ausgabe. Englische
+Übersetzung: Saheeh International, das Gegenstück dazu im englischsprachigen Raum.
+Alles über api.alquran.cloud.
 
 Die Tabelle bleibt Quelle für alles andere — für Qur'an-Text ist sie es nicht, weil sie
 ihn teils abkürzt. Welche Einträge betroffen sind, steht in quran_refs.json.
@@ -20,6 +22,7 @@ from pathlib import Path
 API = "https://api.alquran.cloud/v1"
 ARABIC_EDITION = "quran-uthmani"
 GERMAN_EDITION = "de.bubenheim"
+ENGLISH_EDITION = "en.sahih"
 # Umschrift von quran.com: wortweise, mit Diakritika (ʿ, ā, ū, dh) und damit im
 # selben Schema wie der Rest der App. Die Alternative bei alquran.cloud ist für
 # Englischsprachige gemacht ("a'uzoo", "iza") und enthält Trennfehler.
@@ -126,6 +129,7 @@ def main():
     doc["_herkunft"] = {
         "arabisch": f"Tanzil {ARABIC_EDITION} über api.alquran.cloud",
         "deutsch": "Bubenheim & Elyas (König-Fahd-Komplex, Medina) über api.alquran.cloud",
+        "englisch": "Saheeh International über api.alquran.cloud",
         "umschrift": (
             "Wortweise Umschrift von api.quran.com (v4), nur wo 'umschriftAusQuelle' "
             "gesetzt ist; sonst gilt die Umschrift der Tabelle"
@@ -133,7 +137,10 @@ def main():
         "erzeugt_von": "scripts/azkar-import/fetch_quran.py, Stellen aus quran_refs.json",
         "lizenz": (
             "Bubenheim & Elyas wird frei verbreitet und ist auf der Karte namentlich "
-            "ausgewiesen. Vor Veröffentlichung die Nutzungsbedingungen prüfen."
+            "ausgewiesen. Saheeh International steht unter Copyright (Abul-Qasim "
+            "Publishing House) und wird ebenfalls namentlich ausgewiesen; hier ist die "
+            "Rechtslage enger als bei Bubenheim & Elyas. Vor Veröffentlichung die "
+            "Nutzungsbedingungen beider Ausgaben prüfen."
         ),
     }
 
@@ -143,12 +150,20 @@ def main():
 
         from_source = config.get("umschriftAusQuelle", False)
         credit = "Übersetzung: Bubenheim & Elyas"
+        credit_en = "Translation: Saheeh International"
         if from_source:
             credit += " · Umschrift: quran.com"
+            credit_en += " · Transliteration: quran.com"
+        # Der Hinweis der Tabelle gilt bei diesen Zeilen der Redaktion, nicht dem
+        # Lesenden. Eine Tugend, die auf die Karte soll, steht deshalb hier.
+        if config.get("tugend"):
+            credit = f"{config['tugend']} · {credit}"
+            credit_en = f"{config['tugendEn']} · {credit_en}"
 
         def build(places, into):
             into["ar"] = render(places, ARABIC_EDITION, strip_basmala=True)
             into["de"] = render(places, GERMAN_EDITION, strip_basmala=False)
+            into["en"] = render(places, ENGLISH_EDITION, strip_basmala=False)
             if from_source:
                 opening = latin("1:1")
                 into["latin"] = "\n".join(
@@ -159,6 +174,7 @@ def main():
                 # Ohne Flag gilt die Umschrift der Tabelle; die fasst dieses Skript nicht an.
                 into.pop("latin", None)
             into["note"] = credit
+            into["noteEn"] = credit_en
             return into
 
         entry = doc.setdefault(title, {})
@@ -169,6 +185,7 @@ def main():
             entry["teile"] = [
                 build([c["stelle"]], {
                     "titel": c["titel"],
+                    "titelEn": c.get("titelEn", c["titel"]),
                     # Die Tabelle nennt die Stelle für alle drei zusammen; jede
                     # Einzelkarte soll ihre eigene Sure ausweisen.
                     "quellenstelle": f"Qur'an {c['stelle']}",
