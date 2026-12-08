@@ -90,6 +90,10 @@ export interface PendingEvent {
   recurrence: string | null
   // Inclusive last date (YYYY-MM-DD) the series runs on; null means open-ended.
   recurrenceUntil: string | null
+  // The next occurrence of a series that has not passed yet. null for a one-off and for
+  // a series that has run past recurrenceUntil. startTime stays the anchor here, so this
+  // is the date a row has to be filtered, sorted and labelled by.
+  nextOccurrence: string | null
   categories: string[]
   organizer: string | null
   contactInfo: string | null

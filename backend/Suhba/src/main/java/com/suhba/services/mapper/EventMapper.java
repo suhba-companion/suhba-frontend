@@ -10,6 +10,7 @@ import java.util.List;
 public interface EventMapper {
 
     @Mapping(target = "distanceKm", ignore = true)
+    @Mapping(target = "nextOccurrence", ignore = true)
     EventDto entityToDto(EventEntity entity);
 
     @Mapping(target = "status",    ignore = true)

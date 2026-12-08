@@ -549,6 +549,50 @@ class EventServiceImplTest {
         verify(repository).save(argThat(e -> e.getRecurrenceUntil() == null));
     }
 
+    @Test
+    void getAllAdmin_projectsTheNextOccurrenceWithoutMovingTheAnchor() {
+        // Anchored months ago, still running weekly: exactly the Fajr Club case that used
+        // to show up in the admin list as "Vergangen" and vanish under "Bevorstehend".
+        EventEntity series = buildSeries(EventEntity.Recurrence.WEEKLY);
+        when(repository.findAll(any(org.springframework.data.domain.Sort.class)))
+            .thenReturn(List.of(series));
+        when(mapper.entityToDto(series)).thenReturn(buildDto(48.2, 16.37));
+
+        List<EventDto> result = service.getAllAdmin();
+
+        assertThat(result).hasSize(1);
+        // The edit form writes startTime straight back, so it has to stay the anchor.
+        assertThat(result.get(0).getStartTime()).isEqualTo(series.getStartTime());
+        assertThat(result.get(0).getNextOccurrence()).isAfter(Instant.now());
+    }
+
+    @Test
+    void getAllAdmin_leavesNextOccurrenceEmptyForAOneOff() {
+        EventEntity entity = buildEntity(48.2, 16.37);
+        when(repository.findAll(any(org.springframework.data.domain.Sort.class)))
+            .thenReturn(List.of(entity));
+        when(mapper.entityToDto(entity)).thenReturn(buildDto(48.2, 16.37));
+
+        List<EventDto> result = service.getAllAdmin();
+
+        assertThat(result.get(0).getNextOccurrence()).isNull();
+    }
+
+    @Test
+    void getAllAdmin_keepsASeriesThatHasEndedButLeavesItWithoutANextOccurrence() {
+        EventEntity series = buildSeries(EventEntity.Recurrence.WEEKLY);
+        series.setRecurrenceUntil(series.getStartTime().atZone(VIENNA).toLocalDate().plusWeeks(2));
+        when(repository.findAll(any(org.springframework.data.domain.Sort.class)))
+            .thenReturn(List.of(series));
+        when(mapper.entityToDto(series)).thenReturn(buildDto(48.2, 16.37));
+
+        List<EventDto> result = service.getAllAdmin();
+
+        // An expired series still belongs in the admin list, it just is not upcoming.
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0).getNextOccurrence()).isNull();
+    }
+
     private EventEntity buildSeries(EventEntity.Recurrence recurrence) {
         EventEntity entity = buildEntity(48.2, 16.37);
         entity.setRecurrence(recurrence);

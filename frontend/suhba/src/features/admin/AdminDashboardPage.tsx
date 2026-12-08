@@ -183,8 +183,8 @@ export function AdminDashboardPage({ username, onLogout }: AdminDashboardPagePro
 
   function applyDateFilter(items: PendingEvent[]): PendingEvent[] {
     if (dateFilter === 'ALL') return items
-    if (dateFilter === 'UPCOMING') return items.filter(e => new Date(e.startTime) >= now)
-    return items.filter(e => new Date(e.startTime) < now)
+    if (dateFilter === 'UPCOMING') return items.filter(e => eventDate(e) >= now)
+    return items.filter(e => eventDate(e) < now)
   }
 
   const visibleSpots  = applyStatusFilter(spots)
@@ -349,9 +349,9 @@ export function AdminDashboardPage({ username, onLogout }: AdminDashboardPagePro
                 key={e.id}
                 title={e.title}
                 badge={e.categories.join(', ')}
-                sub={`${formatAddress(e.address, e.district)} · ${new Date(e.startTime).toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' })}`}
+                sub={`${formatAddress(e.address, e.district)} · ${eventDate(e).toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' })}${e.recurrence !== null ? ` · ${EVENT_RECURRENCE_LABEL[e.recurrence] ?? e.recurrence}` : ''}`}
                 status={e.status}
-                isPast={new Date(e.startTime) < new Date()}
+                isPast={eventDate(e) < new Date()}
                 onClick={() => { setSelected({ kind: 'event', data: e }); setEditMode(false); setConfirmDelete(false) }}
               />
             )}
@@ -470,6 +470,14 @@ interface ItemListProps<T> {
   items: T[]
   renderRow: (item: T) => JSX.Element
   emptyMessage: string
+}
+
+// A series is anchored on its first occurrence, which is usually long past, so every
+// date the list shows or filters by is the next occurrence the backend projected. Only
+// a series that has run past its end date falls back to the anchor, and then it really
+// is over.
+function eventDate(e: PendingEvent): Date {
+  return new Date(e.nextOccurrence ?? e.startTime)
 }
 
 function ItemList<T>({ items, renderRow, emptyMessage }: ItemListProps<T>): JSX.Element {
@@ -623,6 +631,11 @@ function EventDetail({ data }: { data: PendingEvent }): JSX.Element {
       <Row label="Repeats"     value={data.recurrence !== null && data.recurrence !== undefined
         ? `${EVENT_RECURRENCE_LABEL[data.recurrence] ?? data.recurrence}${data.recurrenceUntil ? ` until ${data.recurrenceUntil}` : ' (open-ended)'}`
         : undefined} />
+      {/* Start above is the anchor the edit form writes back; this is the date the app
+          actually shows for the series. Absent once the series has run out. */}
+      <Row label="Next date"   value={data.nextOccurrence !== null && data.nextOccurrence !== undefined
+        ? fmt(data.nextOccurrence)
+        : data.recurrence !== null && data.recurrence !== undefined ? 'Series has ended' : undefined} />
       <Row label="Organizer"   value={data.organizer} />
       <Row label="Contact"     value={data.contactInfo} />
       <Row label="Entry"       value={data.isFree === true ? 'Free' : data.isFree === false ? 'Paid' : undefined} />

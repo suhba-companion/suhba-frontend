@@ -55,6 +55,12 @@ public class EventDto {
     // Inclusive last date the series still runs on. null means open-ended.
     private LocalDate recurrenceUntil;
 
+    // Admin reads only. The public reads project the next occurrence onto startTime, but
+    // the admin form writes startTime straight back, so there it has to stay the anchor
+    // the organiser gave. The occurrence a series should be judged by rides along here:
+    // null for a one-off, and null for a series that has no occurrence left.
+    private Instant nextOccurrence;
+
     @NotEmpty
     private Set<EventEntity.EventCategory> categories;
 

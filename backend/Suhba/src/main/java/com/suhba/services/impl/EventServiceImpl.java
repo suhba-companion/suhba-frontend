@@ -125,9 +125,26 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public List<EventDto> getAllAdmin() {
-        return mapper.entityListToDtoList(
-            repository.findAll(Sort.by(Sort.Direction.ASC, "startTime"))
-        );
+        Instant now = Instant.now();
+        // The admin list keeps the anchor on startTime, because the edit form sends it
+        // straight back and projecting it there would quietly rewrite the series' first
+        // occurrence. The date the row should actually be read by goes in nextOccurrence,
+        // so a weekly circle is not sorted and greyed out as if it had ended in October.
+        return repository.findAll(Sort.by(Sort.Direction.ASC, "startTime")).stream()
+            .map(entity -> {
+                EventDto dto = mapper.entityToDto(entity);
+                if (entity.getRecurrence() != null) {
+                    dto.setNextOccurrence(nextOccurrence(entity, now));
+                }
+                return dto;
+            })
+            .sorted(Comparator.comparing(EventServiceImpl::adminSortDate))
+            .collect(Collectors.toList());
+    }
+
+    /** What the admin list sorts by: the next occurrence of a live series, else the anchor. */
+    private static Instant adminSortDate(EventDto dto) {
+        return dto.getNextOccurrence() != null ? dto.getNextOccurrence() : dto.getStartTime();
     }
 
     @Override
