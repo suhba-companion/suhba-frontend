@@ -392,7 +392,7 @@ export function AdminDashboardPage({ username, onLogout }: AdminDashboardPagePro
                 <button
                   onClick={() => setEditMode(false)}
                   disabled={acting}
-                  className="flex-1 py-2.5 bg-cream-card border border-divider text-text-muted rounded-lg text-sm font-semibold hover:bg-sage-tint disabled:opacity-40"
+                  className="flex-1 py-2.5 bg-cream-card border border-divider text-text-muted rounded-lg text-sm font-semibold hover:border-moss hover:text-text-dark disabled:opacity-40"
                 >
                   Cancel
                 </button>
@@ -411,7 +411,7 @@ export function AdminDashboardPage({ username, onLogout }: AdminDashboardPagePro
                   <button
                     onClick={() => setConfirmDelete(false)}
                     disabled={acting}
-                    className="flex-1 py-2.5 bg-cream-card border border-divider text-text-muted rounded-lg text-sm font-semibold hover:bg-sage-tint disabled:opacity-40"
+                    className="flex-1 py-2.5 bg-cream-card border border-divider text-text-muted rounded-lg text-sm font-semibold hover:border-moss hover:text-text-dark disabled:opacity-40"
                   >
                     Cancel
                   </button>
@@ -442,7 +442,7 @@ export function AdminDashboardPage({ username, onLogout }: AdminDashboardPagePro
                 <button
                   onClick={openEdit}
                   disabled={acting}
-                  className="flex items-center gap-1.5 px-4 py-2.5 bg-cream-card border border-divider text-text-muted rounded-lg text-sm font-semibold hover:bg-sage-tint disabled:opacity-40"
+                  className="flex items-center gap-1.5 px-4 py-2.5 bg-cream-card border border-divider text-text-muted rounded-lg text-sm font-semibold hover:border-moss hover:text-text-dark disabled:opacity-40"
                 >
                   <PencilSimple size={15} />
                   Edit
@@ -496,7 +496,7 @@ function ItemRow({ title, badge, sub, status, isPast, onClick }: ItemRowProps): 
       type="button"
       onClick={onClick}
       className={['w-full text-left border rounded-card px-4 py-3.5 flex items-center gap-3 hover:border-sage-light transition-colors group',
-        isPast ? 'bg-cream-bg border-divider opacity-70' : 'bg-cream-card border-divider hover:bg-sage-tint/30',
+        isPast ? 'bg-cream-bg border-divider opacity-70' : 'bg-cream-card border-divider',
       ].join(' ')}
     >
       <div className="flex-1 min-w-0">

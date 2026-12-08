@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface TopBarProps {
   title?: string;
@@ -7,14 +8,16 @@ interface TopBarProps {
 }
 
 export function TopBar({ title = 'Suhba', rightAction, backAction }: TopBarProps): JSX.Element {
+  const { t } = useTranslation()
+
   return (
     <header className="bg-cream-card border-b border-divider flex items-center px-4 h-[calc(3.5rem_+_env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] shrink-0 gap-3">
       {backAction !== undefined && (
         <button
           type="button"
           onClick={backAction}
-          aria-label="Zurück"
-          className="text-text-muted hover:bg-sage-tint transition-colors -ml-1 p-1 rounded-md text-xl leading-none shrink-0"
+          aria-label={t('topBar.back')}
+          className="text-text-muted hover:text-text-dark transition-colors -ml-1 p-1 rounded-md text-xl leading-none shrink-0"
         >
           ←
         </button>

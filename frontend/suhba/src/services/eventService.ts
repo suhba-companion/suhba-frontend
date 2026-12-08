@@ -1,4 +1,6 @@
-import type { Event, EventAudience, EventCategory, EventRecurrence, PrayerName } from '../types'
+import type {
+  Event, EventAudience, EventCategory, EventLanguage, EventRecurrence, PrayerName,
+} from '../types'
 import { resolveDistanceKm } from '../utils/geo'
 import { VIENNA_CENTER, nearbyParams, type GeoPosition } from '../utils/location'
 import { toSafeHttpUrl } from '../utils/url'
@@ -8,6 +10,8 @@ const API_BASE = `${import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080'
 type BackendPrayer = 'FAJR' | 'DHUHR' | 'ASR' | 'MAGHRIB' | 'ISHA'
 
 type BackendAudience = 'SISTERS_ONLY' | 'BROTHERS_ONLY'
+
+type BackendLanguage = 'GERMAN' | 'ENGLISH' | 'ARABIC'
 
 type BackendRecurrence = 'WEEKLY' | 'BIWEEKLY' | 'MONTHLY'
 
@@ -35,6 +39,8 @@ type BackendEvent = {
   registrationUrl: string | null
   requiresRegistration: boolean
   audience: BackendAudience | null
+  // Absent on an older backend, so every read has to tolerate undefined.
+  languages?: BackendLanguage[] | null
   status: string
   upvotes: number
   distanceKm: number | null
@@ -51,6 +57,12 @@ const CATEGORY_MAP: Record<BackendCategory, EventCategory> = {
   FUNDRAISER: 'Spende',
   NEW_MUSLIMS: 'Neue Muslime',
   OTHER: 'Sonstige',
+}
+
+const LANGUAGE_MAP: Record<BackendLanguage, EventLanguage> = {
+  GERMAN:  'Deutsch',
+  ENGLISH: 'Englisch',
+  ARABIC:  'Arabisch',
 }
 
 const AUDIENCE_MAP: Record<BackendAudience, EventAudience> = {
@@ -93,6 +105,10 @@ function toFrontendEvent(dto: BackendEvent, userPos: GeoPosition): Event {
     registrationUrl: toSafeHttpUrl(dto.registrationUrl ?? undefined),
     requiresRegistration: dto.requiresRegistration,
     audience: dto.audience != null ? AUDIENCE_MAP[dto.audience] : undefined,
+    // An unknown language is dropped, never rendered raw and never thrown on.
+    languages: (dto.languages ?? [])
+      .map((l) => LANGUAGE_MAP[l])
+      .filter((l): l is EventLanguage => l !== undefined),
     // Matches spots and halal: `/events/{id}` omits distanceKm, so fall back to
     // measuring it here instead of silently dropping the distance.
     distanceKm: resolveDistanceKm(dto.distanceKm, userPos, {

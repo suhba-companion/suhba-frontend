@@ -5,7 +5,7 @@ interface LogoProps {
 export function Logo({ size = 32 }: LogoProps): JSX.Element {
   return (
     <img
-      src="/logo.png?v=2"
+      src="/logo.png?v=3"
       alt="Suhba logo"
       width={size}
       height={size}

@@ -126,3 +126,36 @@ Vorschlag für die vier Aufnahmen, in dieser Reihenfolge:
 2. **Gebetsorte, Karte** — Pins über Wien mit Legende
 3. **Events** — Liste mit Filterzeile
 4. **Azkar** — eine Karte mit Arabisch, Umschrift, Deutsch und Quellzeile
+
+---
+
+## Was am 2026-12-05 wirklich in App Store Connect steht
+
+Bis dahin war nichts aus diesem Dokument eingetragen: ASC trug noch die allererste
+Fassung, und die **englische Beschreibung bewarb Halal-Restaurants**, die es in Build 3
+nicht gibt. Das wäre eine Guideline-2.3-Ablehnung gewesen. Alles unten ist jetzt per
+App Store Connect API gesetzt und verifiziert.
+
+| Feld | de-DE | en-US |
+|---|---|---|
+| Name | Suhba Companion | Suhba Companion |
+| Untertitel | Gebetszeiten, Orte & Azkar | Prayer times, places & azkar |
+| Beschreibung | `store/description-de.txt`, 1859 Z. | `store/description-en.txt`, 1797 Z. |
+| Keywords | 96/100 (mit `österreich`, ohne `halal`) | 89/100 |
+| Werbetext | 164/170 | 163/170 |
+| Support-URL | `/impressum` | `/impressum` |
+| Screenshots | 4x 1179x2556 (6.1"), COMPLETE | 4x 1179x2556, COMPLETE |
+
+Primärsprache bleibt **en-US**, damit der Prüfer eine englische Beschreibung sieht;
+deutschsprachige Geräte bekommen de-DE. Beide Beschreibungen nennen ausdrücklich, dass
+die Oberfläche Deutsch ist.
+
+**Verfügbarkeit: nur Österreich.** Die anderen 174 Territorien sind aus, und
+`availableInNewTerritories` steht auf false, neue Apple-Länder kommen also nicht
+automatisch dazu.
+
+**Kontakt in den Prüfinformationen: `suhba.companion@gmail.com`** (mit Punkt). Davor
+stand dort die Variante mit Bindestrich, das ist bei Gmail ein anderes Postfach.
+
+Prüfhinweise und Video-Anhang: siehe `store/app-review-notes.txt`. Das Notes-Feld fasst
+**4000 Bytes**, die Datei ist auf 3932 getrimmt.

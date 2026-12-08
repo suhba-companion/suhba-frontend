@@ -1,15 +1,19 @@
+import { useTranslation } from 'react-i18next'
+
 interface SpinnerProps {
   size?: number
 }
 
 export function Spinner({ size = 32 }: SpinnerProps): JSX.Element {
+  const { t } = useTranslation()
+
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      aria-label="Laden…"
+      aria-label={t('common.loading')}
       role="status"
       style={{ animation: 'spin 0.8s linear infinite' }}
     >

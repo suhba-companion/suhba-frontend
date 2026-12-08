@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next'
+import { dateLocale, formatDayOfMonth } from '../../utils/dateLocale'
 import type { Event, EventRecurrence } from '../../types'
 
 const VIENNA = 'Europe/Vienna'
@@ -20,8 +21,8 @@ export function formatRecurrence(event: EventRepeat, t: TFunction): string | und
   if (event.recurrence === undefined) return undefined
   const date = new Date(event.startTime)
   return t(RECURRENCE_LABEL_KEYS[event.recurrence], {
-    weekday: date.toLocaleDateString('de-AT', { weekday: 'long', timeZone: VIENNA }),
-    day: date.toLocaleDateString('de-AT', { day: 'numeric', timeZone: VIENNA }),
+    weekday: date.toLocaleDateString(dateLocale(), { weekday: 'long', timeZone: VIENNA }),
+    day: formatDayOfMonth(date, VIENNA),
   })
 }
 
@@ -29,7 +30,7 @@ export function formatRecurrence(event: EventRepeat, t: TFunction): string | und
 export function formatRecurrenceEnd(event: EventRepeat, t: TFunction): string | undefined {
   if (event.recurrence === undefined || event.recurrenceUntil === undefined) return undefined
   return t('events.recurrence.until', {
-    date: new Date(event.recurrenceUntil).toLocaleDateString('de-AT', {
+    date: new Date(event.recurrenceUntil).toLocaleDateString(dateLocale(), {
       day: 'numeric', month: 'long', year: 'numeric', timeZone: VIENNA,
     }),
   })

@@ -36,6 +36,28 @@ class PublicWriteGuardFilterTest {
     }
 
     @Test
+    void aFlyerUploadMayBeBiggerThanAJsonBody() throws Exception {
+        MockHttpServletRequest upload = request("POST", "/api/v1/flyers", "203.0.113.20");
+        upload.setContent(new byte[600 * 1024]);
+        assertThat(status(upload)).isEqualTo(200);
+
+        MockHttpServletRequest tooBig = request("POST", "/api/v1/flyers", "203.0.113.20");
+        tooBig.setContent(new byte[5 * 1024 * 1024]);
+        assertThat(status(tooBig)).isEqualTo(413);
+    }
+
+    @Test
+    void flyerUploadsHaveTheirOwnTighterBudget() throws Exception {
+        for (int i = 0; i < 5; i++) {
+            assertThat(status(request("POST", "/api/v1/flyers", "203.0.113.21"))).isEqualTo(200);
+        }
+        assertThat(status(request("POST", "/api/v1/flyers", "203.0.113.21"))).isEqualTo(429);
+        // A different address is unaffected, and so is the ordinary form.
+        assertThat(status(request("POST", "/api/v1/flyers", "203.0.113.22"))).isEqualTo(200);
+        assertThat(status(request("POST", "/api/v1/events", "203.0.113.21"))).isEqualTo(200);
+    }
+
+    @Test
     void theSameSpotCannotBeUpvotedTwice() throws Exception {
         String path = "/api/v1/halal-spots/7/upvote";
 

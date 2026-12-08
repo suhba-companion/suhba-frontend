@@ -81,6 +81,17 @@ public class EventEntity {
     @Enumerated(EnumType.STRING)
     private Set<EventCategory> categories;
 
+    // The language the event is held in. A lecture in Arabic with German translation
+    // carries both, so this is a set, not a single value. Empty means not stated.
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+        name = "event_languages",
+        joinColumns = @JoinColumn(name = "event_id")
+    )
+    @Column(name = "language")
+    @Enumerated(EnumType.STRING)
+    private Set<EventLanguage> languages;
+
     private String organizer;
 
     @Column(name = "contact_info")
@@ -127,6 +138,10 @@ public class EventEntity {
 
     public enum EventCategory {
         PRAYER, LECTURE, CLASS, WORKSHOP, COMMUNITY, YOUTH, SPORT, FUNDRAISER, NEW_MUSLIMS, OTHER
+    }
+
+    public enum EventLanguage {
+        GERMAN, ENGLISH, ARABIC
     }
 
     public enum Recurrence {

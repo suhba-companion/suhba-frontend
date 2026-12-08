@@ -58,6 +58,9 @@ public class EventDto {
     @NotEmpty
     private Set<EventEntity.EventCategory> categories;
 
+    // Empty or null means the announcement did not state a language.
+    private Set<EventEntity.EventLanguage> languages;
+
     @Size(max = 200)
     private String organizer;
 

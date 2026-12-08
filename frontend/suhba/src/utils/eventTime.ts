@@ -1,10 +1,11 @@
 import type { TFunction } from 'i18next'
+import { dateLocale } from './dateLocale'
 import type { Event } from '../types'
 
 const VIENNA = 'Europe/Vienna'
 
 export function formatEventClock(isoStr: string): string {
-  return new Date(isoStr).toLocaleTimeString('de-AT', {
+  return new Date(isoStr).toLocaleTimeString(dateLocale(), {
     hour: '2-digit', minute: '2-digit', timeZone: VIENNA,
   })
 }

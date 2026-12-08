@@ -42,3 +42,6 @@ yarn-error.*
 
 # local env (the committed .env.example is the template)
 .env
+
+# Google Play service account key (never commit)
+google-play-service-account.json

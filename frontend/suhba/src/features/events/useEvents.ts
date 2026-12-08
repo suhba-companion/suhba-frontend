@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback } from 'react'
-import type { Event, EventAudience, EventCategory } from '../../types'
+import type { Event, EventAudience, EventCategory, EventLanguage } from '../../types'
 import { getUpcomingEvents } from '@services/eventService'
 import { useGeolocationState, isGeoResolved } from '../../hooks/useGeolocation'
 
@@ -14,6 +14,10 @@ interface UseEventsReturn {
   // "Nur Schwestern" narrows the current category instead of replacing it.
   audienceFilter: EventAudience | null
   setAudienceFilter: (a: EventAudience | null) => void
+  // Same idea for the language: it narrows whatever else is picked, it does not
+  // replace it. An event that states no language is filtered out once one is picked.
+  languageFilter: EventLanguage | null
+  setLanguageFilter: (l: EventLanguage | null) => void
   query: string
   setQuery: (q: string) => void
   loading: boolean
@@ -41,6 +45,7 @@ export function useEvents(): UseEventsReturn {
   const [events, setEvents] = useState<readonly Event[]>([])
   const [activeFilter, setActiveFilter] = useState<EventFilter>('Alle')
   const [audienceFilter, setAudienceFilter] = useState<EventAudience | null>(null)
+  const [languageFilter, setLanguageFilter] = useState<EventLanguage | null>(null)
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
@@ -64,6 +69,9 @@ export function useEvents(): UseEventsReturn {
     else if (activeFilter === 'Diese Woche') result = result.filter((e) => isThisWeek(e.startTime))
     else if (activeFilter !== 'Alle') result = result.filter((e) => e.categories.includes(activeFilter))
     if (audienceFilter !== null) result = result.filter((e) => e.audience === audienceFilter)
+    if (languageFilter !== null) {
+      result = result.filter((e) => e.languages.includes(languageFilter))
+    }
     if (query.trim() !== '') {
       const q = query.toLowerCase()
       result = result.filter(
@@ -79,16 +87,18 @@ export function useEvents(): UseEventsReturn {
     return [...result].sort(
       (a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime(),
     )
-  }, [events, activeFilter, audienceFilter, query])
+  }, [events, activeFilter, audienceFilter, languageFilter, query])
 
   const setFilter = useCallback((f: EventFilter) => setActiveFilter(f), [])
   const handleSetAudienceFilter = useCallback((a: EventAudience | null) => setAudienceFilter(a), [])
+  const handleSetLanguageFilter = useCallback((l: EventLanguage | null) => setLanguageFilter(l), [])
   const handleSetQuery = useCallback((q: string) => setQuery(q), [])
 
   return {
     events, filteredEvents,
     activeFilter, setFilter,
     audienceFilter, setAudienceFilter: handleSetAudienceFilter,
+    languageFilter, setLanguageFilter: handleSetLanguageFilter,
     query, setQuery: handleSetQuery,
     loading, error,
   }

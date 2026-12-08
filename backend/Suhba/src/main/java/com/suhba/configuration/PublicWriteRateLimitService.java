@@ -17,25 +17,47 @@ public class PublicWriteRateLimitService {
 
     private static final int MAX_WRITES_PER_WINDOW = 30;
     private static final Duration WRITE_WINDOW = Duration.ofMinutes(5);
+    private static final int MAX_FLYERS_PER_WINDOW = 5;
+    private static final Duration FLYER_WINDOW = Duration.ofHours(1);
     private static final Duration UPVOTE_COOLDOWN = Duration.ofHours(24);
     private static final int PURGE_THRESHOLD = 10_000;
 
     private final ConcurrentHashMap<String, WriteWindow> writeWindows = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, WriteWindow> flyerWindows = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Instant> upvotes = new ConcurrentHashMap<>();
 
     public boolean tryWrite(String ip) {
         if (writeWindows.size() >= PURGE_THRESHOLD) {
             purgeWriteWindows();
         }
-        WriteWindow window = writeWindows.computeIfAbsent(ip, k -> new WriteWindow());
+        return consume(writeWindows, ip, WRITE_WINDOW, MAX_WRITES_PER_WINDOW);
+    }
+
+    /** Flyer uploads: five an hour per address, counted separately from JSON submissions. */
+    public boolean tryFlyer(String ip) {
+        if (flyerWindows.size() >= PURGE_THRESHOLD) {
+            flyerWindows.values().removeIf(window -> expired(window, FLYER_WINDOW));
+        }
+        return consume(flyerWindows, ip, FLYER_WINDOW, MAX_FLYERS_PER_WINDOW);
+    }
+
+    private static boolean consume(ConcurrentHashMap<String, WriteWindow> windows, String ip,
+            Duration length, int limit) {
+        WriteWindow window = windows.computeIfAbsent(ip, k -> new WriteWindow());
         synchronized (window) {
             Instant now = Instant.now();
-            if (window.startedAt == null || now.isAfter(window.startedAt.plus(WRITE_WINDOW))) {
+            if (window.startedAt == null || now.isAfter(window.startedAt.plus(length))) {
                 window.startedAt = now;
                 window.count = 0;
             }
             window.count++;
-            return window.count <= MAX_WRITES_PER_WINDOW;
+            return window.count <= limit;
+        }
+    }
+
+    private static boolean expired(WriteWindow window, Duration length) {
+        synchronized (window) {
+            return window.startedAt != null && window.startedAt.isBefore(Instant.now().minus(length));
         }
     }
 

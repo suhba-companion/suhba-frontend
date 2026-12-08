@@ -9,18 +9,30 @@
       "distribution": "internal",
       "ios": {
         "simulator": true
+      },
+      "android": {
+        "buildType": "apk"
       }
     },
     "preview": {
       "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_BASE_URL": "https://suhba-backend.onrender.com"
+      },
       "ios": {
         "simulator": true
+      },
+      "android": {
+        "buildType": "apk"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_BASE_URL": "https://suhba-backend.onrender.com"
+      },
+      "android": {
+        "buildType": "app-bundle"
       }
     }
   },
@@ -29,6 +41,11 @@
       "ios": {
         "bundleIdentifier": "at.suhba.app",
         "ascAppId": "6833665676"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./google-play-service-account.json",
+        "track": "internal",
+        "releaseStatus": "completed"
       }
     }
   }

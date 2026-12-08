@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hourly flyer pull, so a poster sent to @SuhbaEventsBot is downloaded (and acknowledged)
+  within the hour instead of waiting for the next time anyone opens a terminal. It only
+  downloads: turning a flyer into an event stays a human step in Claude Code.
+
+  Optional. By default the pull runs from the SessionStart hook in .claude/settings.json,
+  which is enough: the posters are read in Claude Code anyway. Use this agent only for an
+  hourly pull — and note that the repo sits in ~/Desktop, a folder macOS protects, so
+  launchd fails with "Operation not permitted" until /bin/bash has Full Disk Access
+  (System Settings > Privacy & Security > Full Disk Access).
+
+  Install:  cp scripts/com.suhba.flyers.plist ~/Library/LaunchAgents/
+            launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.suhba.flyers.plist
+  Stop:     launchctl bootout gui/$UID/com.suhba.flyers
+  Log:      flyers/.fetch.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.suhba.flyers</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/amalmostafa/Desktop/suhba/scripts/fetch-flyers.sh</string>
+    </array>
+    <key>StartInterval</key>
+    <integer>3600</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/amalmostafa/Desktop/suhba/flyers/.fetch.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/amalmostafa/Desktop/suhba/flyers/.fetch.log</string>
+</dict>
+</plist>

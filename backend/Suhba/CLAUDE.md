@@ -54,6 +54,10 @@ com.suhba/
 
 **halal_spots**: same base fields + `category (RESTAURANT/GROCERY/BUTCHER/CAFE/BAKERY/OTHER), phone, website, certified, certification_body, featured` + child table `halal_spot_cuisines(spot_id, cuisine)`
 
+**flyer_submissions**: `id, image (bytea), content_type, caption, submitted_by, created_at`
+— a queue, not storage. Rows live until the flyer script drains them, which is why the
+bytes may sit in a database behind a 3-connection pool.
+
 `cuisines` on `HalalSpotEntity` uses `FetchType.EAGER` to avoid `LazyInitializationException` outside transaction.
 
 ---
@@ -71,6 +75,14 @@ Both resources follow the same pattern under `/api/v1/{prayer-spots,halal-spots}
 - `PATCH /{id}/reject`
 
 Halal spots also have `GET /featured`.
+
+**Flyers** (`/api/v1/flyers`) are the short path into the event pipeline: `POST` takes a
+multipart `photo` (plus optional `caption`) and parks it. The claimed content type is
+ignored — `FlyerServiceImpl` sniffs the magic bytes and takes only JPEG, PNG and WebP.
+Uploads have their own caps in `PublicWriteGuardFilter`: 4MB a request, five an hour per
+address. The admin side (`/api/admin/flyers`: list, `/{id}/image`, `DELETE`) exists for
+`scripts/fetch-app-flyers.sh`, which downloads each poster into the repo's `flyers/`
+folder and deletes the row. No image is ever served to a reader.
 
 `findNearby` sorts by `distanceKm` asc; featured halal spots bubble up within same distance band.
 

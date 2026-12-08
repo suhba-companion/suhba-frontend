@@ -208,6 +208,32 @@ class EventRepositoryTest {
         assertThat(result).isEmpty();
     }
 
+    @Test
+    void languages_roundTripThroughTheChildTable() {
+        EventEntity event = buildEvent(
+            48.2, 16.37, Instant.now().plusSeconds(3600), EventEntity.ApprovalStatus.APPROVED);
+        event.setLanguages(Set.of(
+            EventEntity.EventLanguage.ARABIC, EventEntity.EventLanguage.GERMAN));
+        Long id = repository.save(event).getId();
+
+        EventEntity reloaded = repository.findById(id).orElseThrow();
+
+        assertThat(reloaded.getLanguages()).containsExactlyInAnyOrder(
+            EventEntity.EventLanguage.ARABIC, EventEntity.EventLanguage.GERMAN);
+    }
+
+    // An announcement that names no language must stay empty rather than be guessed at.
+    @Test
+    void languages_stayEmptyWhenTheAnnouncementNamesNone() {
+        Long id = repository.save(buildEvent(
+            48.2, 16.37, Instant.now().plusSeconds(3600),
+            EventEntity.ApprovalStatus.APPROVED)).getId();
+
+        EventEntity reloaded = repository.findById(id).orElseThrow();
+
+        assertThat(reloaded.getLanguages()).isNullOrEmpty();
+    }
+
     private EventEntity buildEvent(double lat, double lng, Instant startTime, EventEntity.ApprovalStatus status) {
         return EventEntity.builder()
             .title("Freitagsgebet")

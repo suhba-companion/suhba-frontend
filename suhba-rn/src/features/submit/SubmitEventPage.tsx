@@ -5,7 +5,11 @@ import { useSubmitEvent } from './useSubmitEvent'
 import { FormField } from './FormField'
 import { CheckboxField, DateTimeField, SelectField, TextField } from './controls'
 import { FormError, FormScreen, FormSuccess, SubmitButton } from './FormScreen'
-import type { EventAudience, EventCategory, EventRecurrence, PrayerName } from '../../types'
+import { Pill } from '../../components/Pill'
+import { LANGUAGE_OPTIONS, LANGUAGE_LABEL_KEYS } from '../events/language'
+import type {
+  EventAudience, EventCategory, EventLanguage, EventRecurrence, PrayerName,
+} from '../../types'
 import { colors, radius } from '../../theme/tokens'
 import { text } from '../../theme/text'
 import { noFontPadding } from '../../theme/fonts'
@@ -115,6 +119,28 @@ export function SubmitEventPage({ onBack }: { onBack: () => void }): React.JSX.E
           accessibilityLabel={t('submit.event.audienceLabel')}
           options={AUDIENCES.map(({ value, labelKey }) => ({ value, label: t(labelKey) }))}
         />
+      </FormField>
+
+      {/* The three are not mutually exclusive: a lecture held in Arabic with German
+          translation is both, so these toggle instead of replacing each other. Nothing
+          picked means the announcement did not state a language. */}
+      <FormField label={t('submit.event.languageLabel')}>
+        <View style={styles.pills}>
+          {LANGUAGE_OPTIONS.map((language) => (
+            <Pill
+              key={language}
+              label={t(LANGUAGE_LABEL_KEYS[language])}
+              active={data.languages.includes(language)}
+              onPress={() =>
+                update(
+                  'languages',
+                  data.languages.includes(language)
+                    ? data.languages.filter((l: EventLanguage) => l !== language)
+                    : [...data.languages, language],
+                )}
+            />
+          ))}
+        </View>
       </FormField>
 
       <FormField label={t('submit.event.addressLabel')} error={errors.address}>
@@ -268,6 +294,7 @@ export function SubmitEventPage({ onBack }: { onBack: () => void }): React.JSX.E
 
 const styles = StyleSheet.create({
   stack: { gap: 8 },
+  pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     flexDirection: 'row',

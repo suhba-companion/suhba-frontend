@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Clock, SunHorizon, Sun, Moon } from '@phosphor-icons/react'
 import type { Icon } from '@phosphor-icons/react'
 import { usePrayerTimes } from '@features/prayers/usePrayerTimes'
@@ -51,6 +52,7 @@ function ShoroukCol({ time }: { time: string }): JSX.Element {
 }
 
 export function PrayerTimesWidget(): JSX.Element {
+  const { t } = useTranslation()
   const { data, loading } = usePrayerTimes()
   const tick = useClockTick()
 
@@ -77,11 +79,11 @@ export function PrayerTimesWidget(): JSX.Element {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2 text-cream-card/70">
           <Clock size={14} weight="regular" aria-hidden="true" />
-          <span className="text-xs">Gebetszeiten</span>
+          <span className="text-xs">{t('prayers.widgetTitle')}</span>
         </div>
         {next !== null && (
           <span className="text-white font-semibold text-sm">
-            {formatCountdown(next.minutesLeft)} bis {next.prayer.nameDE}
+            {t('prayers.countdownUntil', { time: formatCountdown(next.minutesLeft, t), prayer: next.prayer.nameDE })}
           </span>
         )}
       </div>

@@ -22,9 +22,13 @@ export function EventsPage({ onAddEvent, footer }: EventsPageProps): React.JSX.E
   const { t } = useTranslation()
   const {
     filteredEvents, activeFilter, setFilter, audienceFilter, setAudienceFilter,
+    languageFilter, setLanguageFilter,
     query, setQuery, loading, error, retry,
   } = useEvents()
-  const activeFilterCount = (activeFilter === 'Alle' ? 0 : 1) + (audienceFilter === null ? 0 : 1)
+  const activeFilterCount =
+    (activeFilter === 'Alle' ? 0 : 1) +
+    (audienceFilter === null ? 0 : 1) +
+    (languageFilter === null ? 0 : 1)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
@@ -75,7 +79,14 @@ export function EventsPage({ onAddEvent, footer }: EventsPageProps): React.JSX.E
             onSetFilter={setFilter}
             activeAudience={audienceFilter}
             onSetAudience={setAudienceFilter}
-            onReset={() => { setFilter('Alle'); setAudienceFilter(null); setIsFilterOpen(false) }}
+            activeLanguage={languageFilter}
+            onSetLanguage={setLanguageFilter}
+            onReset={() => {
+              setFilter('Alle')
+              setAudienceFilter(null)
+              setLanguageFilter(null)
+              setIsFilterOpen(false)
+            }}
             onApply={() => setIsFilterOpen(false)}
           />
         )}

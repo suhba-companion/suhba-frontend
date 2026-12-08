@@ -10,6 +10,21 @@ Kuratierte Daten kommen in Suhba immer über Migrationen (`V9__seed_events.sql`,
 `V13`/`V14` für Halal), nicht über die öffentliche `POST /api/v1/events`-Route,
 die nur `PENDING` erzeugt.
 
+## 0. Woher der Flyer kommt
+
+`flyers/` ist der gemeinsame Posteingang: @SuhbaEventsBot (`scripts/fetch-flyers.sh`) und
+der Foto-Upload in der App (`scripts/fetch-app-flyers.sh`). Beide Wege stehen jedem offen.
+Neben jedem Bild liegt
+`<stamp>.von.txt` mit dem Absender, daneben optional `<stamp>.caption.txt` mit der
+Bildunterschrift. Vor dem Schreiben gilt:
+
+- Absender immer mitlesen und in der Rückmeldung an die Nutzerin nennen. Bei
+  App-Uploads steht dort `App-Einreichung (…)`; der Name ist unbestätigt.
+- Nur was auf dem Plakat steht, wird eingetragen. Eine Behauptung in der
+  Bildunterschrift ohne Plakat ist ein Hinweis, kein Event.
+- Werbung, Spendenaufrufe ohne Veranstaltung und alles Zweifelhafte nicht seeden,
+  sondern melden. Wiederholte Spammer kommen mit ihrer Chat-ID in `flyers/.blocked`.
+
 ## 1. Flyer auslesen
 
 Aus dem Bild ziehen und als kurze Liste an die Nutzerin zurückmelden, **bevor**
@@ -95,9 +110,16 @@ WITH new_events AS (
        'Aisha As-Siddiqa Moschee', NULL, true, NULL, 'APPROVED', 'seed', 0)
     RETURNING id
 )
-INSERT INTO event_categories (event_id, category)
-SELECT id, 'LECTURE' FROM new_events;
+cats AS (
+    INSERT INTO event_categories (event_id, category)
+    SELECT id, 'LECTURE' FROM new_events
+)
+INSERT INTO event_languages (event_id, language)
+SELECT id, 'ARABIC' FROM new_events;
 ```
+
+Nennt das Plakat keine Sprache, entfällt der `event_languages`-Teil und das
+`cats`-CTE wird wieder zum abschließenden `INSERT`.
 
 Hat **ein** Termin eine andere Kategorie als die anderen, braucht er ein eigenes
 CTE, denn `RETURNING id` unterscheidet die Zeilen sonst nicht.
@@ -109,8 +131,14 @@ Feldregeln:
   Plakat ausdrücklich an neue Musliminnen und Muslime richtet, bekommt `CLASS`
   **und** `NEW_MUSLIMS`. Zielgruppen-Kategorien nur vergeben, wenn das Plakat sie
   selbst nennt.
-- Es gibt **kein** Audience-Feld mehr (`V17` angelegt, `V18` entfernt). Zielgruppe
-  und Sprache gehören in die `description`.
+- `languages`: Kindtabelle `event_languages` seit `V38`, Werte `GERMAN, ENGLISH,
+  ARABIC`. Mehrere sind erlaubt und oft richtig: ein Vortrag auf Arabisch mit
+  deutscher Übersetzung bekommt `ARABIC` **und** `GERMAN`. Nur eintragen, was das
+  Plakat selbst nennt; sagt es nichts, bleibt die Sprache leer statt geraten. Die
+  Sprache gehört damit nicht mehr nur in die `description`.
+- `audience`: Spalte auf `events`, Werte `SISTERS_ONLY` und `BROTHERS_ONLY`, `NULL`
+  heißt offen für alle. (`V17` legte sie an, `V18` entfernte sie wieder, `V25` hat
+  sie zurückgebracht.) Nur setzen, wenn das Plakat die Einschränkung selbst nennt.
 - Der Beginn gehört nicht in die `description`, dafür ist `start_prayer` da.
 - `registration_url` muss mit `http://`/`https://` beginnen, sonst weglassen.
 - Kopf der Migration: Kommentar mit Quelle („Ankündigungsplakat der Moschee") und
@@ -124,8 +152,10 @@ Deutsche Texte:
   Antworten zur Behandlung'`. Die Position gehört nach vorne, weil die Event-Karte
   lange Titel hinten abschneidet. Vornamen und das Wort „Vortragsreihe" in die
   Beschreibung, damit der Titel kurz bleibt.
-- Beschreibung: vollständiges Originalthema + Beginn + Zielgruppe + Sprache,
-  ein Absatz, keine Emojis
+- Beschreibung: vollständiges Originalthema + Beginn, ein Absatz, keine Emojis.
+  Zielgruppe und Sprache stehen in ihren Feldern; in die Beschreibung gehören sie
+  nur, wenn das Plakat etwas sagt, das die Felder nicht abbilden ("Arabisch mit
+  deutscher Übersetzung, Fragen auf Deutsch möglich").
 - Umlaute direkt schreiben, kein Escaping; `''` für Apostrophe in SQL
 
 ## 5. Prüfen

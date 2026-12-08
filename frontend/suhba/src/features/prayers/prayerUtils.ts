@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next'
 import type { PrayerTimings } from '@services/prayerTimesService'
 
 export type PrayerKey = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha'
@@ -47,9 +48,9 @@ export function getNextPrayer(prayers: Prayer[]): NextPrayer {
   return { prayer: fajr, minutesLeft: 24 * 60 - currentMinutes + fajrMinutes }
 }
 
-export function formatCountdown(minutesLeft: number): string {
+export function formatCountdown(minutesLeft: number, t: TFunction): string {
   const h = Math.floor(minutesLeft / 60)
   const m = minutesLeft % 60
-  if (h > 0) return `${h}h ${m} Min.`
-  return `${m} Min.`
+  if (h > 0) return t('prayers.countdownHours', { hours: h, minutes: m })
+  return t('prayers.countdownMinutes', { minutes: m })
 }

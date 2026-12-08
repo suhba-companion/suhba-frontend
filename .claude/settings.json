@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/scripts/fetch-flyers.sh\" || true; \"$CLAUDE_PROJECT_DIR/scripts/fetch-app-flyers.sh\" || true",
+            "timeout": 120,
+            "statusMessage": "Flyer-Posteingang wird geholt…"
+          }
+        ]
+      }
+    ]
+  }
+}

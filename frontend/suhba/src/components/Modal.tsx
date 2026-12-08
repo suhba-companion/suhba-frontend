@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { X } from '@phosphor-icons/react'
 
 interface ModalProps {
@@ -8,6 +9,7 @@ interface ModalProps {
 }
 
 export function Modal({ onClose, title, children }: ModalProps): JSX.Element {
+  const { t } = useTranslation()
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
       if (e.key === 'Escape') onClose()
@@ -36,8 +38,8 @@ export function Modal({ onClose, title, children }: ModalProps): JSX.Element {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Schließen"
-            className="p-1.5 hover:bg-sage-tint rounded-full transition-colors text-text-muted shrink-0"
+            aria-label={t('common.close')}
+            className="p-1.5 rounded-full transition-colors text-text-muted hover:text-text-dark shrink-0"
           >
             <X size={18} aria-hidden="true" />
           </button>

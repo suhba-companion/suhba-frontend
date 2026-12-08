@@ -13,6 +13,7 @@ const MOCK_EVENT: Event = {
   categories: ['Vortrag'],
   isFree: true,
   requiresRegistration: false,
+  languages: [],
   distanceKm: 2.4,
 }
 

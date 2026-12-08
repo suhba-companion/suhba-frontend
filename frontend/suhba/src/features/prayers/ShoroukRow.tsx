@@ -8,8 +8,8 @@ interface ShoroukRowProps {
 export function ShoroukRow({ time }: ShoroukRowProps): JSX.Element {
   const { t } = useTranslation()
   return (
-    <li className="flex items-center gap-4 rounded-card px-4 py-2.5 border border-dashed border-sage-light bg-sage-tint/40">
-      <div className="flex items-center justify-center w-10 h-10 rounded-full bg-sage-tint shrink-0">
+    <li className="flex items-center gap-4 rounded-card px-4 py-2.5 border border-dashed border-sage-light">
+      <div className="flex items-center justify-center w-10 h-10 rounded-full bg-cream-bg shrink-0">
         <SunHorizon size={20} weight="regular" aria-hidden="true" className="text-moss" />
       </div>
       <div className="flex-1 min-w-0">

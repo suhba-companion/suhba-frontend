@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import i18next from 'i18next'
-import type { EventAudience, EventCategory, EventRecurrence, PrayerName } from '../../types'
+import type {
+  EventAudience, EventCategory, EventLanguage, EventRecurrence, PrayerName,
+} from '../../types'
 import { toSafeHttpUrl } from '../../utils/url'
 
 import { API_BASE } from '../../config'
@@ -20,6 +22,12 @@ const PRAYER_TO_ENUM: Record<PrayerName, string> = {
 const AUDIENCE_TO_ENUM: Record<EventAudience, string> = {
   'Nur Schwestern': 'SISTERS_ONLY',
   'Nur Brüder':     'BROTHERS_ONLY',
+}
+
+const LANGUAGE_TO_ENUM: Record<EventLanguage, string> = {
+  Deutsch:  'GERMAN',
+  Englisch: 'ENGLISH',
+  Arabisch: 'ARABIC',
 }
 
 const RECURRENCE_TO_ENUM: Record<EventRecurrence, string> = {
@@ -51,6 +59,8 @@ function toInstant(datetimeLocal: string): string {
 interface EventFormData {
   title: string
   categories: EventCategory[]
+  // Empty is allowed: an announcement that names no language should not force a guess.
+  languages: EventLanguage[]
   address: string
   district: string
   startTime: string
@@ -88,6 +98,7 @@ interface UseSubmitEventReturn {
 const INITIAL_DATA: EventFormData = {
   title: '',
   categories: [],
+  languages: [],
   address: '',
   district: '',
   startTime: '',
@@ -163,6 +174,7 @@ export function useSubmitEvent(): UseSubmitEventReturn {
         body: JSON.stringify({
           title: data.title.trim(),
           categories: data.categories.map((c) => CATEGORY_TO_ENUM[c]),
+          languages: data.languages.map((l) => LANGUAGE_TO_ENUM[l]),
           address: data.address.trim(),
           district: data.district.trim(),
           startTime: toInstant(data.startTime),

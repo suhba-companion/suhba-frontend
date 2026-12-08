@@ -18,6 +18,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
+        // Ein Manifest trägt genau eine Sprache. Die Installationssprache bleibt
+        // Deutsch; die App selbst schaltet zur Laufzeit auf Englisch um.
+        lang: 'de',
         name: 'Suhba — Muslimischer Begleiter in Wien',
         short_name: 'Suhba',
         description: 'Dein muslimischer Begleiter in Wien',

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { dateLocale } from '../../utils/dateLocale'
 import {
   HandsPraying, Microphone, BookOpen, Users, Person, SoccerBall,
   HandHeart, Question, MapPin, Clock, UserPlus, NotePencil, Repeat, PencilRuler
@@ -8,6 +9,7 @@ import { buildDirectionsUrl } from '@utils/maps'
 import { formatEventTime } from '@utils/eventTime'
 import type { Event, EventCategory } from '../../types'
 import { AUDIENCE_LABEL_KEYS } from './audience'
+import { LANGUAGE_LABEL_KEYS } from './language'
 import { formatRecurrence } from './recurrence'
 import { DistanceLabel } from '@components'
 
@@ -26,7 +28,7 @@ const CATEGORY_ICONS: Record<EventCategory, Icon> = {
 
 function formatDate(isoStr: string): string {
   const d = new Date(isoStr)
-  return d.toLocaleDateString('de-AT', {
+  return d.toLocaleDateString(dateLocale(), {
     weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Vienna',
   })
 }
@@ -114,6 +116,14 @@ export function EventCard({ event, onSelect }: EventCardProps): JSX.Element {
               {t('events.registrationRequired')}
             </span>
           )}
+          {event.languages.map((language) => (
+            <span
+              key={language}
+              className="text-[11px] font-medium text-moss bg-cream-card border border-sage-light px-2 py-0.5 rounded-pill whitespace-nowrap"
+            >
+              {t(LANGUAGE_LABEL_KEYS[language])}
+            </span>
+          ))}
           {event.audience !== undefined && (
             <span className="text-[11px] font-medium text-moss bg-cream-card border border-sage-light px-2 py-0.5 rounded-pill whitespace-nowrap">
               {t(AUDIENCE_LABEL_KEYS[event.audience])}

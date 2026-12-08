@@ -23,6 +23,11 @@ public class PublicWriteGuardFilter extends OncePerRequestFilter {
     // from being parsed into memory before bean validation ever sees it.
     private static final int MAX_BODY_BYTES = 64 * 1024;
 
+    // The one endpoint that takes a file. The app downscales a poster to a few hundred KB
+    // before uploading; this leaves room for a big one without letting the cap go away.
+    private static final String FLYER_PATH = "/api/v1/flyers";
+    private static final int MAX_FLYER_BYTES = 4 * 1024 * 1024;
+
     private static final Set<String> READ_METHODS = Set.of("GET", "HEAD", "OPTIONS");
     private static final Pattern UPVOTE_PATH = Pattern.compile("^/api/v1/[a-z-]+/\\d+/upvote$");
 
@@ -37,16 +42,24 @@ public class PublicWriteGuardFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
-        if (request.getContentLengthLong() > MAX_BODY_BYTES) {
+        String ip = ClientIpFilter.resolve(request);
+        String path = request.getRequestURI();
+        boolean isFlyerUpload = FLYER_PATH.equals(path);
+
+        if (request.getContentLengthLong() > (isFlyerUpload ? MAX_FLYER_BYTES : MAX_BODY_BYTES)) {
             reject(response, HttpStatus.PAYLOAD_TOO_LARGE, "Request body too large");
             return;
         }
 
-        String ip = ClientIpFilter.resolve(request);
-        String path = request.getRequestURI();
-
         if (!rateLimiter.tryWrite(ip)) {
             reject(response, HttpStatus.TOO_MANY_REQUESTS, "Too many submissions. Please try again later.");
+            return;
+        }
+
+        // An upload costs far more than a JSON submission: it crosses the wire, through
+        // the pool, into the database as a blob. Its own, much tighter budget.
+        if (isFlyerUpload && !rateLimiter.tryFlyer(ip)) {
+            reject(response, HttpStatus.TOO_MANY_REQUESTS, "Too many flyers. Please try again later.");
             return;
         }
 

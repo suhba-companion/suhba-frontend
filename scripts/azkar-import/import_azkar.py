@@ -333,17 +333,23 @@ def short_source(source):
     return source.partition(";")[0].strip()
 
 
-def hadith_grading(grading):
-    """Nur die Hadith-Einstufung, ohne den Qur'an-Anteil.
+def hadith_grading(grading, source):
+    """Die Einstufung, sofern die Quellzeile ueberhaupt eine traegt.
 
-    Ein Qur'an-Vers wird nicht eingestuft, "Einstufung: Qur'an" sagt also nichts,
-    was die Quelle nicht schon sagt. Was bleibt, betrifft immer einen Hadith:
-    "Qur'an / Tugend hasan" -> "Tugend hasan"  (die Tugend steht im Hadith)
-    "Qur'an / Sahih"        -> "Sahih"         (der Text kommt ueber einen Hadith)
-    "Qur'an"                -> None            (die Zeile faellt ganz weg)
+    Steht in der Quellzeile der Qur'an, faellt die Einstufung ganz weg. Der Vers
+    steht im Qur'an, das sagt die Quelle schon, und eingestuft wuerde dort nicht
+    der Text, sondern der Hadith ueber seine Tugend:
+    "Qur'an"                neben "Qur'an 2:255"  -> None
+    "Qur'an / Tugend hasan" neben "Qur'an 112"    -> None
+
+    Nennt die Quellzeile dagegen einen Hadith, bleibt dessen Einstufung stehen,
+    auch wenn der Text selbst aus dem Qur'an stammt:
+    "Qur'an / Sahih"        neben "al-Bukhari 5009" -> "Sahih"
     """
-    rest = [part.strip() for part in grading.split("/") if part.strip() != "Qur'an"]
-    return " / ".join(rest) or None
+    if source.startswith("Qur'an"):
+        return None
+    parts = [part.strip() for part in grading.split("/") if part.strip() != "Qur'an"]
+    return " / ".join(parts) or None
 
 
 def finalize(lists, titles):
@@ -359,7 +365,7 @@ def finalize(lists, titles):
             card["source"] = short_source(card["source"])
             for field in ("grading", "gradingEn"):
                 if field in card:
-                    kept = hadith_grading(card[field])
+                    kept = hadith_grading(card[field], card["source"])
                     if kept is None:
                         del card[field]
                     else:

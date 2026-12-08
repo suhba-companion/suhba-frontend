@@ -17,7 +17,7 @@ export function RegistrationLink({ url }: RegistrationLinkProps): JSX.Element {
   const copyLabel = t(copied ? 'events.linkCopied' : 'events.copyLink')
 
   return (
-    <div className="flex items-center gap-2 bg-sage-tint rounded-card p-3">
+    <div className="flex items-center gap-2 bg-cream-card border border-divider rounded-card p-3">
       <a
         href={url}
         target="_blank"

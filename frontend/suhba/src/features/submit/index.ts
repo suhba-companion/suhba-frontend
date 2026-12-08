@@ -1,3 +1,5 @@
 export { SubmitSpotPage } from './SubmitSpotPage'
 export { SubmitBusinessPage } from './SubmitBusinessPage'
-export { SubmitEventPage } from './SubmitEventPage'
+export { SubmitEventForm } from './SubmitEventForm'
+export { FlyerUpload } from './FlyerUpload'
+export { AddEventModal } from './AddEventModal'

@@ -4,8 +4,9 @@ import { Card } from '../../components/Card'
 import { Pill } from '../../components/Pill'
 import { Sect } from '../../components/Sect'
 import type { EventFilter } from './useEvents'
-import type { EventAudience, EventCategory } from '../../types'
+import type { EventAudience, EventCategory, EventLanguage } from '../../types'
 import { AUDIENCE_OPTIONS, AUDIENCE_LABEL_KEYS } from './audience'
+import { LANGUAGE_OPTIONS, LANGUAGE_LABEL_KEYS } from './language'
 import { colors } from '../../theme/tokens'
 import { noFontPadding } from '../../theme/fonts'
 
@@ -25,12 +26,15 @@ interface EventsFilterProps {
   onSetFilter: (f: EventFilter) => void
   activeAudience: EventAudience | null
   onSetAudience: (a: EventAudience | null) => void
+  activeLanguage: EventLanguage | null
+  onSetLanguage: (l: EventLanguage | null) => void
   onReset: () => void
   onApply: () => void
 }
 
 export function EventsFilter({
-  activeFilter, onSetFilter, activeAudience, onSetAudience, onReset, onApply,
+  activeFilter, onSetFilter, activeAudience, onSetAudience,
+  activeLanguage, onSetLanguage, onReset, onApply,
 }: EventsFilterProps): React.JSX.Element {
   const { t } = useTranslation()
 
@@ -73,6 +77,20 @@ export function EventsFilter({
               label={t(AUDIENCE_LABEL_KEYS[audience])}
               active={activeAudience === audience}
               onPress={() => onSetAudience(activeAudience === audience ? null : audience)}
+            />
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.group}>
+        <Sect label={t('events.filter_.language')} />
+        <View style={styles.pills}>
+          {LANGUAGE_OPTIONS.map((language) => (
+            <Pill
+              key={language}
+              label={t(LANGUAGE_LABEL_KEYS[language])}
+              active={activeLanguage === language}
+              onPress={() => onSetLanguage(activeLanguage === language ? null : language)}
             />
           ))}
         </View>

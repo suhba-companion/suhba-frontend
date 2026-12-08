@@ -1,26 +1,29 @@
 import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useVirtualizer } from '@tanstack/react-virtual'
+import { CalendarPlus } from '@phosphor-icons/react'
 import { Modal, LoadingState, LocationNotice } from '@components'
+import { AddEventModal } from '@features/submit'
 import { useEvents } from './useEvents'
 import { EventCard } from './EventCard'
 import { EventDetailModal } from './EventDetailModal'
 import { EventsFilter } from './EventsFilter'
 import type { Event } from '../../types'
 
-interface EventsPageProps {
-  onAddEvent?: () => void
-}
-
-export function EventsPage({ onAddEvent }: EventsPageProps): JSX.Element {
+export function EventsPage(): JSX.Element {
   const { t } = useTranslation()
   const {
     filteredEvents, activeFilter, setFilter, audienceFilter, setAudienceFilter,
+    languageFilter, setLanguageFilter,
     query, setQuery, loading,
   } = useEvents()
-  const activeFilterCount = (activeFilter === 'Alle' ? 0 : 1) + (audienceFilter === null ? 0 : 1)
+  const activeFilterCount =
+    (activeFilter === 'Alle' ? 0 : 1) +
+    (audienceFilter === null ? 0 : 1) +
+    (languageFilter === null ? 0 : 1)
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const [isAddOpen, setIsAddOpen] = useState(false)
   const parentRef = useRef<HTMLDivElement>(null)
 
   const virtualizer = useVirtualizer({
@@ -71,15 +74,14 @@ export function EventsPage({ onAddEvent }: EventsPageProps): JSX.Element {
                 {loading ? '…' : t('events.count', { count: filteredEvents.length })}
               </span>
 
-              {onAddEvent && (
-                <button
-                  type="button"
-                  onClick={onAddEvent}
-                  className="shrink-0 text-xs font-medium text-primary hover:text-moss transition-colors"
-                >
-                  {t('events.addEvent')}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => setIsAddOpen(true)}
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-primary bg-cream-card px-3 py-1.5 text-xs font-medium text-primary hover:border-moss hover:text-moss active:border-moss active:text-moss transition-colors"
+              >
+                <CalendarPlus size={14} weight="bold" aria-hidden="true" />
+                {t('events.addEvent')}
+              </button>
             </div>
           </div>
 
@@ -89,7 +91,14 @@ export function EventsPage({ onAddEvent }: EventsPageProps): JSX.Element {
               onSetFilter={setFilter}
               activeAudience={audienceFilter}
               onSetAudience={setAudienceFilter}
-              onReset={() => { setFilter('Alle'); setAudienceFilter(null); setIsFilterOpen(false) }}
+              activeLanguage={languageFilter}
+              onSetLanguage={setLanguageFilter}
+              onReset={() => {
+                setFilter('Alle')
+                setAudienceFilter(null)
+                setLanguageFilter(null)
+                setIsFilterOpen(false)
+              }}
               onApply={() => setIsFilterOpen(false)}
             />
           )}
@@ -138,6 +147,8 @@ export function EventsPage({ onAddEvent }: EventsPageProps): JSX.Element {
           <EventDetailModal event={selectedEvent} />
         </Modal>
       )}
+
+      {isAddOpen && <AddEventModal onClose={() => setIsAddOpen(false)} />}
     </>
   )
 }

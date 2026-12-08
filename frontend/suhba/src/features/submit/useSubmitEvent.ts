@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import i18next from 'i18next'
-import type { EventAudience, EventCategory, EventRecurrence, PrayerName } from '../../types'
+import type {
+  EventAudience, EventCategory, EventLanguage, EventRecurrence, PrayerName,
+} from '../../types'
 import { toSafeHttpUrl } from '@utils/url'
 import { geocodeAddress } from '@utils/geocode'
 
@@ -14,6 +16,12 @@ const PRAYER_TO_ENUM: Record<PrayerName, string> = {
   Asr:     'ASR',
   Maghrib: 'MAGHRIB',
   Isha:    'ISHA',
+}
+
+const LANGUAGE_TO_ENUM: Record<EventLanguage, string> = {
+  Deutsch:  'GERMAN',
+  Englisch: 'ENGLISH',
+  Arabisch: 'ARABIC',
 }
 
 const AUDIENCE_TO_ENUM: Record<EventAudience, string> = {
@@ -47,9 +55,11 @@ function toInstant(datetimeLocal: string): string {
   return Number.isNaN(parsed.getTime()) ? datetimeLocal : parsed.toISOString()
 }
 
-interface EventFormData {
+export interface EventFormData {
   title: string
   categories: EventCategory[]
+  // Empty is allowed: an announcement that names no language should not force a guess.
+  languages: EventLanguage[]
   address: string
   district: string
   startTime: string
@@ -71,10 +81,10 @@ interface EventFormData {
   isFree: boolean
 }
 
-type EventFormErrors = Partial<Record<keyof EventFormData, string>>
+export type EventFormErrors = Partial<Record<keyof EventFormData, string>>
 type SubmitStatus = 'idle' | 'loading' | 'success' | 'error'
 
-interface UseSubmitEventReturn {
+export interface UseSubmitEventReturn {
   data: EventFormData
   errors: EventFormErrors
   status: SubmitStatus
@@ -84,9 +94,13 @@ interface UseSubmitEventReturn {
   submit: () => Promise<void>
 }
 
+/** Was eine Feldgruppe des Formulars von useSubmitEvent braucht. */
+export type EventFieldsForm = Pick<UseSubmitEventReturn, 'data' | 'errors' | 'update'>
+
 const INITIAL_DATA: EventFormData = {
   title: '',
   categories: [],
+  languages: [],
   address: '',
   district: '',
   startTime: '',
@@ -165,6 +179,7 @@ export function useSubmitEvent(): UseSubmitEventReturn {
         body: JSON.stringify({
           title: data.title.trim(),
           categories: data.categories.map((c) => CATEGORY_TO_ENUM[c]),
+          languages: data.languages.map((l) => LANGUAGE_TO_ENUM[l]),
           address: data.address.trim(),
           district: data.district.trim(),
           startTime: toInstant(data.startTime),

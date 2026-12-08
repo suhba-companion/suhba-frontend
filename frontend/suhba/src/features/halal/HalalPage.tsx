@@ -5,6 +5,7 @@ import { LoadingState, LocationNotice } from '@components'
 import { useHalal, type HalalSort } from './useHalal'
 import { HalalFilter } from './HalalFilter'
 import { HalalBusinessCard } from './HalalBusinessCard'
+import { HalalNotice } from './HalalNotice'
 
 
 interface HalalPageProps {
@@ -89,9 +90,12 @@ export function HalalPage({ onAddBusiness, onBusinessSelect }: HalalPageProps): 
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs text-text-muted">
-              {t('halal.count', { count: totalCount })}
-            </span>
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-xs text-text-muted truncate">
+                {t('halal.count', { count: totalCount })}
+              </span>
+              <HalalNotice />
+            </div>
 
             <button
               type="button"

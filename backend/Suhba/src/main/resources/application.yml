@@ -8,6 +8,12 @@ server:
         same-site: lax
 
 spring:
+  servlet:
+    multipart:
+      # Only /api/v1/flyers takes a file. Tomcat rejects a bigger part before the request
+      # reaches the controller, and PublicWriteGuardFilter caps the whole body at 4MB.
+      max-file-size: 3MB
+      max-request-size: 4MB
   datasource:
     url: ${DB_DATASOURCE}
     username: ${DB_USERNAME}

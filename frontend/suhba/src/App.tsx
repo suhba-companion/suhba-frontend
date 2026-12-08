@@ -1,17 +1,17 @@
 import { useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
-import { TopBar, NavBar, SideBar, ErrorBoundary, Modal, PrayerCountdown } from '@components'
+import { TopBar, NavBar, SideBar, ErrorBoundary, Modal, PrayerCountdown, LanguageSwitcher } from '@components'
 import type { NavTab } from '@components'
 import { HomePage } from '@features/home'
 import { SpotsPage, SpotDetailPage } from '@features/spots'
 import { HalalUnavailablePage } from '@features/halal'
 import { EventsPage, EventDetailPage } from '@features/events'
 import { AzkarPage } from '@features/azkar'
-import { SubmitSpotPage, SubmitBusinessPage, SubmitEventPage } from '@features/submit'
+import { SubmitSpotPage, SubmitBusinessPage } from '@features/submit'
 import { LegalPage, LegalLinks, useLegalRoute } from '@features/legal'
 import { SocialLinks } from '@features/social'
 
-type FormView = 'submit-spot' | 'submit-business' | 'submit-event' | null
+type FormView = 'submit-spot' | 'submit-business' | null
 
 function App(): JSX.Element {
   const { t } = useTranslation()
@@ -37,7 +37,6 @@ function App(): JSX.Element {
   const formTitles: Record<NonNullable<FormView>, string> = {
     'submit-spot': t('topBar.formSpot'),
     'submit-business': t('topBar.formBusiness'),
-    'submit-event': t('topBar.formEvent'),
   }
 
   const showBack = activeForm !== null || legalDocument !== null
@@ -57,9 +56,6 @@ function App(): JSX.Element {
     }
     if (activeForm === 'submit-business') {
       return <SubmitBusinessPage onBack={() => setActiveForm(null)} />
-    }
-    if (activeForm === 'submit-event') {
-      return <SubmitEventPage onBack={() => setActiveForm(null)} />
     }
     if (activeTab === 'start') {
       return (
@@ -82,12 +78,12 @@ function App(): JSX.Element {
       return <HalalUnavailablePage onAddBusiness={() => setActiveForm('submit-business')} />
     }
     if (activeTab === 'events') {
-      return <EventsPage onAddEvent={() => setActiveForm('submit-event')} />
+      return <EventsPage />
     }
     if (activeTab === 'azkar') {
       return <AzkarPage />
     }
-    return <EventsPage onAddEvent={() => setActiveForm('submit-event')} />
+    return <EventsPage />
   }
 
   return (
@@ -96,7 +92,8 @@ function App(): JSX.Element {
         activeTab={activeTab}
         onTabChange={handleTabChange}
         footer={
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col items-start gap-3">
+            <LanguageSwitcher variant="dark" />
             <SocialLinks variant="dark" />
             <LegalLinks variant="dark" onSelect={openLegal} />
           </div>
@@ -115,7 +112,8 @@ function App(): JSX.Element {
           {/* § 5 ECG: Impressum und Datenschutz müssen aus jeder Ansicht erreichbar sein.
               Auf Desktop leistet das die Sidebar, auf Mobil dieser Footer. */}
           {legalDocument === null && (
-            <footer className="lg:hidden px-4 pb-6 pt-2 flex flex-col gap-3">
+            <footer className="lg:hidden px-4 pb-6 pt-2 flex flex-col items-center gap-3">
+              <LanguageSwitcher />
               <SocialLinks />
               <LegalLinks onSelect={openLegal} />
             </footer>

@@ -1,4 +1,6 @@
-import type { Event, EventAudience, EventCategory, EventRecurrence, PrayerName } from '../types'
+import type {
+  Event, EventAudience, EventCategory, EventLanguage, EventRecurrence, PrayerName,
+} from '../types'
 import type { GeoPosition } from '../hooks/useGeolocation'
 import { roundKm } from '../utils/geo'
 import { toSafeHttpUrl } from '../utils/url'
@@ -11,6 +13,8 @@ const NEARBY_RADIUS_KM = 15
 type BackendPrayer = 'FAJR' | 'DHUHR' | 'ASR' | 'MAGHRIB' | 'ISHA'
 
 type BackendAudience = 'SISTERS_ONLY' | 'BROTHERS_ONLY'
+
+type BackendLanguage = 'GERMAN' | 'ENGLISH' | 'ARABIC'
 
 type BackendRecurrence = 'WEEKLY' | 'BIWEEKLY' | 'MONTHLY'
 
@@ -38,6 +42,8 @@ type BackendEvent = {
   registrationUrl: string | null
   requiresRegistration: boolean
   audience: BackendAudience | null
+  // Absent on an older backend, so every read has to tolerate undefined.
+  languages?: BackendLanguage[] | null
   status: string
   upvotes: number
   distanceKm: number | null
@@ -59,6 +65,12 @@ const CATEGORY_MAP: Record<BackendCategory, EventCategory> = {
 const AUDIENCE_MAP: Record<BackendAudience, EventAudience> = {
   SISTERS_ONLY:  'Nur Schwestern',
   BROTHERS_ONLY: 'Nur Brüder',
+}
+
+const LANGUAGE_MAP: Record<BackendLanguage, EventLanguage> = {
+  GERMAN:  'Deutsch',
+  ENGLISH: 'Englisch',
+  ARABIC:  'Arabisch',
 }
 
 const RECURRENCE_MAP: Record<BackendRecurrence, EventRecurrence> = {
@@ -98,6 +110,10 @@ function toFrontendEvent(dto: BackendEvent): Event {
     registrationUrl: toSafeHttpUrl(dto.registrationUrl ?? undefined),
     requiresRegistration: dto.requiresRegistration,
     audience: dto.audience != null ? AUDIENCE_MAP[dto.audience] : undefined,
+    // An unknown language is dropped, never rendered raw and never thrown on.
+    languages: (dto.languages ?? [])
+      .map((l) => LANGUAGE_MAP[l])
+      .filter((l): l is EventLanguage => l !== undefined),
     distanceKm: dto.distanceKm != null ? roundKm(dto.distanceKm) : undefined,
   }
 }

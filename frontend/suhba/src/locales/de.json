@@ -13,7 +13,11 @@
     "openCounter": "Dhikr zählen",
     "formSpot": "Ort hinzufügen",
     "formBusiness": "Betrieb hinzufügen",
-    "formEvent": "Event vorschlagen"
+    "back": "Zurück"
+  },
+  "language": {
+    "label": "Sprache",
+    "switchTo": "Auf {{language}} umstellen"
   },
   "home": {
     "quickAccess": "Schnellzugriff",
@@ -21,6 +25,9 @@
     "nearbyEmpty": "Nichts in der Nähe gefunden.",
     "nearbyLoading": "Wird geladen…",
     "nearbyError": "Inhalte konnten nicht geladen werden.",
+    "feedToday": "Heute {{time}}",
+    "feedJuma": "Juma {{time}}",
+    "feedOpen": "Offen",
     "azkar": "Azkar",
     "azkarLink": "Azkar öffnen",
     "tiles": {
@@ -122,6 +129,17 @@
       "title": "Halal Spots sind zurzeit nicht verfügbar",
       "body": "Wir arbeiten gerade an einer zuverlässigen Liste, die nur Betriebe anzeigt, die zu 100 % halal sind.",
       "suggest": "+ Betrieb vorschlagen"
+    },
+    "notice": {
+      "title": "Hinweis zu Halal-Angaben",
+      "paragraphs": [
+        "Die Halal-Informationen in diesem Bereich beruhen auf den Angaben der jeweiligen Restaurants und Betriebe. Lieferketten, Herkunft der Zutaten und Zubereitung können wir nicht selbst überprüfen. Deshalb übernehmen wir keine Garantie dafür, dass die Angaben richtig, vollständig und aktuell sind.",
+        "Das prüfen Halal-Zertifizierungsstellen: Lieferanten, Zutaten, Herkunft des Fleisches und die Abläufe in der Küche, jeweils nach den Richtlinien der ausstellenden Stelle. Wir sind keine solche Stelle.",
+        "Bitte informiere dich selbst, bevor du eine Entscheidung triffst, zum Beispiel direkt beim Restaurant oder bei der Stelle, die ein vorhandenes Halal-Zertifikat ausgestellt hat."
+      ],
+      "dontShowAgain": "Nicht mehr anzeigen",
+      "confirm": "Verstanden",
+      "openLabel": "Hinweis zu Halal-Angaben anzeigen"
     },
     "stars": "{{rating}} Sterne",
     "detail": {
@@ -306,7 +324,6 @@
       "submitting": "Wird gesendet…",
       "successTitle": "Vielen Dank!",
       "successText": "Dein Event wurde eingereicht und wird geprüft.",
-      "backButton": "Zurück",
       "errorText": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
       "titleRequired": "Titel ist erforderlich",
       "categoryRequired": "Mindestens eine Kategorie ist erforderlich",
@@ -316,7 +333,40 @@
       "startTimeRequired": "Startzeit ist erforderlich",
       "startDateRequired": "Datum ist erforderlich",
       "registrationUrlInvalid": "Bitte einen gültigen Link eingeben (https://…)",
-      "recurrenceUntilInvalid": "Das Enddatum liegt vor dem ersten Termin."
+      "recurrenceUntilInvalid": "Das Enddatum liegt vor dem ersten Termin.",
+      "languageLabel": "Sprache der Veranstaltung",
+      "sectionWhat": "Was",
+      "sectionWhen": "Wann",
+      "sectionWhere": "Wo",
+      "sectionWho": "Für wen",
+      "sectionOrganiser": "Veranstalter & Anmeldung",
+      "doneButton": "Schließen"
+    },
+    "choice": {
+      "title": "Veranstaltung eintragen",
+      "flyerLabel": "Plakat fotografieren",
+      "flyerHint": "Foto schicken, wir lesen es und tragen alles ein. Dauert ein paar Sekunden.",
+      "formLabel": "Selbst eintragen",
+      "formHint": "Das Formular ausfüllen, Feld für Feld.",
+      "flyerTitle": "Plakat senden",
+      "back": "Zurück",
+      "toFlyer": "Lieber doch nur das Plakat schicken?"
+    },
+    "flyer": {
+      "title": "Nur ein Plakat?",
+      "text": "Foto vom Plakat auswählen, statt das Formular auszufüllen. Wir lesen es und tragen die Veranstaltung ein.",
+      "choose": "Foto auswählen",
+      "another": "Anderes Foto",
+      "previewAlt": "Gewähltes Plakat",
+      "captionLabel": "Hinweis zum Plakat (optional)",
+      "captionPlaceholder": "z. B. Datum, falls es schwer zu lesen ist",
+      "send": "Flyer senden",
+      "sending": "Wird gesendet…",
+      "successTitle": "Jazak Allahu khayran!",
+      "successText": "Dein Plakat ist angekommen und wird geprüft. Danach findest du die Veranstaltung hier in Suhba.",
+      "errorType": "Das ist kein Bild. Bitte ein Foto auswählen.",
+      "errorSize": "Das Bild ist zu groß. Bitte ein kleineres auswählen.",
+      "errorFailed": "Senden hat nicht geklappt. Bitte versuche es erneut."
     }
   },
   "prayers": {
@@ -329,7 +379,12 @@
     "offlineWarning": "Gebetszeiten vom {{date}} – können leicht abweichen",
     "additionalTimes": "Weitere Zeiten",
     "sunrise": "Sonnenaufgang",
-    "midnight": "Mitternacht"
+    "midnight": "Mitternacht",
+    "widgetTitle": "Gebetszeiten",
+    "until": "bis",
+    "countdownUntil": "{{time}} bis {{prayer}}",
+    "countdownHours": "{{hours}}h {{minutes}} Min.",
+    "countdownMinutes": "{{minutes}} Min."
   },
   "sort": {
     "distanz": "Distanz",
@@ -343,7 +398,7 @@
     "filterToday": "Heute",
     "filterThisWeek": "Diese Woche",
     "count": "{{count}} Events",
-    "addEvent": "+ Event vorschlagen",
+    "addEvent": "Event vorschlagen",
     "loading": "Events werden geladen…",
     "empty": "Keine Events gefunden.",
     "notFound": "Event nicht gefunden.",
@@ -366,8 +421,12 @@
       "category": "Kategorie",
       "audience": "Zielgruppe",
       "reset": "Zurücksetzen",
-      "apply": "Anwenden"
-    }
+      "apply": "Anwenden",
+      "language": "Sprache"
+    },
+    "languageGerman": "Deutsch",
+    "languageEnglish": "Englisch",
+    "languageArabic": "Arabisch"
   },
   "social": {
     "label": "Suhba in sozialen Medien",
@@ -524,8 +583,9 @@
         {
           "heading": "Lokale Speicherung im Browser",
           "paragraphs": [
-            "Suhba ist eine Progressive Web App und speichert Daten wie zuletzt angesehene Orte, Filtereinstellungen und Azkar-Zähler lokal auf deinem Gerät, damit die App auch offline funktioniert.",
-            "Diese Daten verlassen dein Gerät nicht. Wir setzen keine Tracking-Cookies und verwenden keine Analyse- oder Werbedienste."
+            "Suhba ist eine Progressive Web App. Auf deinem Gerät speichern wir genau zwei Einstellungen: deine Sprachwahl und die Information, dass du den Hinweis zu den Halal Spots weggeklickt hast.",
+            "Damit die App auch offline funktioniert, legt sie zusätzlich die Programmdateien sowie bereits geladene Kartenausschnitte in einem Zwischenspeicher ab.",
+            "Diese Daten enthalten keine personenbezogenen Angaben, verlassen dein Gerät nicht und lassen sich jederzeit löschen, indem du die Websitedaten in deinem Browser entfernst. Wir setzen keine Tracking-Cookies und verwenden keine Analyse- oder Werbedienste."
           ]
         },
         {
@@ -575,5 +635,11 @@
     "denied": "Standort nicht freigegeben – Entfernungen ab Wien-Mitte",
     "retry": "Erneut versuchen",
     "asTheCrowFlies": "Luftlinie"
+  },
+  "common": {
+    "loading": "Laden…",
+    "close": "Schließen",
+    "errorTitle": "Etwas ist schiefgelaufen.",
+    "errorBody": "Bitte versuche es erneut."
   }
 }

@@ -1,37 +1,60 @@
-No account, no login, no credentials are needed. Nothing in the app is gated.
+No account, login or credentials are needed. Nothing is gated, there is no in-app purchase
+and no paid content, so there is no demo account.
 
 1. SCREEN RECORDING
-[LINK EINFÜGEN]
+The recording is attached to this submission as suhba-app-review-recording.mp4.
+Physical iPhone, current iOS, 1:33, uncut, live data, German UI. It begins with launching
+the app from the Home Screen. 0:00 launch. 0:03 Start: Vienna prayer times with countdown,
+dhikr carousel, nearby items. 0:06 Gebetsorte: 56 prayer spots, list or map, filters,
+distance, Route. 0:13 spot detail. 0:16 Events, 0:19 event detail. 0:22 Azkar & Duaa, each
+card with Arabic, transliteration, German meaning and its source; 0:28 the tasbih counter.
+0:46 Impressum. 0:52 privacy policy. 0:58 "+ Hinzufuegen", the suggestion form; 1:28
+confirmation; 1:31 the new entry is not in the list, because it is held for review.
 
-2. PURPOSE AND TARGET AUDIENCE
-Suhba Companion is a free reference app for the Muslim community in Vienna, Austria, and for Muslim visitors to the city. It answers the practical daily questions: when is the next prayer, where is the nearest place to pray, what community events are on this week, and what are the morning and evening remembrances together with their sources. That information is otherwise scattered across outdated websites, social media groups and word of mouth. There is no advertising, no tracking, no in-app purchase and no paid content.
+2. USER-GENERATED CONTENT
+Users can only suggest a prayer spot or an event (0:58 to 1:33). There are no comments,
+ratings, photo uploads, chat or profiles, and no user-to-user contact. Submissions are
+anonymous: no name, no e-mail, no accounts. Nothing submitted ever appears in the app
+before we approve it. Each submission is stored with the status PENDING and the endpoints
+the app reads return only APPROVED entries; the recording shows this at 1:28 to 1:33. We
+check every submission by hand. As nothing is published unmoderated and no user can be
+reached, there is no user to block. A published entry can be reported to
+suhba.companion@gmail.com, which the app shows under Impressum (0:46); we remove violating
+content within 24 hours.
 
-3. SETTING UP AND ACCESSING THE MAIN FEATURES
-Launch the app; all four tabs are immediately usable.
-- Start: today's prayer times for Vienna with a countdown to the next prayer, a dhikr carousel, and nearby items.
-- Gebetsorte: prayer spots and mosques in Vienna as a list or on a map, filterable by Friday prayer, wudu, women's area, parking, hijab and prayer clothes. The list shows the places within 15 km of your position, around 58 of them from the city centre. "Route" opens directions in Google Maps, in the Google Maps app when it is installed and in the browser otherwise.
-- Events: community events in Vienna with date and category filters.
-- Azkar & Duaa: morning and evening remembrances plus countable dhikr formulas. Each card shows Arabic, transliteration, the German meaning and its source.
+3. PURPOSE AND TARGET AUDIENCE
+A free reference app for the Muslim community in Vienna, Austria, and for Muslim visitors.
+It answers the practical daily questions: when is the next prayer, where can I pray
+nearby, what community events are on this week, and what are the morning and evening
+remembrances with their sources. That information is otherwise scattered over outdated
+websites and social media. No advertising, no tracking, no purchases.
 
-Location access is optional. If it is denied, the app computes every distance from the centre of Vienna and all features keep working. To see location-dependent results as intended, please allow location while in use, or set the device location to Vienna (48.2082, 16.3738).
+4. ACCESSING THE MAIN FEATURES
+Launch the app; all four tabs work at once. Start: prayer times with countdown.
+Gebetsorte: prayer spots as list or map, filters for Friday prayer, wudu, women's area,
+parking, hijab and prayer clothes; "Route" opens directions in Google Maps. Events: date
+and category filters. Azkar & Duaa: morning and evening remembrances plus a tasbih
+counter. Location is optional: if denied, distances are computed from the centre of Vienna
+and everything keeps working. For location-dependent results, allow location while in use
+or set the device location to Vienna (48.2082, 16.3738). The interface is German, because
+the app serves a German-speaking city.
 
-The interface language is German, because the app serves a German-speaking city.
+5. EXTERNAL SERVICES
+Our own backend (Spring Boot on Render, https://suhba-backend.onrender.com) serves all
+content, with a PostgreSQL database on Supabase that only the backend reaches. Apple
+MapKit through react-native-maps for the map, Apple CLGeocoder through expo-location for
+location and addresses, Google Maps only as the target of the "Route" link. Prayer times
+come from the Islamic Centre Vienna calendar (point 7). No analytics, advertising,
+authentication, payment or AI services, and no WebView.
 
-4. EXTERNAL SERVICES USED FOR CORE FUNCTIONALITY
-- Our own backend (Spring Boot, hosted on Render, https://suhba-backend.onrender.com). It serves prayer times, prayer spots and events. All app content comes from here.
-- Prayer times originate from the prayer time calendar published annually by the Islamic Centre Vienna (Islamisches Zentrum Wien); see point 6.
-- A PostgreSQL database hosted on Supabase, reached only by our backend. The app never contacts it directly.
-- Apple MapKit, through react-native-maps, for the map inside the app.
-- Google Maps, only as the destination of the "Route" button, which opens a directions link. Nothing is sent to Google while the app is running.
-- Apple CLGeocoder, through expo-location, for the device location and for resolving addresses.
+6. REGIONAL DIFFERENCES
+None. The app behaves identically in every region; its Vienna-specific content is the same
+in every country.
 
-No third-party analytics, advertising, authentication, payment or AI services are used. The app contains no WebView.
-
-5. REGIONAL DIFFERENCES
-None. The app behaves identically in every region and nothing is region-gated. Its content is specific to Vienna, so a user in any country sees the same Viennese prayer times, places and events.
-
-6. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
-The app is not part of a regulated industry. It takes no payments and handles no health, financial or medical data.
-The Azkar and Duaa texts are quotations from the Qur'an and from authenticated (sahih) hadith collections, religious texts in the public domain. Every entry displays its source.
-Prayer times are the calculated times for the city of Vienna and are taken from the prayer time calendar that the Islamic Centre Vienna (Islamisches Zentrum Wien) publishes online every year for public use. Prayer times are astronomical facts derived from the sun's position for a given date and location; we reproduce the times only, not any editorial, graphical or design element of that calendar.
-Prayer spots and events describe publicly accessible places and public community events; the data is maintained by us and suggested by the community.
+7. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
+Not a regulated industry; no payments, no health or financial data. Azkar and Duaa are
+quotations from the Qur'an and sahih hadith, public-domain religious texts, each shown
+with its source. Prayer times are taken from the calendar that the Islamic Centre Vienna
+publishes online each year; they are astronomical facts for a date and a place, and we
+reproduce the times only, not any design element. Prayer spots and events are public
+places and public community events, moderated as described in point 2.

@@ -179,7 +179,7 @@ primary:     "#485530"   // top bar, bottom nav, buttons, CTAs
 moss:        "#5A6840"   // gradients, accents
 sage:        "#7A8560"   // inactive nav icons
 sageLight:   "#A8B28A"   // borders, map tint
-sageTint:    "#E0D8C8"   // filter active bg, info panels
+sageTint:    "#DAF1DE"   // NUR Chips und Badges — nie als Flächen-Hintergrund
 creamBg:     "#EBE0CC"   // screen background
 creamCard:   "#F7F2E8"   // card background
 border:      "#D4C9B0"   // all borders
@@ -204,6 +204,10 @@ textMuted:   "#5E5E46"   // labels, secondary
 - Bottom nav: background: primary, active = creamCard + white underline bar
 - Gradient hero: `linear-gradient(140deg, #485530, #5A6840)`
 - All colour values via CSS custom properties — never hardcoded in components
+- `sage-tint` (#DAF1DE) ist eine Chip-/Badge-Farbe. Keine Fläche damit füllen: keine
+  Icon-Kreise, keine Hinweis-Boxen, keine Panels. Flächen sind creamCard oder creamBg,
+  abgesetzt über `border-divider`; ein Icon steht ohne Plättchen, oder auf creamBg,
+  wenn es in einer Liste mit anderen Icon-Kreisen in einer Spalte stehen muss
 
 ---
 
@@ -319,6 +323,7 @@ The client never talks to the database directly — the backend owns all DB acce
 | `/api/v1/halal-spots` | Curated halal directory |
 | `/api/v1/prayer-spots` | Community-submitted spots |
 | `/api/v1/events` | Home feed items |
+| `/api/v1/flyers` | Poster photos uploaded in the app, parked for review |
 | `/api/v1/prayer-times` | IZW prayer time calendar |
 
 > The backend's Postgres runs on Supabase, but only as a plain database reached over
@@ -334,6 +339,7 @@ src/services/
   masjidiService.ts
   halalService.ts
   eventService.ts
+  flyerService.ts          # poster photo upload (multipart)
   prayerTimesService.ts
   adminService.ts
 ```
@@ -352,10 +358,31 @@ VITE_API_BASE_URL=http://localhost:8080
 ---
 
 ## 11. Language
-- Primary: German (all UI labels)
+- Shipped languages: German (default) and English. `src/locales/de.json` and
+  `en.json` must always hold exactly the same keys and the same `{{placeholders}}`;
+  `src/locales/parity.test.ts` fails the build otherwise.
+- German stays the default. The language is taken from `localStorage['suhba.language']`,
+  then the browser, then German. `LanguageSwitcher` in the footer and sidebar changes it.
 - Arabic: Dhikr, Duaa, app name — always Amiri font + `direction: rtl`
-- Meanings in Dhikr/Azkar cards are German — the `de` field on `Dhikr`
-- All DE/EN strings via i18next — no hardcoded text in components
+- Azkar/Dhikr meanings live in the generated data, not in the locale files: `de`
+  plus `en`, `titleEn`, `whenEn`, `gradingEn`, `noteEn` on `Dhikr`. Cards read them
+  through `localizeDhikr()`, which falls back to German field by field.
+  No *content* in those fields is hand-written: Qur'an text is Saheeh International
+  (German: Bubenheim & Elyas) via `fetch_quran.py`, supplications are Hisn al-Muslim
+  in the English edition by Ismaʿeel Ibraaheem, kept in `en_translations.json`.
+  The card **title** is the one exception and is editorial, not a translation:
+  Hisn al-Muslim titles the chapter, not the individual supplications, so there is
+  nothing to translate. Most titles come from the table's "Anlass / Titel" column;
+  the nine whose table title was only the opening of the transliteration — and so
+  printed the same line twice — get a short German heading from
+  `scripts/azkar-import/titles.json`, which documents why quoting the text verbatim
+  does not work here.
+  Both editions require their translator to be named; `azkar.translationCredit`
+  does that under the Azkar list. `docs/azkar-en-pruefblatt.md` is the review sheet.
+- Never pass a hardcoded `'de-AT'` to `Intl` or `toLocale*` for text a user reads —
+  use `dateLocale()`. Cache keys and API parameters are not user-facing and stay `'de-AT'`.
+- All strings via i18next — no hardcoded text in components
+- The admin dashboard under `/admin` is internal and stays German only
 - CSS logical properties from day one
 
 ---

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { SealCheck } from '@phosphor-icons/react'
+import { HalalNotice } from './HalalNotice'
 
 interface HalalUnavailablePageProps {
   onAddBusiness?: () => void
@@ -16,15 +17,18 @@ export function HalalUnavailablePage({ onAddBusiness }: HalalUnavailablePageProp
         <p className="text-sm text-text-muted leading-relaxed">
           {t('halal.unavailable.body')}
         </p>
-        {onAddBusiness !== undefined && (
-          <button
-            type="button"
-            onClick={onAddBusiness}
-            className="mt-1 text-xs font-medium text-primary hover:text-moss transition-colors"
-          >
-            {t('halal.unavailable.suggest')}
-          </button>
-        )}
+        <div className="mt-1 flex items-center gap-3">
+          {onAddBusiness !== undefined && (
+            <button
+              type="button"
+              onClick={onAddBusiness}
+              className="text-xs font-medium text-primary hover:text-moss transition-colors"
+            >
+              {t('halal.unavailable.suggest')}
+            </button>
+          )}
+          <HalalNotice />
+        </div>
       </div>
     </div>
   )

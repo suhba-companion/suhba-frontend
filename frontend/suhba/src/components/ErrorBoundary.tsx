@@ -1,4 +1,5 @@
 import { Component, ReactNode } from 'react'
+import { ErrorFallback } from './ErrorFallback'
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -27,12 +28,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   override render(): ReactNode {
     if (this.state.hasError) {
-      return this.props.fallback ?? (
-        <div className="flex flex-col items-center justify-center p-8 text-center text-text-muted">
-          <p className="text-base font-medium text-text-dark">Etwas ist schiefgelaufen.</p>
-          <p className="text-sm mt-1">Bitte versuche es erneut.</p>
-        </div>
-      )
+      return this.props.fallback ?? <ErrorFallback />
     }
     return this.props.children
   }

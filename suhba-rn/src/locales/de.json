@@ -304,7 +304,8 @@
       "startTimeRequired": "Startzeit ist erforderlich",
       "startDateRequired": "Datum ist erforderlich",
       "registrationUrlInvalid": "Bitte einen gültigen Link eingeben (https://…)",
-      "recurrenceUntilInvalid": "Das Enddatum liegt vor dem ersten Termin."
+      "recurrenceUntilInvalid": "Das Enddatum liegt vor dem ersten Termin.",
+      "languageLabel": "Sprache der Veranstaltung"
     }
   },
   "prayers": {
@@ -354,8 +355,12 @@
       "category": "Kategorie",
       "audience": "Zielgruppe",
       "reset": "Zurücksetzen",
-      "apply": "Anwenden"
-    }
+      "apply": "Anwenden",
+      "language": "Sprache"
+    },
+    "languageGerman": "Deutsch",
+    "languageEnglish": "Englisch",
+    "languageArabic": "Arabisch"
   },
   "social": {
     "label": "Suhba in sozialen Medien",

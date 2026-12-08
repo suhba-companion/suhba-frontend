@@ -1,3 +1,5 @@
 export { HalalPage } from './HalalPage'
 export { HalalUnavailablePage } from './HalalUnavailablePage'
 export { HalalBusinessDetailPage } from './HalalBusinessDetailPage'
+export { HalalNotice } from './HalalNotice'
+export { useHalalNotice } from './useHalalNotice'

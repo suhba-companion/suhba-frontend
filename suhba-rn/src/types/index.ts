@@ -103,6 +103,10 @@ export type PrayerName = 'Fajr' | 'Dhuhr' | 'Asr' | 'Maghrib' | 'Isha';
 // open to everyone carries no audience at all, so nothing is shown for it.
 export type EventAudience = 'Nur Schwestern' | 'Nur Brüder';
 
+// The language an event is held in. A lecture in Arabic with German translation
+// carries both, so this is a list. An empty list means the announcement did not say.
+export type EventLanguage = 'Deutsch' | 'Englisch' | 'Arabisch';
+
 // An event that runs as a series ("jeden Samstag"). `startTime` then carries the next
 // occurrence that has not passed yet, not the first one the organiser announced.
 export type EventRecurrence = 'Wöchentlich' | 'Zweiwöchentlich' | 'Monatlich';
@@ -128,5 +132,6 @@ export interface Event {
   registrationUrl?: string;
   requiresRegistration: boolean;
   audience?: EventAudience;
+  languages: EventLanguage[];
   distanceKm?: number;
 }

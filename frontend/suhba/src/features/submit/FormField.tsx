@@ -6,10 +6,14 @@ interface FormFieldProps {
   children: ReactNode
 }
 
+/**
+ * Das Label steht in normaler Schreibweise: Versalien bleiben den fünf
+ * Abschnittsüberschriften vorbehalten, sonst schreit das halbe Formular.
+ */
 export function FormField({ label, error, children }: FormFieldProps): JSX.Element {
   return (
     <div className="space-y-1">
-      <label className="block text-xs font-medium text-text-muted uppercase tracking-[0.08em]">
+      <label className="block text-xs font-medium text-text-muted">
         {label}
       </label>
       {children}

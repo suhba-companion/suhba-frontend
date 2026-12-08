@@ -14,10 +14,22 @@ const EVENT: Event = {
   endTime: '2026-06-05T13:00:00Z',
   isFree: true,
   requiresRegistration: false,
+  languages: [],
   organizer: 'IZW',
 }
 
 describe('EventCard', () => {
+  it('shows a badge for every language the event is held in', () => {
+    render(<ul><EventCard event={{ ...EVENT, languages: ['Arabisch', 'Deutsch'] }} /></ul>)
+    expect(screen.getByText('Arabisch')).toBeInTheDocument()
+    expect(screen.getByText('Deutsch')).toBeInTheDocument()
+  })
+
+  it('shows no language badge when the event states none', () => {
+    render(<ul><EventCard event={EVENT} /></ul>)
+    expect(screen.queryByText('Deutsch')).not.toBeInTheDocument()
+  })
+
   it('shows a sisters-only badge when the event is restricted to sisters', () => {
     render(<ul><EventCard event={{ ...EVENT, audience: 'Nur Schwestern' }} /></ul>)
     expect(screen.getByText('Nur Schwestern')).toBeInTheDocument()

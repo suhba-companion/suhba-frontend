@@ -6,6 +6,8 @@ const defaultProps = {
   onSetFilter: vi.fn(),
   activeAudience: null,
   onSetAudience: vi.fn(),
+  activeLanguage: null,
+  onSetLanguage: vi.fn(),
   onReset: vi.fn(),
   onApply: vi.fn(),
 }
@@ -20,6 +22,22 @@ describe('EventsFilter', () => {
     expect(screen.getByText('Alle')).toBeInTheDocument()
     expect(screen.getByText('Heute')).toBeInTheDocument()
     expect(screen.getByText('Diese Woche')).toBeInTheDocument()
+  })
+
+  it('renders a pill for every event language', () => {
+    render(<EventsFilter {...defaultProps} />)
+    expect(screen.getByText('Deutsch')).toBeInTheDocument()
+    expect(screen.getByText('Englisch')).toBeInTheDocument()
+    expect(screen.getByText('Arabisch')).toBeInTheDocument()
+  })
+
+  it('picking a language reports it, picking it again clears it', () => {
+    const { rerender } = render(<EventsFilter {...defaultProps} />)
+    fireEvent.click(screen.getByText('Arabisch'))
+    expect(defaultProps.onSetLanguage).toHaveBeenCalledWith('Arabisch')
+    rerender(<EventsFilter {...defaultProps} activeLanguage="Arabisch" />)
+    fireEvent.click(screen.getByText('Arabisch'))
+    expect(defaultProps.onSetLanguage).toHaveBeenLastCalledWith(null)
   })
 
   it('renders category filter options', () => {

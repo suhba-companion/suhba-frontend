@@ -10,6 +10,7 @@ import { formatEventTime } from '../../utils/eventTime'
 import { openUrl } from '../../hooks/useOpenUrl'
 import type { Event } from '../../types'
 import { AUDIENCE_LABEL_KEYS } from './audience'
+import { LANGUAGE_LABEL_KEYS } from './language'
 import { formatRecurrence, formatRecurrenceEnd } from './recurrence'
 import { categoryColors, categoryIcon } from './categoryIcons'
 import { colors, radius } from '../../theme/tokens'
@@ -56,6 +57,13 @@ export function EventDetailModal({ event }: { event: Event }): React.JSX.Element
               </Text>
             </View>
           )}
+          {event.languages.map((language) => (
+            <View key={language} style={[styles.categoryChip, styles.outlineChip]}>
+              <Text style={[styles.categoryLabel, styles.normalWeight, { color: colors.moss }]}>
+                {t(LANGUAGE_LABEL_KEYS[language])}
+              </Text>
+            </View>
+          ))}
           {event.audience !== undefined && (
             <View style={[styles.categoryChip, styles.outlineChip]}>
               <Text style={[styles.categoryLabel, styles.normalWeight, { color: colors.moss }]}>

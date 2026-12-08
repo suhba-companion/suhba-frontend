@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { dateLocale } from '../../utils/dateLocale'
 import {
   HandsPraying, Microphone, BookOpen, Users, Person, SoccerBall,
   HandHeart, Question, MapPin, Clock, Phone, ArrowSquareOut, NotePencil,
@@ -9,6 +10,7 @@ import type { Event, EventCategory } from '../../types'
 import { buildDirectionsUrl } from '@utils/maps'
 import { formatEventTime } from '@utils/eventTime'
 import { AUDIENCE_LABEL_KEYS } from './audience'
+import { LANGUAGE_LABEL_KEYS } from './language'
 import { formatRecurrence, formatRecurrenceEnd } from './recurrence'
 import { RegistrationLink } from './RegistrationLink'
 
@@ -39,7 +41,7 @@ const CATEGORY_COLORS: Record<EventCategory, string> = {
 }
 
 function formatDate(isoStr: string): string {
-  return new Date(isoStr).toLocaleDateString('de-AT', {
+  return new Date(isoStr).toLocaleDateString(dateLocale(), {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Vienna',
   })
 }
@@ -83,6 +85,14 @@ export function EventDetailModal({ event }: EventDetailModalProps): JSX.Element 
               {t('events.registrationRequired')}
             </span>
           )}
+          {event.languages.map((language) => (
+            <span
+              key={language}
+              className="text-xs font-medium text-moss bg-cream-card border border-sage-light px-2.5 py-1 rounded-pill"
+            >
+              {t(LANGUAGE_LABEL_KEYS[language])}
+            </span>
+          ))}
           {event.audience !== undefined && (
             <span className="text-xs font-medium text-moss bg-cream-card border border-sage-light px-2.5 py-1 rounded-pill">
               {t(AUDIENCE_LABEL_KEYS[event.audience])}
@@ -93,7 +103,7 @@ export function EventDetailModal({ event }: EventDetailModalProps): JSX.Element 
       </div>
 
       <div className="p-5 space-y-4">
-        <div className="flex items-start gap-3 bg-sage-tint rounded-card p-4">
+        <div className="flex items-start gap-3 bg-cream-card border border-divider rounded-card p-4">
           <Clock size={18} className="text-primary mt-0.5 shrink-0" aria-hidden="true" />
           <div>
             <p className="text-sm font-medium text-text-dark">{formatDate(event.startTime)}</p>

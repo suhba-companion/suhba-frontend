@@ -8,9 +8,9 @@ vi.mock('@services/eventService', () => {
   const today    = new Date(Date.now() + 60 * 1000).toISOString() // 1 min ahead = same day
   return {
     getUpcomingEvents: vi.fn().mockResolvedValue([
-      { id: '1', title: 'Freitagsgebet', categories: ['Gebet'],              address: 'Moschee',        district: '1010 Wien', lat: 48.2,  lng: 16.37, startTime: today,    isFree: true  },
-      { id: '2', title: 'Islamvortrag',  categories: ['Vortrag', 'Spende'],   address: 'Islamzentrum',   district: '1210 Wien', lat: 48.26, lng: 16.39, startTime: future,   isFree: false, audience: 'Nur Schwestern' },
-      { id: '3', title: 'Jugendtreff',   categories: ['Jugend', 'Spende'],   address: 'Gemeindezentrum', district: '1100 Wien', lat: 48.18, lng: 16.37, startTime: nextWeek, isFree: true  },
+      { id: '1', title: 'Freitagsgebet', categories: ['Gebet'],              address: 'Moschee',        district: '1010 Wien', lat: 48.2,  lng: 16.37, startTime: today,    isFree: true,  languages: ['Arabisch'] },
+      { id: '2', title: 'Islamvortrag',  categories: ['Vortrag', 'Spende'],   address: 'Islamzentrum',   district: '1210 Wien', lat: 48.26, lng: 16.39, startTime: future,   isFree: false, audience: 'Nur Schwestern', languages: ['Arabisch', 'Deutsch'] },
+      { id: '3', title: 'Jugendtreff',   categories: ['Jugend', 'Spende'],   address: 'Gemeindezentrum', district: '1100 Wien', lat: 48.18, lng: 16.37, startTime: nextWeek, isFree: true,  languages: [] },
     ] as Event[]),
   }
 })
@@ -32,6 +32,37 @@ describe('useEvents', () => {
     await waitFor(() => expect(result.current.loading).toBe(false))
     act(() => result.current.setFilter('Spende'))
     expect(result.current.filteredEvents.map((e) => e.title)).toEqual(['Islamvortrag', 'Jugendtreff'])
+  })
+
+  it('language filter keeps every event held in that language', async () => {
+    const { result } = renderHook(() => useEvents())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.setLanguageFilter('Arabisch'))
+    expect(result.current.filteredEvents.map((e) => e.title)).toEqual(['Freitagsgebet', 'Islamvortrag'])
+  })
+
+  it('a bilingual event matches either of its languages', async () => {
+    const { result } = renderHook(() => useEvents())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.setLanguageFilter('Deutsch'))
+    expect(result.current.filteredEvents.map((e) => e.title)).toEqual(['Islamvortrag'])
+  })
+
+  // An event whose announcement named no language must not be smuggled into a
+  // language filter: the user asked for a language, not for "anything might fit".
+  it('drops events that state no language once a language is picked', async () => {
+    const { result } = renderHook(() => useEvents())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.setLanguageFilter('Englisch'))
+    expect(result.current.filteredEvents).toHaveLength(0)
+  })
+
+  it('language narrows the category instead of replacing it', async () => {
+    const { result } = renderHook(() => useEvents())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    act(() => result.current.setFilter('Spende'))
+    act(() => result.current.setLanguageFilter('Arabisch'))
+    expect(result.current.filteredEvents.map((e) => e.title)).toEqual(['Islamvortrag'])
   })
 
   it('default activeFilter is Alle', async () => {

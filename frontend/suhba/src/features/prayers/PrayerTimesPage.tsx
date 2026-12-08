@@ -58,7 +58,7 @@ export function PrayerTimesPage(): JSX.Element {
               <p className="text-cream-card text-base font-semibold m-0">{next.prayer.nameDE}</p>
             </div>
             <p className="text-cream-card font-bold text-lg tabular-nums m-0 shrink-0">
-              {formatCountdown(next.minutesLeft)}
+              {formatCountdown(next.minutesLeft, t)}
             </p>
           </div>
         )}
@@ -66,7 +66,7 @@ export function PrayerTimesPage(): JSX.Element {
 
       {/* Stale data notice */}
       {staleWarning !== null && (
-        <div className="mx-4 mt-3 rounded-card border border-sage-light bg-sage-tint px-3 py-2.5">
+        <div className="mx-4 mt-3 rounded-card border border-sage-light bg-cream-card px-3 py-2.5">
           <p className="text-xs text-text-muted m-0">
             {t('prayers.offlineWarning', { date: staleWarning.date })}
           </p>

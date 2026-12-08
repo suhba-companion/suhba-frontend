@@ -1,0 +1,647 @@
+{
+  "nav": {
+    "start": "Home",
+    "orte": "Prayer Spots",
+    "halal": "Halal Spots",
+    "events": "Events",
+    "azkar": "Azkar",
+    "prayers": "Prayers",
+    "label": "Main navigation"
+  },
+  "topBar": {
+    "appName": "Suhba",
+    "openCounter": "Count dhikr",
+    "formSpot": "Add a spot",
+    "formBusiness": "Add a business",
+    "back": "Back"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch to {{language}}"
+  },
+  "home": {
+    "quickAccess": "Quick access",
+    "nearby": "Nearby",
+    "nearbyEmpty": "Nothing found nearby.",
+    "nearbyLoading": "Loading…",
+    "nearbyError": "Content could not be loaded.",
+    "feedToday": "Today {{time}}",
+    "feedJuma": "Jumu'ah {{time}}",
+    "feedOpen": "Open",
+    "azkar": "Azkar",
+    "azkarLink": "Open Azkar",
+    "tiles": {
+      "orte": {
+        "label": "Prayer Spots",
+        "sub": "Mosques in Vienna"
+      },
+      "halal": {
+        "label": "Halal Spots",
+        "sub": "Restaurants & shops"
+      },
+      "events": {
+        "label": "Events",
+        "sub": "What's on"
+      },
+      "gebete": {
+        "label": "Prayers",
+        "sub": "Coming up"
+      },
+      "azkar": {
+        "label": "Azkar",
+        "sub": "Morning, evening & dhikr"
+      }
+    }
+  },
+  "dhikr": {
+    "navGroup": "Dhikr selection",
+    "navItem": "Dhikr {{number}} of {{total}}",
+    "next": "Next",
+    "openCounter": "Count dhikr"
+  },
+  "spots": {
+    "searchPlaceholder": "Search for a prayer spot…",
+    "searchLabel": "Search prayer spots",
+    "viewList": "List",
+    "viewMap": "Map",
+    "viewToggle": "Switch view",
+    "filter": "Filter",
+    "count": "{{count}} spots",
+    "addSpot": "+ Add",
+    "loading": "Loading prayer spots…",
+    "mapLoading": "Loading map…",
+    "noResults": "No prayer spots found. Try adjusting your filters.",
+    "route": "Directions →",
+    "filter_": {
+      "type": "Type",
+      "amenities": "Amenities",
+      "typeAll": "All",
+      "typeMoscheen": "Mosques",
+      "typeGebetsorte": "Prayer rooms",
+      "typeSonstige": "Other",
+      "amenityJuma": "Jumu'ah prayer",
+      "amenityWudu": "Wudu",
+      "amenitySisters": "Sisters' area",
+      "amenityParking": "Parking",
+      "amenityHijab": "Hijab available",
+      "amenityPrayerClothes": "Prayer clothes",
+      "amenityOpen": "Open now",
+      "reset": "Reset",
+      "apply": "Apply"
+    },
+    "amenity": {
+      "open": "Open",
+      "closed": "Closed",
+      "juma": "Jumu'ah prayer",
+      "wudu": "Wudu facilities",
+      "sisters": "Sisters' area",
+      "parking": "Parking",
+      "hijab": "Hijab available",
+      "prayerClothes": "Prayer clothes available"
+    },
+    "detail": {
+      "notFound": "Prayer spot not found.",
+      "info": "Information",
+      "address": "Address",
+      "juma": "Jumu'ah prayer",
+      "jumaTime": "{{time}}",
+      "jumaSummer": "Jumu'ah (summer)",
+      "jumaWinter": "Jumu'ah (winter)",
+      "hours": "Opening hours",
+      "language": "Language(s)",
+      "directions": "Directions",
+      "verified": "Verified",
+      "map": "Map",
+      "mapLoading": "Loading map…"
+    }
+  },
+  "halal": {
+    "searchPlaceholder": "Search halal businesses…",
+    "searchLabel": "Search halal businesses",
+    "filter": "Filter",
+    "count": "{{count}} businesses",
+    "addBusiness": "+ Business",
+    "loading": "Loading businesses…",
+    "allBusinesses": "All businesses",
+    "noResults": "No businesses found. Try adjusting your search.",
+    "certHMA": "HMA",
+    "unavailable": {
+      "title": "Halal Spots are currently unavailable",
+      "body": "We're working on a reliable list that only shows businesses which are 100% halal.",
+      "suggest": "+ Suggest a business"
+    },
+    "notice": {
+      "title": "About the halal information",
+      "paragraphs": [
+        "The halal information in this section is based on what the respective restaurants and businesses tell us. We cannot verify supply chains, the origin of ingredients or how food is prepared ourselves. We therefore give no guarantee that the information is correct, complete or up to date.",
+        "That checking is what halal certification bodies do: suppliers, ingredients, where the meat comes from and how a kitchen is run, each according to the guidelines of the body issuing the certificate. We are not such a body.",
+        "Please check for yourself before you decide, for example directly with the restaurant, or with the body that issued any halal certificate it holds."
+      ],
+      "dontShowAgain": "Don't show again",
+      "confirm": "Got it",
+      "openLabel": "Show the note about halal information"
+    },
+    "stars": "{{rating}} stars",
+    "detail": {
+      "title": "Business",
+      "notFound": "Business not found.",
+      "info": "Information",
+      "address": "Address",
+      "hours": "Opening hours",
+      "phone": "Phone",
+      "website": "Website",
+      "map": "Map",
+      "mapLoading": "Loading map…"
+    },
+    "filter_": {
+      "category": "Category",
+      "all": "All",
+      "restaurants": "Restaurants",
+      "cafes": "Cafés",
+      "butchers": "Butchers",
+      "grocery": "Groceries",
+      "other": "Other",
+      "extras": "Extras",
+      "parking": "Parking",
+      "reset": "Reset",
+      "apply": "Apply"
+    },
+    "amenity": {
+      "parking": "Parking"
+    }
+  },
+  "azkar": {
+    "navCardsLabel": "Azkar collections",
+    "repetitions": "{{count}} repetitions",
+    "collection": {
+      "sabah": "Azkar as-Sabah",
+      "masa": "Azkar al-Masa'",
+      "dhikr": "Dhikr"
+    },
+    "listLabel": {
+      "sabah": "Azkar as-Sabah",
+      "masa": "Azkar al-Masa'",
+      "dhikr": "Dhikr to count"
+    },
+    "entryCount": "{{value}} azkar",
+    "openCounter": "Count {{title}}",
+    "details": {
+      "show": "Show the source of {{title}}",
+      "hide": "Hide the source of {{title}}",
+      "tip": "Show source",
+      "tipHide": "Hide source",
+      "when": "When",
+      "source": "Source",
+      "grading": "Grading",
+      "note": "Note"
+    },
+    "counter": {
+      "reset": "Reset",
+      "close": "Close",
+      "of": "of {{target}}",
+      "progress": "{{current}} of {{target}}",
+      "tapToCount": "Tap to count",
+      "done": "Done · Alhamdulillah"
+    },
+    "translationCredit": "Translations: Qur'an from Saheeh International. Supplications from Hisn al-Muslim by Saʿīd al-Qaḥṭānī, English edition by Ismaʿeel Ibraaheem."
+  },
+  "submit": {
+    "spot": {
+      "formLabel": "Add a prayer spot",
+      "nameLabel": "Name",
+      "typeLabel": "Type",
+      "addressLabel": "Address",
+      "districtLabel": "District",
+      "namePlaceholder": "Name of the prayer spot",
+      "addressPlaceholder": "Street and number",
+      "districtPlaceholder": "e.g. 1100 Vienna",
+      "typePlaceholder": "Please choose…",
+      "amenitiesLegend": "Amenities",
+      "jumaLabel": "Jumu'ah prayer",
+      "wuduLabel": "Wudu facilities",
+      "sistersLabel": "Sisters' area",
+      "parkingLabel": "Parking",
+      "noteLabel": "Comment (optional)",
+      "notePlaceholder": "Additional information…",
+      "submitButton": "Submit",
+      "submitting": "Sending…",
+      "successTitle": "Thank you!",
+      "successText": "Your suggestion has been submitted and will be reviewed.",
+      "backButton": "Back",
+      "errorText": "Something went wrong. Please try again.",
+      "typeMoschee": "Mosque",
+      "typeGebetsort": "Prayer room",
+      "typeSonstige": "Other",
+      "latitudeLabel": "Latitude (optional)",
+      "longitudeLabel": "Longitude (optional)",
+      "openingHoursLabel": "Opening hours (optional)",
+      "openingHoursPlaceholder": "e.g. Mon–Sun 08:00–22:00",
+      "jumaTimeLabel": "Jumu'ah prayer time",
+      "nameRequired": "Name is required",
+      "typeRequired": "Type is required",
+      "addressRequired": "Address is required",
+      "districtRequired": "District is required",
+      "latitudeRequired": "Enter a valid latitude",
+      "longitudeRequired": "Enter a valid longitude"
+    },
+    "business": {
+      "formLabel": "Add a business",
+      "nameLabel": "Name",
+      "typeLabel": "Category",
+      "addressLabel": "Address",
+      "districtLabel": "District",
+      "certLabel": "Certification (optional)",
+      "namePlaceholder": "Name of the business",
+      "addressPlaceholder": "Street and number",
+      "districtPlaceholder": "e.g. 1100 Vienna",
+      "typePlaceholder": "Please choose…",
+      "certPlaceholder": "Not specified",
+      "noteLabel": "Comment (optional)",
+      "notePlaceholder": "Additional information…",
+      "submitButton": "Submit",
+      "submitting": "Sending…",
+      "successTitle": "Thank you!",
+      "successText": "Your business has been submitted and will be reviewed.",
+      "backButton": "Back",
+      "errorText": "Something went wrong. Please try again.",
+      "typeRestaurant": "Restaurant",
+      "typeCafe": "Café",
+      "typeMetzgerei": "Butcher",
+      "typeLebensmittel": "Groceries",
+      "typeSonstige": "Other",
+      "certHMA": "HMA certified",
+      "certSelf": "Self-certified",
+      "certOwned": "Muslim-owned",
+      "latitudeLabel": "Latitude (optional)",
+      "longitudeLabel": "Longitude (optional)",
+      "openingHoursLabel": "Opening hours (optional)",
+      "openingHoursPlaceholder": "e.g. Mon–Sun 11:00–22:00",
+      "phoneLabel": "Phone (optional)",
+      "phonePlaceholder": "+43 1 …",
+      "websiteLabel": "Website (optional)",
+      "nameRequired": "Name is required",
+      "typeRequired": "Category is required",
+      "addressRequired": "Address is required",
+      "districtRequired": "District is required",
+      "latitudeRequired": "Enter a valid latitude",
+      "longitudeRequired": "Enter a valid longitude"
+    },
+    "event": {
+      "formLabel": "Suggest an event",
+      "titleLabel": "Title",
+      "categoryLabel": "Category",
+      "addressLabel": "Address",
+      "districtLabel": "District",
+      "startTimeLabel": "Start",
+      "startKindLabel": "Type of time",
+      "startKindTime": "Give a clock time",
+      "startDateLabel": "Date",
+      "endTimeLabel": "End (optional)",
+      "recurrenceLabel": "Repeats",
+      "recurrenceNone": "One-off",
+      "recurrenceWeekly": "Every week",
+      "recurrenceBiweekly": "Every 2 weeks",
+      "recurrenceMonthly": "Every month",
+      "recurrenceHint": "The start above counts as the first date.",
+      "recurrenceUntilLabel": "Runs until (optional)",
+      "organizerLabel": "Organiser (optional)",
+      "requiresRegistrationLabel": "Registration required",
+      "audienceLabel": "Audience",
+      "audienceAll": "Everyone",
+      "audienceSisters": "Sisters only",
+      "audienceBrothers": "Brothers only",
+      "registrationUrlLabel": "Registration link (optional)",
+      "descriptionLabel": "Description (optional)",
+      "isFreeLabel": "Free event",
+      "titlePlaceholder": "Name of the event",
+      "categoryPlaceholder": "Add a category…",
+      "addressPlaceholder": "Street and number",
+      "districtPlaceholder": "e.g. 1100 Vienna",
+      "organizerPlaceholder": "Name of the organiser",
+      "registrationUrlPlaceholder": "https://…",
+      "descriptionPlaceholder": "Short description…",
+      "submitButton": "Submit",
+      "submitting": "Sending…",
+      "successTitle": "Thank you!",
+      "successText": "Your event has been submitted and will be reviewed.",
+      "errorText": "Something went wrong. Please try again.",
+      "titleRequired": "Title is required",
+      "categoryRequired": "At least one category is required",
+      "categoryRemove": "Remove {{category}}",
+      "addressRequired": "Address is required",
+      "districtRequired": "District is required",
+      "startTimeRequired": "Start time is required",
+      "startDateRequired": "Date is required",
+      "registrationUrlInvalid": "Please enter a valid link (https://…)",
+      "recurrenceUntilInvalid": "The end date is before the first date.",
+      "languageLabel": "Language of the event",
+      "sectionWhat": "What",
+      "sectionWhen": "When",
+      "sectionWhere": "Where",
+      "sectionWho": "Who for",
+      "sectionOrganiser": "Organiser & registration",
+      "doneButton": "Close"
+    },
+    "choice": {
+      "title": "Add an event",
+      "flyerLabel": "Photograph the poster",
+      "flyerHint": "Send the photo, we read it and fill everything in. Takes a few seconds.",
+      "formLabel": "Enter it yourself",
+      "formHint": "Fill in the form, field by field.",
+      "flyerTitle": "Send a poster",
+      "back": "Back",
+      "toFlyer": "Rather just send the poster?"
+    },
+    "flyer": {
+      "title": "Only got a poster?",
+      "text": "Pick a photo of the poster instead of filling in the form. We read it and add the event.",
+      "choose": "Choose photo",
+      "another": "Different photo",
+      "previewAlt": "Selected poster",
+      "captionLabel": "Note about the poster (optional)",
+      "captionPlaceholder": "e.g. the date, if it is hard to read",
+      "send": "Send flyer",
+      "sending": "Sending…",
+      "successTitle": "Jazak Allahu khayran!",
+      "successText": "Your poster has arrived and will be reviewed. After that you will find the event here in Suhba.",
+      "errorType": "That is not an image. Please choose a photo.",
+      "errorSize": "That image is too large. Please choose a smaller one.",
+      "errorFailed": "Sending failed. Please try again."
+    }
+  },
+  "prayers": {
+    "loading": "Loading prayer times…",
+    "error": "Prayer times could not be loaded.",
+    "retry": "Try again",
+    "nextPrayer": "Next prayer",
+    "shorouk": "Shurooq",
+    "shoroukSub": "Sunrise",
+    "offlineWarning": "Prayer times from {{date}} – may differ slightly",
+    "additionalTimes": "More times",
+    "sunrise": "Sunrise",
+    "midnight": "Midnight",
+    "widgetTitle": "Prayer times",
+    "until": "to",
+    "countdownUntil": "{{time}} to {{prayer}}",
+    "countdownHours": "{{hours}}h {{minutes}} min",
+    "countdownMinutes": "{{minutes}} min"
+  },
+  "sort": {
+    "distanz": "Distance",
+    "name": "Name",
+    "datum": "Date"
+  },
+  "events": {
+    "searchPlaceholder": "Search events…",
+    "searchLabel": "Search events",
+    "filterAll": "All",
+    "filterToday": "Today",
+    "filterThisWeek": "This week",
+    "count": "{{count}} events",
+    "addEvent": "Suggest an event",
+    "loading": "Loading events…",
+    "empty": "No events found.",
+    "notFound": "Event not found.",
+    "free": "Free",
+    "afterPrayer": "after {{prayer}} prayer",
+    "recurrence": {
+      "weekly": "Every {{weekday}}",
+      "biweekly": "Every other {{weekday}}",
+      "monthly": "Monthly on the {{day}}",
+      "until": "until {{date}}"
+    },
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "registrationRequired": "Registration required",
+    "sistersOnly": "Sisters only",
+    "brothersOnly": "Brothers only",
+    "filter": "Filter",
+    "filter_": {
+      "time": "When",
+      "category": "Category",
+      "audience": "Audience",
+      "reset": "Reset",
+      "apply": "Apply",
+      "language": "Language"
+    },
+    "languageGerman": "German",
+    "languageEnglish": "English",
+    "languageArabic": "Arabic"
+  },
+  "social": {
+    "label": "Suhba on social media",
+    "instagram": "Suhba on Instagram (opens in a new tab)",
+    "tiktok": "Suhba on TikTok (opens in a new tab)"
+  },
+  "legal": {
+    "footerLabel": "Legal",
+    "impressum": {
+      "title": "Legal Notice",
+      "linkLabel": "Legal Notice",
+      "updated": "Last updated: September 2026",
+      "sections": [
+        {
+          "heading": "Information pursuant to § 5 ECG and § 25 MedienG",
+          "paragraphs": [
+            "This is a courtesy translation. The legally binding version of this notice is the German one.",
+            "Suhba – A Muslim companion in Vienna",
+            "Joint media owners, publishers and service providers:",
+            "Amal Mostafa and Mona Imam",
+            "c/o Mona Imam",
+            "Sandleitengasse 15/2/CNB",
+            "1160 Vienna, Austria"
+          ]
+        },
+        {
+          "heading": "Responsible for the content",
+          "paragraphs": [
+            "Amal Mostafa and Mona Imam are jointly responsible for the content of the app."
+          ]
+        },
+        {
+          "heading": "Contact",
+          "paragraphs": [
+            "Email: suhba.companion@gmail.com",
+            "Messages sent to this address reach both operators."
+          ]
+        },
+        {
+          "heading": "Legal information",
+          "paragraphs": [
+            "Suhba is run on a voluntary basis by two private individuals. There is no commercial register entry and no VAT identification number.",
+            "Applicable legislation: ECG, MedienG, GDPR, Austrian Data Protection Act (DSG)"
+          ]
+        },
+        {
+          "heading": "Purpose of the service",
+          "paragraphs": [
+            "Operating a non-commercial community app for Muslims in Vienna: prayer spots, halal businesses, events, azkar and du'a."
+          ]
+        },
+        {
+          "heading": "Editorial policy (§ 25 para. 4 MedienG)",
+          "paragraphs": [
+            "Suhba is an independent information service for the Muslim community in Vienna, run voluntarily by two private individuals. The app pursues no party-political goals and does not represent any single school of thought or organisation."
+          ]
+        },
+        {
+          "heading": "Online dispute resolution",
+          "paragraphs": [
+            "The European Commission provides a platform for online dispute resolution: ec.europa.eu/consumers/odr",
+            "We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board."
+          ]
+        },
+        {
+          "heading": "Liability for content",
+          "paragraphs": [
+            "The content of this app is compiled with the greatest possible care. However, no guarantee can be given for the accuracy, completeness or timeliness of the information on prayer times, prayer spots, halal certifications and events.",
+            "Community contributions (suggested spots, businesses and events) reflect the opinion of the person who submitted them. Should we become aware of any legal violations, we will remove the content concerned without delay."
+          ]
+        },
+        {
+          "heading": "Liability for links",
+          "paragraphs": [
+            "Our service contains links to external third-party websites over whose content we have no influence. The respective provider is always responsible for this external content."
+          ]
+        },
+        {
+          "heading": "Copyright",
+          "paragraphs": [
+            "The content and works created by the operators are subject to Austrian copyright law. Map data comes from OpenStreetMap and is licensed under the Open Database License (ODbL)."
+          ]
+        }
+      ]
+    },
+    "datenschutz": {
+      "title": "Privacy Policy",
+      "linkLabel": "Privacy",
+      "updated": "Last updated: September 2026",
+      "sections": [
+        {
+          "heading": "Joint controllers (Art. 26 GDPR)",
+          "paragraphs": [
+            "This is a courtesy translation. The legally binding version of this policy is the German one.",
+            "Amal Mostafa and Mona Imam",
+            "c/o Mona Imam, Sandleitengasse 15/2/CNB, 1160 Vienna, Austria",
+            "Email: suhba.companion@gmail.com",
+            "We decide jointly on the purposes and means of processing and are therefore joint controllers within the meaning of Art. 26 GDPR. You can exercise your rights against either of us; the email address above reaches both."
+          ]
+        },
+        {
+          "heading": "General principles",
+          "paragraphs": [
+            "Protecting your personal data matters a great deal to us. We process your data exclusively on the basis of the GDPR and the Austrian Data Protection Act.",
+            "Suhba can be used without a user account and without providing any personal data."
+          ]
+        },
+        {
+          "heading": "Location data",
+          "paragraphs": [
+            "In order to calculate distances to prayer spots and halal businesses as well as the correct prayer times, the app requests your location. This only happens after you have explicitly granted permission in your browser (Art. 6 para. 1 lit. a GDPR).",
+            "Your coordinates are transmitted to our own server so that it can determine the spots around you. They are used there solely to answer that particular request, are not stored in our database and are not linked to any user account. They appear in the server log files for the duration of their retention (see below).",
+            "We do not pass your location on to third parties. In particular, we do not use any external routing or distance services. Distances are calculated exclusively by us.",
+            "You can withdraw location permission at any time in your browser settings. The app continues to work without it; the centre of Vienna is then used as the reference point."
+          ]
+        },
+        {
+          "heading": "Server log files",
+          "paragraphs": [
+            "When the app is opened, our hosting providers automatically store access data in log files: IP address, date and time, the address requested, browser type and operating system.",
+            "This processing serves to ensure secure and stable operation and is based on our legitimate interest (Art. 6 para. 1 lit. f GDPR). Log files are deleted after 30 days at the latest."
+          ]
+        },
+        {
+          "heading": "Hosting and processors",
+          "paragraphs": [
+            "We do not run Suhba on our own servers but use the following service providers as processors within the meaning of Art. 28 GDPR:",
+            "Cloudflare, Inc. (Cloudflare Pages) – delivering the app to your browser",
+            "Render Services, Inc. – operating our application programming interface (API)",
+            "Supabase, Inc. – operating our database",
+            "Data processing agreements are in place with all of the providers named. They process data exclusively on our instructions and do not use it for their own purposes."
+          ]
+        },
+        {
+          "heading": "Transfers to third countries",
+          "paragraphs": [
+            "The providers named above are companies based in the United States. As a result, personal data – in particular your IP address and the coordinates transmitted – may be processed outside the European Union.",
+            "The transfer is based on the European Commission's Standard Contractual Clauses (Art. 46 para. 2 lit. c GDPR) and, where the providers are certified under it, on the adequacy decision for the EU-US Data Privacy Framework (Art. 45 GDPR).",
+            "We point out that the level of data protection in the USA is not fully comparable to that of the European Union and that access by US authorities cannot be entirely ruled out."
+          ]
+        },
+        {
+          "heading": "Contacting us by email",
+          "paragraphs": [
+            "If you write to us, we process your email address and the content of your message in order to answer your enquiry (Art. 6 para. 1 lit. f GDPR; for matters relating to a contractual relationship, Art. 6 para. 1 lit. b GDPR).",
+            "Our mailbox is hosted by Google Ireland Limited (Gmail). We delete enquiries as soon as they have been dealt with conclusively and no statutory retention obligations stand in the way."
+          ]
+        },
+        {
+          "heading": "Forms: suggesting a spot, business or event",
+          "paragraphs": [
+            "When you suggest a prayer spot, a halal business or an event, we process the details you enter in order to review and publish the suggestion (Art. 6 para. 1 lit. a and lit. f GDPR).",
+            "Please only provide contact details that you, or the institution concerned, want published. Suggestions are reviewed editorially before publication."
+          ]
+        },
+        {
+          "heading": "Local storage in your browser",
+          "paragraphs": [
+            "Suhba is a Progressive Web App. We store exactly two settings on your device: your choice of language, and the fact that you dismissed the notice about Halal Spots.",
+            "So that the app also works offline, it additionally keeps the program files and map tiles you have already loaded in a cache.",
+            "This data contains no personal information, does not leave your device, and can be removed at any time by clearing the site data in your browser. We set no tracking cookies and use no analytics or advertising services."
+          ]
+        },
+        {
+          "heading": "Maps and external data sources",
+          "paragraphs": [
+            "We use OpenStreetMap to display maps. When the map loads, your IP address is transmitted to the servers of the OpenStreetMap Foundation. Details: osmfoundation.org/wiki/Privacy_Policy",
+            "For mosque data we access the MasjidiApp interface. These requests go through our server; your IP address is not passed on.",
+            "If you tap the “Directions” button on a spot or business card, Google Maps opens in a new tab. Only on that tap are your IP address and the destination address transmitted to Google; Google's privacy policy then applies. Without your tap, no connection to Google Maps is made."
+          ]
+        },
+        {
+          "heading": "Retention period",
+          "paragraphs": [
+            "We store personal data only for as long as is necessary for the purposes stated or as long as statutory retention obligations exist."
+          ]
+        },
+        {
+          "heading": "No automated decision-making",
+          "paragraphs": [
+            "No automated decision-making, including profiling, within the meaning of Art. 22 GDPR takes place. We do not create usage profiles and do not analyse your behaviour in the app."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "paragraphs": [
+            "You have the rights to access, rectification, erasure, restriction of processing, data portability and objection. You can withdraw consent you have given at any time with effect for the future.",
+            "To do so, contact: suhba.companion@gmail.com"
+          ]
+        },
+        {
+          "heading": "Right to lodge a complaint",
+          "paragraphs": [
+            "If you believe that the processing of your data violates data protection law, you can lodge a complaint with the Austrian Data Protection Authority: Barichgasse 40–42, 1030 Vienna, dsb.gv.at"
+          ]
+        },
+        {
+          "heading": "Changes to this policy",
+          "paragraphs": [
+            "We will update this privacy policy whenever the features of the app or the legal framework change. The version available in the app applies in each case."
+          ]
+        }
+      ]
+    }
+  },
+  "location": {
+    "unavailable": "Location unavailable – distances from central Vienna",
+    "denied": "Location not granted – distances from central Vienna",
+    "retry": "Try again",
+    "asTheCrowFlies": "as the crow flies"
+  },
+  "common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "errorTitle": "Something went wrong.",
+    "errorBody": "Please try again."
+  }
+}

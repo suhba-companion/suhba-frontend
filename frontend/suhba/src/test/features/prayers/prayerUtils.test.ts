@@ -1,4 +1,5 @@
 import { buildPrayers, getNextPrayer, formatCountdown } from '@features/prayers/prayerUtils'
+import i18n from '../../../i18n'
 import type { PrayerTimings } from '@services/prayerTimesService'
 
 const TIMINGS: PrayerTimings = {
@@ -87,31 +88,39 @@ describe('getNextPrayer', () => {
 })
 
 describe('formatCountdown', () => {
+  const t = i18n.getFixedT('de')
+
   it('formats minutes-only as "N Min."', () => {
-    expect(formatCountdown(45)).toBe('45 Min.')
+    expect(formatCountdown(45, t)).toBe('45 Min.')
   })
 
   it('formats 0 minutes as "0 Min."', () => {
-    expect(formatCountdown(0)).toBe('0 Min.')
+    expect(formatCountdown(0, t)).toBe('0 Min.')
   })
 
   it('formats 60 minutes as "1h 0 Min."', () => {
-    expect(formatCountdown(60)).toBe('1h 0 Min.')
+    expect(formatCountdown(60, t)).toBe('1h 0 Min.')
   })
 
   it('formats 90 minutes as "1h 30 Min."', () => {
-    expect(formatCountdown(90)).toBe('1h 30 Min.')
+    expect(formatCountdown(90, t)).toBe('1h 30 Min.')
   })
 
   it('formats 120 minutes as "2h 0 Min."', () => {
-    expect(formatCountdown(120)).toBe('2h 0 Min.')
+    expect(formatCountdown(120, t)).toBe('2h 0 Min.')
   })
 
   it('formats 75 minutes as "1h 15 Min."', () => {
-    expect(formatCountdown(75)).toBe('1h 15 Min.')
+    expect(formatCountdown(75, t)).toBe('1h 15 Min.')
   })
 
   it('returns only minutes when less than 60', () => {
-    expect(formatCountdown(59)).toBe('59 Min.')
+    expect(formatCountdown(59, t)).toBe('59 Min.')
+  })
+
+  it('reads in English when the app is in English', () => {
+    const en = i18n.getFixedT('en')
+    expect(formatCountdown(45, en)).toBe('45 min')
+    expect(formatCountdown(90, en)).toBe('1h 30 min')
   })
 })

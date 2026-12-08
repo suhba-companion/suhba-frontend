@@ -7,6 +7,7 @@ import { RouteButton } from '../../components/RouteButton'
 import { formatEventTime } from '../../utils/eventTime'
 import type { Event } from '../../types'
 import { AUDIENCE_LABEL_KEYS } from './audience'
+import { LANGUAGE_LABEL_KEYS } from './language'
 import { formatRecurrence } from './recurrence'
 import { categoryIcon } from './categoryIcons'
 import { colors } from '../../theme/tokens'
@@ -93,6 +94,13 @@ export function EventCard({ event, onSelect }: EventCardProps): React.JSX.Elemen
                 icon={<NotePencilIcon size={11} weight="bold" color={colors.moss} />}
               />
             )}
+            {event.languages.map((language) => (
+              <MetaChip
+                key={language}
+                label={t(LANGUAGE_LABEL_KEYS[language])}
+                variant="outline"
+              />
+            ))}
             {event.audience !== undefined && (
               <MetaChip label={t(AUDIENCE_LABEL_KEYS[event.audience])} variant="outline" />
             )}
