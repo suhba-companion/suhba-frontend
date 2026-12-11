@@ -98,6 +98,11 @@ export interface PendingEvent {
   organizer: string | null
   contactInfo: string | null
   isFree: boolean | null
+  // Entry price in euro cents; null when no price is known. Never set together with
+  // isFree, which the backend rejects and a CHECK constraint on `events` enforces.
+  priceCents: number | null
+  // True when priceCents is the cheapest of several tiers, shown to readers as "ab 99 €".
+  priceFrom: boolean | null
   requiresRegistration: boolean | null
   // 'SISTERS_ONLY' | 'BROTHERS_ONLY'; null means open to everyone.
   audience: string | null

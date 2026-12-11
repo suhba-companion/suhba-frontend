@@ -13,6 +13,7 @@ const EVENT: Event = {
   startTime: '2026-06-05T12:00:00Z',
   endTime: '2026-06-05T13:00:00Z',
   isFree: true,
+  priceFrom: false,
   requiresRegistration: false,
   languages: [],
   organizer: 'IZW',
@@ -28,6 +29,25 @@ describe('EventCard', () => {
   it('shows no language badge when the event states none', () => {
     render(<ul><EventCard event={EVENT} /></ul>)
     expect(screen.queryByText('Deutsch')).not.toBeInTheDocument()
+  })
+
+  it('shows the price as a badge next to where "Kostenlos" would sit', () => {
+    render(<ul><EventCard event={{ ...EVENT, isFree: false, priceCents: 13900 }} /></ul>)
+    // getByText compares against the normalised text, where the non-breaking space
+    // Intl puts after the euro sign has already become an ordinary one.
+    expect(screen.getByText('€ 139')).toBeInTheDocument()
+    expect(screen.queryByText('Kostenlos')).not.toBeInTheDocument()
+  })
+
+  it('marks a price that is the cheapest of several tiers as a "from" price', () => {
+    render(<ul><EventCard event={{ ...EVENT, isFree: false, priceCents: 9900, priceFrom: true }} /></ul>)
+    expect(screen.getByText('ab € 99')).toBeInTheDocument()
+  })
+
+  it('shows no price badge when the announcement named none', () => {
+    render(<ul><EventCard event={{ ...EVENT, isFree: false }} /></ul>)
+    expect(screen.queryByText(/€/)).not.toBeInTheDocument()
+    expect(screen.queryByText('Kostenlos')).not.toBeInTheDocument()
   })
 
   it('shows a sisters-only badge when the event is restricted to sisters', () => {

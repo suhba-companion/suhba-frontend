@@ -118,6 +118,49 @@ class EventServiceImplTest {
     }
 
     @Test
+    void submit_rejectsAPriceOnAFreeEvent() {
+        EventDto input = buildDto(48.2, 16.37);
+        input.setIsFree(true);
+        input.setPriceCents(1500);
+
+        assertThatThrownBy(() -> service.submit(input, "user1"))
+            .isInstanceOf(BLException.class)
+            .hasMessageContaining("free event cannot carry a price");
+
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void submit_rejectsAFromPriceWithoutAnAmountToQualify() {
+        EventDto input = buildDto(48.2, 16.37);
+        input.setIsFree(false);
+        input.setPriceFrom(true);
+
+        assertThatThrownBy(() -> service.submit(input, "user1"))
+            .isInstanceOf(BLException.class)
+            .hasMessageContaining("priceFrom needs a priceCents");
+
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void submit_defaultsPriceFromToFalseWhenTheClientOmitsIt() {
+        EventDto input = buildDto(48.2, 16.37);
+        input.setIsFree(false);
+        input.setPriceCents(13900);
+        input.setPriceFrom(null);
+        EventEntity entity = buildEntity(48.2, 16.37);
+
+        when(mapper.dtoToEntity(input)).thenReturn(entity);
+        when(repository.save(any())).thenReturn(entity);
+        when(mapper.entityToDto(entity)).thenReturn(input);
+
+        service.submit(input, "user1");
+
+        verify(repository).save(argThat(e -> Boolean.FALSE.equals(e.getPriceFrom())));
+    }
+
+    @Test
     void submit_withStartPrayer_takesTheTimeOfDayFromThePrayerCalendar() {
         EventDto input = buildDto(48.2, 16.37);
         // Only the date of startTime matters once a prayer is given; 00:00 stands for

@@ -100,6 +100,20 @@ public class EventEntity {
     @Column(name = "is_free", nullable = false)
     private Boolean isFree;
 
+    // Entry price in euro cents, null when the announcement names no price. Cents, so no
+    // rounding error can creep into an amount; the currency is always euro.
+    @Column(name = "price_cents")
+    private Integer priceCents;
+
+    // True when priceCents is the cheapest of several tiers ("ab 99 €"), which flyers
+    // announce often (regular/reduced/students). The full wording belongs in the
+    // description, so the chip never promises a price that does not exist.
+    // Mirrors the column's DEFAULT FALSE: a row that never mentions tiers is not a
+    // "from" price, so callers that ignore the field save a valid row either way.
+    @Builder.Default
+    @Column(name = "price_from", nullable = false)
+    private Boolean priceFrom = false;
+
     @Column(name = "google_maps_url", length = 500)
     private String googleMapsUrl;
 
@@ -129,11 +143,18 @@ public class EventEntity {
     protected void onCreate() {
         createdAt = Instant.now();
         updatedAt = Instant.now();
+        normalise();
     }
 
     @PreUpdate
     protected void onUpdate() {
         updatedAt = Instant.now();
+        normalise();
+    }
+
+    /** The column is NOT NULL DEFAULT FALSE, so a null here means "no", not "unknown". */
+    private void normalise() {
+        if (priceFrom == null) priceFrom = false;
     }
 
     public enum EventCategory {

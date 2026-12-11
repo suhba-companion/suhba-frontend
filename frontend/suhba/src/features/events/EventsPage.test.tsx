@@ -8,7 +8,8 @@ vi.mock('@services/eventService', () => ({
     {
       id: '1', title: 'Freitagsgebet', categories: ['Gebet'], languages: [],
       address: 'Am Bruckhaufen 3', district: '1210 Wien', lat: 48.245, lng: 16.398,
-      startTime: '2099-01-01T12:30:00+01:00', isFree: true, requiresRegistration: false,
+      startTime: '2099-01-01T12:30:00+01:00', isFree: true, priceFrom: false,
+      requiresRegistration: false,
     },
   ] as Event[]),
 }))

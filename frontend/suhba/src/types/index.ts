@@ -151,6 +151,11 @@ export interface Event {
   organizer?: string;
   contactInfo?: string;
   isFree: boolean;
+  // Entry price in euro cents. Absent means the announcement named no price, which is
+  // not the same as free: a ticketed event whose price nobody knows carries none either.
+  priceCents?: number;
+  // True when priceCents is the cheapest of several tiers, shown as "ab 99 €".
+  priceFrom: boolean;
   registrationUrl?: string;
   requiresRegistration: boolean;
   audience?: EventAudience;

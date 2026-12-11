@@ -75,6 +75,17 @@ public class EventDto {
 
     private Boolean isFree;
 
+    // Entry price in euro cents. null means the announcement named no price, which is
+    // not the same as free: a ticketed event whose price nobody knows stays null too.
+    // Capped at 10_000_000 cents (100.000 EUR) so a stray keystroke cannot store a
+    // nonsense amount.
+    @Min(0)
+    @Max(10_000_000)
+    private Integer priceCents;
+
+    // True when priceCents is the cheapest of several tiers, rendered as "ab 99 €".
+    private Boolean priceFrom;
+
     @Size(max = 500)
     @Pattern(regexp = "^(https?://.*)?$", message = "googleMapsUrl must start with http:// or https://")
     private String googleMapsUrl;

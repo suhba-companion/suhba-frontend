@@ -32,6 +32,8 @@ function buildEvent(overrides: Partial<PendingEvent> = {}): PendingEvent {
     organizer: 'Mizan Collective und Muslim Space',
     contactInfo: null,
     isFree: true,
+    priceCents: null,
+    priceFrom: null,
     requiresRegistration: null,
     audience: null,
     status: 'APPROVED',

@@ -79,6 +79,11 @@ export interface EventFormData {
   // Empty when the event is open to everyone, which is the default.
   audience: EventAudience | ''
   isFree: boolean
+  // The entry price in euro, as typed. Empty means the organiser named no price, which
+  // is not the same as free. Sent as cents, so no fraction of a cent can be stored.
+  price: string
+  // The typed price is the cheapest of several tiers, shown to readers as "ab 99 €".
+  priceFrom: boolean
 }
 
 export type EventFormErrors = Partial<Record<keyof EventFormData, string>>
@@ -114,6 +119,21 @@ const INITIAL_DATA: EventFormData = {
   requiresRegistration: false,
   audience: '',
   isFree: false,
+  price: '',
+  priceFrom: false,
+}
+
+const CENTS_PER_EURO = 100
+
+/**
+ * The typed euro amount as cents, or null when the field is empty or not a usable
+ * price. A comma is accepted because that is how a euro amount is written in German.
+ */
+function priceToCents(price: string): number | null {
+  const trimmed = price.trim().replace(',', '.')
+  if (trimmed === '') return null
+  const value = Number(trimmed)
+  return Number.isFinite(value) && value >= 0 ? Math.round(value * CENTS_PER_EURO) : null
 }
 
 function validate(data: EventFormData): EventFormErrors {
@@ -135,6 +155,13 @@ function validate(data: EventFormData): EventFormErrors {
   }
   if (data.registrationUrl.trim() && toSafeHttpUrl(data.registrationUrl) === undefined) {
     errors.registrationUrl = i18next.t('submit.event.registrationUrlInvalid')
+  }
+  // Mirrors the backend's guard and the CHECK constraint behind it: a free event
+  // carries no price, and a negative or unreadable amount is not a price at all.
+  if (data.price.trim() && priceToCents(data.price) === null) {
+    errors.price = i18next.t('submit.event.priceInvalid')
+  } else if (data.price.trim() && data.isFree) {
+    errors.price = i18next.t('submit.event.priceNotFree')
   }
   return errors
 }
@@ -190,6 +217,9 @@ export function useSubmitEvent(): UseSubmitEventReturn {
           description: data.description.trim() || null,
           organizer: data.organizer.trim() || null,
           isFree: data.isFree,
+          priceCents: data.isFree ? null : priceToCents(data.price),
+          // "from" needs an amount to qualify, so it never travels on its own.
+          priceFrom: !data.isFree && priceToCents(data.price) !== null && data.priceFrom,
           registrationUrl: toSafeHttpUrl(data.registrationUrl) ?? null,
           requiresRegistration: data.requiresRegistration,
           audience: data.audience ? AUDIENCE_TO_ENUM[data.audience] : null,

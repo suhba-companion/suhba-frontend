@@ -7,6 +7,7 @@ import {
 import type { Icon } from '@phosphor-icons/react'
 import { buildDirectionsUrl } from '@utils/maps'
 import { formatEventTime } from '@utils/eventTime'
+import { formatEventPrice } from '@utils/eventPrice'
 import type { Event, EventCategory } from '../../types'
 import { AUDIENCE_LABEL_KEYS } from './audience'
 import { LANGUAGE_LABEL_KEYS } from './language'
@@ -46,6 +47,7 @@ function openRoute(e: React.MouseEvent, event: Event): void {
 export function EventCard({ event, onSelect }: EventCardProps): JSX.Element {
   const { t } = useTranslation()
   const repeat = formatRecurrence(event, t)
+  const price = formatEventPrice(event, t)
   return (
     <li
       className={[
@@ -108,6 +110,11 @@ export function EventCard({ event, onSelect }: EventCardProps): JSX.Element {
           {event.isFree && (
             <span className="text-[11px] font-medium text-moss bg-sage-tint px-2 py-0.5 rounded-pill">
               {t('events.free')}
+            </span>
+          )}
+          {price !== undefined && (
+            <span className="text-[11px] font-medium text-moss bg-sage-tint px-2 py-0.5 rounded-pill whitespace-nowrap">
+              {price}
             </span>
           )}
           {event.requiresRegistration && (

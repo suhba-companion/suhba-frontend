@@ -9,6 +9,7 @@ import type { Icon } from '@phosphor-icons/react'
 import type { Event, EventCategory } from '../../types'
 import { buildDirectionsUrl } from '@utils/maps'
 import { formatEventTime } from '@utils/eventTime'
+import { formatEventPrice } from '@utils/eventPrice'
 import { AUDIENCE_LABEL_KEYS } from './audience'
 import { LANGUAGE_LABEL_KEYS } from './language'
 import { formatRecurrence, formatRecurrenceEnd } from './recurrence'
@@ -54,6 +55,7 @@ export function EventDetailModal({ event }: EventDetailModalProps): JSX.Element 
   const { t } = useTranslation()
   const repeat = formatRecurrence(event, t)
   const repeatEnd = formatRecurrenceEnd(event, t)
+  const price = formatEventPrice(event, t)
   function handleRoute(): void {
     window.open(buildDirectionsUrl(event), '_blank', 'noopener,noreferrer')
   }
@@ -77,6 +79,11 @@ export function EventDetailModal({ event }: EventDetailModalProps): JSX.Element 
           {event.isFree && (
             <span className="text-xs font-medium text-primary bg-sage-tint px-2.5 py-1 rounded-pill">
               {t('events.free')}
+            </span>
+          )}
+          {price !== undefined && (
+            <span className="text-xs font-medium text-primary bg-sage-tint px-2.5 py-1 rounded-pill">
+              {price}
             </span>
           )}
           {event.requiresRegistration && (

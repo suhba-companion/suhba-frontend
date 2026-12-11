@@ -638,7 +638,7 @@ function EventDetail({ data }: { data: PendingEvent }): JSX.Element {
         : data.recurrence !== null && data.recurrence !== undefined ? 'Series has ended' : undefined} />
       <Row label="Organizer"   value={data.organizer} />
       <Row label="Contact"     value={data.contactInfo} />
-      <Row label="Entry"       value={data.isFree === true ? 'Free' : data.isFree === false ? 'Paid' : undefined} />
+      <Row label="Entry"       value={formatAdminPrice(data)} />
       <Row label="Registration" value={data.requiresRegistration === true ? 'Required' : undefined} />
       <Row label="Audience"    value={data.audience !== null && data.audience !== undefined
         ? EVENT_AUDIENCE_LABEL[data.audience] ?? data.audience
@@ -876,9 +876,62 @@ function EditForm({ kind, data, onChange }: EditFormProps): JSX.Element {
         </select>
       </Field>
       <CheckField label="Registration required" value={bool('requiresRegistration')} onChange={v => set('requiresRegistration', v)} />
-      <CheckField label="Free entry" value={bool('isFree')} onChange={v => set('isFree', v)} />
+      {/* Free entry and a price contradict each other, so ticking free clears the amount
+          here rather than letting the backend reject the save. */}
+      <CheckField
+        label="Free entry"
+        value={bool('isFree')}
+        onChange={v => onChange({
+          ...data,
+          isFree: v,
+          priceCents: v ? null : data.priceCents,
+          priceFrom: v ? null : data.priceFrom,
+        })}
+      />
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Entry price (€)">
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            className={INPUT}
+            disabled={bool('isFree')}
+            value={centsToEuroInput(data.priceCents as number | null | undefined)}
+            onChange={e => set('priceCents', euroInputToCents(e.target.value))}
+          />
+        </Field>
+        <CheckField
+          label="Lowest of several tiers (shows as “from”)"
+          value={bool('priceFrom')}
+          onChange={v => set('priceFrom', v)}
+        />
+      </div>
     </div>
   )
+}
+
+const CENTS_PER_EURO = 100
+
+/** The stored cents as the euro amount the number input shows; empty when unpriced. */
+function centsToEuroInput(cents: number | null | undefined): string {
+  return cents === null || cents === undefined ? '' : String(cents / CENTS_PER_EURO)
+}
+
+/** The typed euro amount back as cents. Empty or unparseable input means no price. */
+function euroInputToCents(euro: string): number | null {
+  const value = Number(euro)
+  return euro.trim() === '' || Number.isNaN(value) ? null : Math.round(value * CENTS_PER_EURO)
+}
+
+/** The entry line of the detail panel: the price when there is one, else free or paid. */
+function formatAdminPrice(
+  data: Pick<PendingEvent, 'isFree' | 'priceCents' | 'priceFrom'>,
+): string | undefined {
+  const cents = data.priceCents
+  if (data.isFree === true) return 'Free'
+  if (cents === null || cents === undefined) return data.isFree === false ? 'Paid' : undefined
+  const amount = `€${(cents / CENTS_PER_EURO).toFixed(2)}`
+  return data.priceFrom === true ? `from ${amount}` : amount
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }): JSX.Element {

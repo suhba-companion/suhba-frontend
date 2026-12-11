@@ -36,6 +36,9 @@ type BackendEvent = {
   organizer: string | null
   contactInfo: string | null
   isFree: boolean
+  // Both absent on an older backend, so every read has to tolerate undefined.
+  priceCents?: number | null
+  priceFrom?: boolean | null
   registrationUrl: string | null
   requiresRegistration: boolean
   audience: BackendAudience | null
@@ -102,6 +105,8 @@ function toFrontendEvent(dto: BackendEvent, userPos: GeoPosition): Event {
     organizer: dto.organizer ?? undefined,
     contactInfo: dto.contactInfo ?? undefined,
     isFree: dto.isFree,
+    priceCents: dto.priceCents ?? undefined,
+    priceFrom: dto.priceFrom === true,
     registrationUrl: toSafeHttpUrl(dto.registrationUrl ?? undefined),
     requiresRegistration: dto.requiresRegistration,
     audience: dto.audience != null ? AUDIENCE_MAP[dto.audience] : undefined,

@@ -53,6 +53,33 @@ export function EventOrganiserFields({ form }: EventOrganiserFieldsProps): JSX.E
         />
         <span className="text-sm text-text-dark">{t('submit.event.isFreeLabel')}</span>
       </label>
+      {/* Hidden for a free event: a price next to a ticked "free" is a contradiction the
+          backend rejects, so the field is not offered rather than explained away. */}
+      {!data.isFree && (
+        <>
+          <FormField label={t('submit.event.priceLabel')} error={errors.price}>
+            <input
+              type="text"
+              inputMode="decimal"
+              value={data.price}
+              onChange={(e) => update('price', e.target.value)}
+              placeholder={t('submit.event.pricePlaceholder')}
+              className={INPUT_CLASS}
+            />
+          </FormField>
+          {data.price.trim() !== '' && (
+            <label className={CHECKBOX_ROW}>
+              <input
+                type="checkbox"
+                checked={data.priceFrom}
+                onChange={(e) => update('priceFrom', e.target.checked)}
+                className="w-4 h-4 accent-primary"
+              />
+              <span className="text-sm text-text-dark">{t('submit.event.priceFromLabel')}</span>
+            </label>
+          )}
+        </>
+      )}
     </>
   )
 }

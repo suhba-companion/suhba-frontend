@@ -82,10 +82,12 @@ public class EventServiceImpl implements EventService {
     @Override
     public EventDto submit(EventDto dto, String submittedBy) {
         requireLiveSeries(dto);
+        requireCoherentPrice(dto);
         EventEntity entity = mapper.dtoToEntity(dto);
         entity.setStartTime(resolveStartTime(dto));
         entity.setRecurrenceUntil(recurrenceUntilFor(dto));
         entity.setRequiresRegistration(Boolean.TRUE.equals(dto.getRequiresRegistration()));
+        entity.setPriceFrom(Boolean.TRUE.equals(dto.getPriceFrom()));
         entity.setStatus(EventEntity.ApprovalStatus.PENDING);
         entity.setSubmittedBy(submittedBy);
         entity.setUpvotes(0);
@@ -150,6 +152,7 @@ public class EventServiceImpl implements EventService {
     @Override
     public EventDto update(Long id, EventDto dto) {
         requireLiveSeries(dto);
+        requireCoherentPrice(dto);
         EventEntity entity = findOrThrow(id);
         entity.setTitle(dto.getTitle());
         entity.setDescription(dto.getDescription());
@@ -169,6 +172,8 @@ public class EventServiceImpl implements EventService {
         entity.setOrganizer(dto.getOrganizer());
         entity.setContactInfo(dto.getContactInfo());
         entity.setIsFree(dto.getIsFree());
+        entity.setPriceCents(dto.getPriceCents());
+        entity.setPriceFrom(Boolean.TRUE.equals(dto.getPriceFrom()));
         if (dto.getStatus() != null) entity.setStatus(dto.getStatus());
         return mapper.entityToDto(repository.save(entity));
     }
@@ -274,6 +279,20 @@ public class EventServiceImpl implements EventService {
         if (dto.getRecurrenceUntil().isBefore(start)) {
             throw new BLException(
                 "recurrenceUntil " + dto.getRecurrenceUntil() + " is before the first occurrence " + start);
+        }
+    }
+
+    /**
+     * A price and "free entry" contradict each other, and an "ab" without an amount has
+     * nothing to attach to. Both are rejected here rather than stored as a row whose chip
+     * nobody can explain later; the same two rules sit as CHECK constraints on the table.
+     */
+    private void requireCoherentPrice(EventDto dto) {
+        if (Boolean.TRUE.equals(dto.getIsFree()) && dto.getPriceCents() != null) {
+            throw new BLException("A free event cannot carry a price: " + dto.getPriceCents() + " cents");
+        }
+        if (Boolean.TRUE.equals(dto.getPriceFrom()) && dto.getPriceCents() == null) {
+            throw new BLException("priceFrom needs a priceCents to qualify");
         }
     }
 
