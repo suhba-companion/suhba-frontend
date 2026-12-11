@@ -27,7 +27,9 @@ export function AddEventModal({ onClose }: AddEventModalProps): JSX.Element {
   const [mode, setMode] = useState<AddEventMode>('choice')
 
   return (
-    <Modal title={t(TITLE_KEY[mode])} onClose={onClose}>
+    // Mittig statt als Sheet an der Unterkante: hier wird etwas ausgefüllt oder ein
+    // Plakat ausgewählt, und beides ist ein eigener Vorgang, kein Zettel am Fuß der Liste.
+    <Modal title={t(TITLE_KEY[mode])} onClose={onClose} placement="center">
       {mode === 'choice' && <AddEventChoice onPick={setMode} />}
 
       {mode === 'flyer' && (

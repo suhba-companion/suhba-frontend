@@ -104,7 +104,10 @@ export function EventsPage(): JSX.Element {
           )}
         </div>
 
-        {/* Scrollable virtualized list */}
+        {/* Scrollable virtualized list. overscroll-contain am Scroller: sonst reicht
+            der Flick am Listenende an <main> weiter, die Kopfzeile mit Suche und
+            "Event vorschlagen" rutscht weg und der Footer schiebt sich über der
+            Navigation ins Bild. */}
         {loading ? (
           <LoadingState className="py-8" />
         ) : filteredEvents.length === 0 ? (
@@ -112,7 +115,7 @@ export function EventsPage(): JSX.Element {
             {t('events.empty')}
           </div>
         ) : (
-          <div ref={parentRef} className="flex-1 overflow-y-auto px-4 pb-4">
+          <div ref={parentRef} className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4">
             <ul
               style={{ height: `${virtualizer.getTotalSize()}px`, position: 'relative' }}
               className="list-none m-0 p-0 pt-4"
