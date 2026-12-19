@@ -1,0 +1,62 @@
+Betreff / Subject:
+App Store Review Status - Suhba Companion (Apple ID 6833665676), 14 days in "Waiting for Review"
+
+Nachricht / Message:
+
+Hello App Review Team,
+
+I am writing to ask about the status of a submission that has been waiting
+considerably longer than usual.
+
+  App name:       Suhba Companion
+  Apple ID:       6833665676
+  Bundle ID:      at.suhba.app
+  Version:        1.0 (Build 3)
+  Submitted:      5 December 2026, 07:15 UTC
+  Current state:  Waiting for Review
+
+The submission has now been in "Waiting for Review" for 14 days. Everything
+Apple asked for is attached and complete:
+
+  - Build 1.0 (3) is attached and valid.
+  - The App Review notes answer all six questions from the Guideline 2.1
+    "Information Needed" request of 5 December 2026.
+  - A screen recording is attached to the submission as requested. It shows,
+    among other things, that a user-submitted prayer spot is stored as
+    pending and never appears publicly without moderation.
+  - All metadata, screenshots and localisations (en-US and de-DE) are complete.
+  - The age rating questionnaire is complete; the app is rated 4+.
+
+Could you please let me know whether the submission is progressing normally,
+or whether anything further is needed from my side? If something is missing,
+I will provide it immediately.
+
+This is a free, non-commercial app for the Muslim community in Vienna. It has
+no in-app purchases, no advertising and no user accounts. A large part of its
+content is date-bound community events, so the app loses value for its users
+with every week it cannot be published.
+
+Thank you very much for your time.
+
+Kind regards,
+Suhba Companion
+suhba.companion@gmail.com
+
+
+-----------------------------------------------------------------------
+WO DAS HINGEHÖRT
+-----------------------------------------------------------------------
+https://developer.apple.com/contact/app-store-connect/
+  -> App Review
+  -> App Store Review Status
+
+Formularfelder:
+  App Name            Suhba Companion
+  Apple ID            6833665676
+  Platform            iOS
+  Version             1.0
+  E-Mail              suhba.companion@gmail.com
+
+WICHTIG: Nicht stornieren und neu einreichen. Das Einreichdatum vom
+05.12.2026 ist die Position in der Warteschlange; ein Neustart stellt
+sich hinten an und die bisherige Wartezeit ist verloren.
