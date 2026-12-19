@@ -23,42 +23,44 @@ FELD 3 - "Schritte zum Reproduzieren:"
 =======================================================================
 FELD 4 - "Nachricht:"
 =======================================================================
-Hello App Review Team,
+Hello,
 
-I would like to ask about the status of a submission that has been waiting
-considerably longer than usual.
+I am the developer of Suhba Companion, and I wanted to check in about my
+submission. It has been sitting in "Waiting for Review" since 5 December, and
+after two weeks I am starting to wonder whether something on my end is holding
+it up.
 
-App name:      Suhba Companion
-Apple ID:      6833665676
-Bundle ID:     at.suhba.app
-Version:       1.0 (build 3)
-Submitted:     5 December 2026, 07:15 UTC
-Current state: Waiting for Review
+The details, in case they help you find it:
 
-This submission was a response to the Guideline 2.1 "Information Needed"
-request of 5 December 2026. Everything that was asked for is attached and
-complete:
+App:      Suhba Companion
+Apple ID: 6833665676
+Version:  1.0, build 3, submitted 5 December 2026 at 07:15 UTC
 
-- Build 1.0 (3) is attached and valid.
-- The App Review notes answer all six questions from that request.
-- The requested screen recording is attached to the submission. It shows,
-  among other things, that a prayer spot submitted by a user is stored as
-  pending and never appears publicly without moderation.
-- All metadata, screenshots and localisations (en-US and de-DE) are complete.
-- The age rating questionnaire is complete; the app is rated 4+.
+This submission was my answer to the Information Needed request I received on
+5 December. I tried to cover everything that was asked. The review notes go
+through all six questions one by one, and I recorded a walkthrough of the app
+and attached it to the submission. The recording also shows the part I believe
+mattered most to you: when someone suggests a prayer spot, it is saved as
+pending and never appears in the app until it has been approved. Nothing a user
+writes goes live on its own.
 
-Could you please let me know whether this submission is progressing normally,
-or whether anything further is needed from my side? If something is missing,
-I will provide it immediately.
+As far as I can tell, everything else is in place too. The build is valid, both
+the English and the German listing are finished, and the age rating
+questionnaire is complete, which put the app at 4+.
 
-This is a free, non-commercial app for the Muslim community in Vienna. It has
-no in-app purchases, no advertising and no user accounts. A large part of its
-content is date-bound community events, so the app loses value for its users
-with every week it cannot be published.
+So really I would just like to know whether this is simply a long queue, or
+whether you are waiting on something from me. If anything is missing, tell me
+and I will send it the same day.
 
-Thank you very much for your time.
+For context: Suhba is a small, free app for the Muslim community here in
+Vienna. No ads, no purchases, no accounts. It helps people find somewhere to
+pray and see what is happening at the local mosques and associations. Much of
+what it shows are events with a date attached, and that is the only reason I am
+writing at all. Every week it waits here, a few more of those pass by unseen.
 
-Kind regards,
+Thank you for taking a look.
+
+Best regards,
 Suhba Companion
 suhba.companion@gmail.com
 
