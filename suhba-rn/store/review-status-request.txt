@@ -1,33 +1,53 @@
-Betreff / Subject:
-App Store Review Status - Suhba Companion (Apple ID 6833665676), 14 days in "Waiting for Review"
+APPLE KONTAKTFORMULAR - REVIEW-STATUSANFRAGE
+Feld für Feld zum Kopieren. Stand 19.12.2026.
 
-Nachricht / Message:
+=======================================================================
+FELD 1 - "Apple-ID der App:"   (Pflichtfeld, rot markiert)
+=======================================================================
+6833665676
 
+=======================================================================
+FELD 2 - "Datum und Uhrzeit, wann das Problem zuletzt aufgetreten ist:"
+=======================================================================
+19 December 2026, 12:00 UTC (ongoing since 5 December 2026, 07:15 UTC)
+
+=======================================================================
+FELD 3 - "Schritte zum Reproduzieren:"
+=======================================================================
+1. Sign in to App Store Connect.
+2. Open the app "Suhba Companion" (Apple ID 6833665676, bundle ID at.suhba.app).
+3. Open the iOS version 1.0, which has build 3 attached.
+4. The status shows "Waiting for Review", submitted on 5 December 2026 at 07:15 UTC.
+5. The status has not changed for 14 days.
+
+=======================================================================
+FELD 4 - "Nachricht:"
+=======================================================================
 Hello App Review Team,
 
-I am writing to ask about the status of a submission that has been waiting
+I would like to ask about the status of a submission that has been waiting
 considerably longer than usual.
 
-  App name:       Suhba Companion
-  Apple ID:       6833665676
-  Bundle ID:      at.suhba.app
-  Version:        1.0 (Build 3)
-  Submitted:      5 December 2026, 07:15 UTC
-  Current state:  Waiting for Review
+App name:      Suhba Companion
+Apple ID:      6833665676
+Bundle ID:     at.suhba.app
+Version:       1.0 (build 3)
+Submitted:     5 December 2026, 07:15 UTC
+Current state: Waiting for Review
 
-The submission has now been in "Waiting for Review" for 14 days. Everything
-Apple asked for is attached and complete:
+This submission was a response to the Guideline 2.1 "Information Needed"
+request of 5 December 2026. Everything that was asked for is attached and
+complete:
 
-  - Build 1.0 (3) is attached and valid.
-  - The App Review notes answer all six questions from the Guideline 2.1
-    "Information Needed" request of 5 December 2026.
-  - A screen recording is attached to the submission as requested. It shows,
-    among other things, that a user-submitted prayer spot is stored as
-    pending and never appears publicly without moderation.
-  - All metadata, screenshots and localisations (en-US and de-DE) are complete.
-  - The age rating questionnaire is complete; the app is rated 4+.
+- Build 1.0 (3) is attached and valid.
+- The App Review notes answer all six questions from that request.
+- The requested screen recording is attached to the submission. It shows,
+  among other things, that a prayer spot submitted by a user is stored as
+  pending and never appears publicly without moderation.
+- All metadata, screenshots and localisations (en-US and de-DE) are complete.
+- The age rating questionnaire is complete; the app is rated 4+.
 
-Could you please let me know whether the submission is progressing normally,
+Could you please let me know whether this submission is progressing normally,
 or whether anything further is needed from my side? If something is missing,
 I will provide it immediately.
 
@@ -42,21 +62,14 @@ Kind regards,
 Suhba Companion
 suhba.companion@gmail.com
 
-
------------------------------------------------------------------------
-WO DAS HINGEHÖRT
------------------------------------------------------------------------
-https://developer.apple.com/contact/app-store-connect/
-  -> App Review
-  -> App Store Review Status
-
-Formularfelder:
-  App Name            Suhba Companion
-  Apple ID            6833665676
-  Platform            iOS
-  Version             1.0
-  E-Mail              suhba.companion@gmail.com
-
-WICHTIG: Nicht stornieren und neu einreichen. Das Einreichdatum vom
-05.12.2026 ist die Position in der Warteschlange; ein Neustart stellt
-sich hinten an und die bisherige Wartezeit ist verloren.
+=======================================================================
+HINWEISE
+=======================================================================
+- Formular: https://developer.apple.com/contact/app-store-connect/
+  -> App Review -> App Store Review Status
+- Antwort kommt an suhba.companion@gmail.com. Achtung: bei Gmail ist der
+  Punkt nicht egal, suhba-companion@ mit Bindestrich ist die falsche Adresse.
+- NICHT stornieren und neu einreichen. Das Einreichdatum 05.12.2026 ist die
+  Position in der Warteschlange; ein Neustart stellt sich hinten an.
+- Falls die Statusanfrage nichts bringt: Expedite-Antrag als zweiter Schritt,
+  nicht gleichzeitig.
