@@ -36,30 +36,6 @@ App:      Suhba Companion
 Apple ID: 6833665676
 Version:  1.0, build 3, submitted 5 December 2026 at 07:15 UTC
 
-This submission was my answer to the Information Needed request I received on
-5 December. I tried to cover everything that was asked. The review notes go
-through all six questions one by one, and I recorded a walkthrough of the app
-and attached it to the submission. The recording also shows the part I believe
-mattered most to you: when someone suggests a prayer spot, it is saved as
-pending and never appears in the app until it has been approved. Nothing a user
-writes goes live on its own.
-
-As far as I can tell, everything else is in place too. The build is valid, both
-the English and the German listing are finished, and the age rating
-questionnaire is complete, which put the app at 4+.
-
-So really I would just like to know whether this is simply a long queue, or
-whether you are waiting on something from me. If anything is missing, tell me
-and I will send it the same day.
-
-For context: Suhba is a small, free app for the Muslim community here in
-Vienna. No ads, no purchases, no accounts. It helps people find somewhere to
-pray and see what is happening at the local mosques and associations. Much of
-what it shows are events with a date attached, and that is the only reason I am
-writing at all. Every week it waits here, a few more of those pass by unseen.
-
-Thank you for taking a look.
-
 Best regards,
 Suhba Companion
 suhba.companion@gmail.com
