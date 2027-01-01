@@ -440,7 +440,7 @@
         {
           "heading": "Urheberrecht",
           "paragraphs": [
-            "Die durch die Betreiber erstellten Inhalte und Werke unterliegen dem österreichischen Urheberrecht. Kartendaten stammen von OpenStreetMap und stehen unter der Open Database License (ODbL)."
+            "Die durch die Betreiber erstellten Inhalte und Werke unterliegen dem österreichischen Urheberrecht. Die Kartendarstellung stammt vom jeweiligen Kartendienst des Betriebssystems (Apple Karten beziehungsweise Google Maps) und unterliegt dessen Nutzungsbedingungen."
           ]
         }
       ]
@@ -474,7 +474,7 @@
             "Suhba greift auf den Standort nur zu, solange die App im Vordergrund geöffnet ist. Eine Standortermittlung im Hintergrund findet nicht statt. Wir zeichnen deinen Weg nicht auf und erstellen keine Bewegungsprofile.",
             "Deine Koordinaten werden an unseren eigenen Server übermittelt, damit dieser die Orte in deiner Umgebung ermitteln kann. Sie werden dort ausschließlich zur Beantwortung der jeweiligen Anfrage verwendet, nicht in unserer Datenbank gespeichert und keinem Benutzerkonto zugeordnet. Sie erscheinen für die Dauer der Aufbewahrung in den Server-Logfiles (siehe unten).",
             "An Dritte geben wir deinen Standort nicht weiter. Wir nutzen keine externen Routing- oder Entfernungsdienste; die Entfernungsberechnung erfolgt ausschließlich durch uns selbst. Auch die Gebetszeiten werden ohne deinen Standort abgerufen, da wir den Kalender für Wien verwenden.",
-            "Die Karte gibt deinen Standort ebenfalls nicht preis: Sie öffnet immer mit Blick auf die Wiener Innenstadt und zeigt deine eigene Position nicht an.",
+            "Die Karte zeigt deine eigene Position als blauen Punkt an, damit du dich zurechtfindest. Das geschieht vollständig auf deinem Gerät: Die Position wird dabei weder an uns noch an Dritte übertragen und auch nicht gespeichert.",
             "Du kannst die Standortfreigabe jederzeit in den Systemeinstellungen deines Geräts widerrufen, unter iOS in „Einstellungen > Datenschutz & Sicherheit > Ortungsdienste“, unter Android in „Einstellungen > Standort“. Ohne Freigabe funktioniert die App weiterhin; als Bezugspunkt dient dann das Wiener Stadtzentrum."
           ]
         },
@@ -521,7 +521,7 @@
           "paragraphs": [
             "Wenn du einen Gebetsort, einen Halal-Betrieb oder ein Event vorschlägst, verarbeiten wir die von dir eingegebenen Angaben, um den Vorschlag zu prüfen und zu veröffentlichen (Art. 6 Abs. 1 lit. a und lit. f DSGVO).",
             "Wir fragen dabei weder deinen Namen noch deine E-Mail-Adresse ab. Dein Vorschlag wird uns ohne Angaben zu deiner Person übermittelt.",
-            "Damit der vorgeschlagene Ort auf der Karte eingeordnet werden kann, übermitteln wir die von dir eingegebene Adresse an den Geokodierungsdienst Nominatim der OpenStreetMap Foundation. Dabei werden diese Adresse und deine IP-Adresse an die Server der Foundation übertragen. Dein eigener Standort wird nicht mitgesendet.",
+            "Damit der vorgeschlagene Ort auf der Karte eingeordnet werden kann, lassen wir die von dir eingegebene Adresse in Koordinaten umrechnen. Das übernimmt der Geokodierungsdienst des Betriebssystems — auf iPhone und iPad ist das Apple, auf Android Google. Dabei wird die Adresse an diesen Dienst übermittelt; dein eigener Standort wird nicht mitgesendet. Es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.",
             "Bitte gib nur Kontaktdaten an, deren Veröffentlichung du oder die betroffene Einrichtung wünschst. Vorschläge werden vor der Veröffentlichung redaktionell geprüft."
           ]
         },
@@ -536,7 +536,7 @@
         {
           "heading": "Karten und externe Dienste",
           "paragraphs": [
-            "Für die Kartendarstellung lädt die App Kartenkacheln direkt von den Servern der OpenStreetMap Foundation. Dabei wird deine IP-Adresse an diese Server übertragen. Da die Karte stets auf die Wiener Innenstadt zentriert startet, lässt sich daraus nicht auf deinen Aufenthaltsort schließen. Details: osmfoundation.org/wiki/Privacy_Policy",
+            "Die Karte stellt die Kartenkomponente des Betriebssystems dar — auf iPhone und iPad Apple Karten (MapKit), auf Android Google Maps. Die Kartendaten werden dabei direkt von diesem Anbieter geladen, und deine IP-Adresse sowie der dargestellte Kartenausschnitt werden an ihn übertragen. Wir erhalten davon nichts. Es gelten die Datenschutzbestimmungen des jeweiligen Anbieters.",
             "Die Inhalte zu Gebetsorten, Halal-Betrieben, Events und Gebetszeiten stammen aus unserer eigenen Datenbank und werden ausschließlich über unseren eigenen Server abgerufen. Eine direkte Verbindung deines Geräts zu Dritten entsteht dabei nicht.",
             "Wenn du auf „Route“ tippst, öffnet die App Google Maps in deinem Browser oder in der Google-Maps-App. Erst mit diesem Tippen werden deine IP-Adresse und die Zieladresse an Google übermittelt; es gelten dann die Datenschutzbestimmungen von Google.",
             "Dasselbe gilt für die Links zu unseren Profilen auf Instagram und TikTok sowie für Anmeldelinks zu Events: Sie öffnen die jeweilige Seite außerhalb von Suhba. Eine Verbindung zum jeweiligen Anbieter entsteht erst, wenn du einen solchen Link antippst."

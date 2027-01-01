@@ -7,7 +7,7 @@ import { Sect } from '../../components/Sect'
 import { EmptyState, ErrorState, LoadingState } from '../../components/States'
 import { SpotAmenityIcons } from './SpotAmenityIcons'
 import { SpotDetailMap } from './SpotDetailMap'
-import { getSpotById } from '../../services/masjidiService'
+import { getSpotById, spotsCache } from '../../services/masjidiService'
 import type { PrayerSpot } from '../../types'
 import { useGeolocation } from '../../hooks/useGeolocation'
 import { formatAddress } from '../../utils/address'
@@ -29,14 +29,23 @@ function InfoRow({ label, value }: { label: string; value: string }): React.JSX.
 export function SpotDetailPage({ spotId }: { spotId: string }): React.JSX.Element {
   const { t } = useTranslation()
   const userPos = useGeolocation()
-  const [spot, setSpot] = useState<PrayerSpot | undefined>(undefined)
-  const [loading, setLoading] = useState(true)
+  // The list the user just tapped holds the whole spot already, so start from it
+  // instead of spinning through a round trip for an object we have. The fetch below
+  // still runs and still wins — it is the one that carries fields the list omits — but
+  // it now happens behind a rendered sheet rather than in front of a spinner.
+  const known = spotsCache.peek()?.find((s) => s.id === spotId)
+  const [spot, setSpot] = useState<PrayerSpot | undefined>(known)
+  const [loading, setLoading] = useState(known === undefined)
   const [error, setError] = useState<Error | null>(null)
   const [reload, setReload] = useState(0)
 
   useEffect(() => {
     let cancelled = false
-    setLoading(true)
+    // Only ever spin when there is nothing to show. The position settling from
+    // Wien-Mitte onto a real fix re-runs this effect, and blanking a sheet the user is
+    // already reading — plus tearing down and rebuilding its MapView — was precisely
+    // the "refreshes slowly" the rest of the app was rebuilt to stop doing.
+    if (spot === undefined) setLoading(true)
     // Without the position this falls back to Vienna's centre, and the sheet then
     // contradicts the distance on the card that opened it. The web has the same gap.
     getSpotById(spotId, userPos)
@@ -46,7 +55,9 @@ export function SpotDetailPage({ spotId }: { spotId: string }): React.JSX.Elemen
         setError(null)
       })
       .catch((e: unknown) => {
-        if (cancelled) return
+        // A refresh that fails behind a sheet the user is reading leaves the sheet up.
+        // An error screen is only the honest answer when there is nothing underneath.
+        if (cancelled || spot !== undefined) return
         setError(e instanceof Error ? e : new Error(String(e)))
       })
       .finally(() => {

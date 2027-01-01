@@ -11,6 +11,11 @@ const RECURRENCE_LABEL_KEYS: Record<EventRecurrence, string> = {
 
 type EventRepeat = Pick<Event, 'startTime' | 'recurrence' | 'recurrenceUntil'>
 
+// Built once: a recurring event's card formats two of these on every render, on top of
+// the date and clock it already formats, and each construction bridges into ICU.
+const VIENNA_WEEKDAY = new Intl.DateTimeFormat('de-AT', { weekday: 'long', timeZone: VIENNA })
+const VIENNA_DAY_NUMBER = new Intl.DateTimeFormat('de-AT', { day: 'numeric', timeZone: VIENNA })
+
 /**
  * The series is never spelled out as "WEEKLY" — the weekday it actually falls on is
  * what a reader recognises their own week by, and it is only knowable from the date
@@ -20,8 +25,8 @@ export function formatRecurrence(event: EventRepeat, t: TFunction): string | und
   if (event.recurrence === undefined) return undefined
   const date = new Date(event.startTime)
   return t(RECURRENCE_LABEL_KEYS[event.recurrence], {
-    weekday: date.toLocaleDateString('de-AT', { weekday: 'long', timeZone: VIENNA }),
-    day: date.toLocaleDateString('de-AT', { day: 'numeric', timeZone: VIENNA }),
+    weekday: VIENNA_WEEKDAY.format(date),
+    day: VIENNA_DAY_NUMBER.format(date),
   })
 }
 

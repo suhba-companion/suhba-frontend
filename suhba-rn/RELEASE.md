@@ -141,6 +141,60 @@ Five separate causes:
 The iPad paragraph in that rejection is boilerplate Apple attaches to every Guideline 4
 message; `ios.supportsTablet` is `false` on purpose — see §3.
 
+
+### Was die Nachprüfung am 01.01.2027 noch gefunden hat
+
+Die beiden Befunde von Apple waren behoben, aber nicht die Ursachen drumherum. Fünf
+parallele Prüfungen über Lokalisierung, Startpfad, Cache, Buildreife und eine
+Red-Team-Runde gegen die Richtlinien haben nachgelegt:
+
+1. **Außerhalb Wiens war die App leer.** Jeder Read ist eine Umkreissuche mit
+   `radiusKm=15` um die echte Position, und das Backend filtert hart darauf. Ein Prüfer
+   in Cupertino, der auf *Erlauben* tippt, bekam null Orte, null Events, eine Karte ohne
+   Pins — und kein Banner, weil der Status ein gesundes `'ready'` war. Der erste Frame
+   rendert ab Wien-Mitte, die Liste füllte sich also sichtbar und leerte sich dann.
+   `useGeolocation` klemmt einen Fix weiter als 30 km jetzt auf Wien-Mitte ab und meldet
+   `'out-of-area'`; die Orte-Seite sagt es in einem eigenen Satz. **Das war das größte
+   verbliebene Ablehnungsrisiko, und es war auf dem Prüfgerät garantiert sichtbar.**
+2. **Der Gebetscountdown rechnete in Gerätezeit.** `now.getHours()` gegen Wiener
+   Uhrzeiten: in Kalifornien neun Stunden daneben. Jetzt über einen einmal gebauten
+   `Intl`-Formatter auf `Europe/Vienna`, gegengeprüft mit drei Gerätezeitzonen.
+3. **Ein Icon-Import zog 1513 Icons in den Startpfad.** Der Einstieg von
+   `phosphor-react-native` ist ein Barrel aus 1513 eifrigen `require`s, das Metro nicht
+   tree-shaken kann: 3027 Module und 3,8 MB SVG-Pfaddaten vor dem ersten Frame, für 35
+   benutzte Icons. Die 18 Stellen holen ihr Icon jetzt einzeln über den vom Paket selbst
+   exportierten Unterpfad. **Bundle 8.396.421 -> 2.327.411 Bytes.** Die fünf
+   `import type`-Zeilen müssen `import type` bleiben, sonst ist das Barrel zurück;
+   `tsconfig` bildet den Unterpfad auf die mitgelieferten `.d.ts` ab, weil `tsc` sonst
+   Fremdquellcode mitprüft.
+4. **Der Cache konnte stillschweigend falsche Entfernungen stehen lassen.** `peek()` war
+   schlüsselblind, und ein gescheiterter Refresh galt als harmlos, solange *irgendetwas*
+   im Cache lag. Ergebnis: die Liste ab Wien-Mitte blieb stehen, `loading: false`,
+   `error: null`, kein Retry. Dazu überschrieb ein langsamer Vorgänger den neueren Wert,
+   weil nichts die Generation prüfte. Beides behoben, zwölf Zusicherungen dazu.
+5. **Die Datenschutzerklärung nannte Dienste, die die App nicht mehr benutzt** —
+   Nominatim und OSM-Kacheln statt Apples CLGeocoder und MapKit — und behauptete, die
+   Karte zeige die eigene Position nicht an, während `showsUserLocation` gesetzt ist.
+   Das kann ein Prüfer auf dem Bildschirm gegenprüfen. Texte korrigiert.
+6. **Das Event-Formular umging `apiPost`** und hatte damit keine Frist: bei stockender
+   Verbindung drehte sich *Wird gesendet…* unbegrenzt. Läuft jetzt über `apiPost`.
+7. **Kleinkram mit Wirkung:** `expo.locales` erzeugt jetzt ein echtes
+   `de.lproj/InfoPlist.strings` (gehört an die Wurzel von `expo`, unter `ios` wird es
+   stillschweigend ignoriert); die Standortbegründung stand doppelt und steht jetzt nur
+   noch im `expo-location`-Plugin; Android blockt drei Berechtigungen, die Expo
+   ungefragt mitliefert; `Intl`-Formatter sind aus den Listenzeilen gehoben; der
+   Detailscreen eines Orts startet aus dem Cache statt hinter einem Spinner; ein
+   fehlender Übersetzungsschlüssel rendert nicht mehr den Schlüssel selbst.
+
+**Offen und bewusst nicht gemacht:** die Kartenpins auf Bitmaps umstellen (59 Marker
+rastern beim Mounten weiterhin 500 ms lang), den letzten Datenstand über `AsyncStorage`
+überleben lassen, und `expo`/`react-native` auf die aktuellen Patchstände heben — das
+würde das geprüfte `ios/` neu erzeugen und gehört nicht in dieselbe Einreichung.
+
+**Die Lehre:** die Ablehnung nannte zwei Symptome. Die Prüfung der Fixes hat mehr
+gefunden als die Fixes selbst, und der schwerste Fund — leere Tabs außerhalb Wiens —
+stand in keiner Zeile der Ablehnung.
+
 ---
 
 ## 6. Build

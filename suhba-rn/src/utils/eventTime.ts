@@ -3,10 +3,20 @@ import type { Event } from '../types'
 
 const VIENNA = 'Europe/Vienna'
 
+/**
+ * Built once, not per call.
+ *
+ * `toLocaleTimeString(locale, options)` constructs a fresh `Intl.DateTimeFormat`
+ * internally every single time, and on Hermes that bridges out to ICU — the slow path.
+ * This runs at least twice per event row, so mounting the Events tab was paying for
+ * twenty to forty of them before it could paint.
+ */
+const VIENNA_CLOCK = new Intl.DateTimeFormat('de-AT', {
+  hour: '2-digit', minute: '2-digit', timeZone: VIENNA,
+})
+
 export function formatEventClock(isoStr: string): string {
-  return new Date(isoStr).toLocaleTimeString('de-AT', {
-    hour: '2-digit', minute: '2-digit', timeZone: VIENNA,
-  })
+  return VIENNA_CLOCK.format(new Date(isoStr))
 }
 
 type EventTime = Pick<Event, 'startTime' | 'endTime' | 'startPrayer'>

@@ -6,6 +6,9 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "suhba",
+    "locales": {
+      "de": "./store/infoplist-de.json"
+    },
     "userInterfaceStyle": "light",
     "backgroundColor": "#FFFFFF",
     "ios": {
@@ -16,7 +19,6 @@
         "CFBundleLocalizations": [
           "de"
         ],
-        "NSLocationWhenInUseUsageDescription": "Suhba zeigt dir die Entfernung zu Gebetsorten und Events in deiner Nähe. Ohne Standort rechnet die App ab Wien-Mitte.",
         "ITSAppUsesNonExemptEncryption": false
       },
       "privacyManifests": {
@@ -44,7 +46,12 @@
         "ACCESS_COARSE_LOCATION",
         "ACCESS_FINE_LOCATION"
       ],
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE"
+      ]
     },
     "plugins": [
       [

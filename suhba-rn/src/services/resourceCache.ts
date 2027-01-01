@@ -28,12 +28,25 @@ interface Entry<T> {
 export class ResourceCache<T> {
   private entry: Entry<T> | null = null
   private inFlight: { key: string; promise: Promise<T> } | null = null
+  private generation = 0
 
   constructor(private readonly ttlMs: number = DEFAULT_TTL_MS) {}
 
-  /** The last value held, under any key, or `undefined` if nothing has loaded yet. */
-  peek(): T | undefined {
-    return this.entry?.value
+  /**
+   * The last value held. Without `key`, whatever key it was fetched under; with `key`,
+   * only a value actually fetched for that key.
+   *
+   * Both readings are needed, and conflating them was a bug. Painting wants the
+   * key-blind one: another position's list is still the right thing to show rather than
+   * a spinner, which is the whole point of this cache. But deciding whether a failed
+   * fetch matters needs the strict one — holding Wien-Mitte's list is no answer to "what
+   * is near Floridsdorf", and treating it as one left the screen showing distances from
+   * the wrong place with no error and no way to retry.
+   */
+  peek(key?: string): T | undefined {
+    if (this.entry === null) return undefined
+    if (key !== undefined && this.entry.key !== key) return undefined
+    return this.entry.value
   }
 
   /** True when what we hold was fetched for another key, or has gone stale. */
@@ -52,8 +65,14 @@ export class ResourceCache<T> {
     const current = this.inFlight
     if (current !== null && current.key === key) return current.promise
 
+    // A fence, so that whichever request finishes last does not simply win. The slow
+    // path is real: `apiGet` retries once over an 8 s deadline, so a fetch for
+    // Wien-Mitte can still be in the air ten seconds later, long after the real fix has
+    // arrived and its own fetch has come back. Without this, that straggler overwrote
+    // the newer list and poisoned the cache for the next screen that read it.
+    const generation = ++this.generation
     const promise = fetcher().then((value) => {
-      this.entry = { key, value, at: Date.now() }
+      if (generation === this.generation) this.entry = { key, value, at: Date.now() }
       return value
     })
 
@@ -72,6 +91,9 @@ export class ResourceCache<T> {
   clear(): void {
     this.entry = null
     this.inFlight = null
+    // Bumped as well, or a request that was already in the air when the user hit retry
+    // lands afterwards and quietly restores exactly what they asked to be thrown away.
+    this.generation++
   }
 }
 

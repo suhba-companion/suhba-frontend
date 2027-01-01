@@ -16,10 +16,15 @@ import { categoryIcon } from './categoryIcons'
 import { colors } from '../../theme/tokens'
 import { text } from '../../theme/text'
 
+// Built once at module level. `toLocaleDateString` with options builds a fresh
+// `Intl.DateTimeFormat` on every call, which on Hermes is a bridge into ICU; this one
+// runs for every card in the list, on every render of it.
+const VIENNA_DATE = new Intl.DateTimeFormat('de-AT', {
+  weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Vienna',
+})
+
 function formatDate(isoStr: string): string {
-  return new Date(isoStr).toLocaleDateString('de-AT', {
-    weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Vienna',
-  })
+  return VIENNA_DATE.format(new Date(isoStr))
 }
 
 interface EventCardProps {

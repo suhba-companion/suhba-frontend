@@ -96,11 +96,16 @@ export function useNearbyFeed(): UseNearbyFeedReturn {
     return result
   }, [spots.data, events.data])
 
+  const someFailed = spots.error !== null || events.error !== null
+
   return {
     items,
-    loading: spots.loading || events.loading,
-    // One half of the feed still being there is worth showing. Only a feed with nothing
-    // in it at all is an error, which is what the previous `allSettled` check meant.
-    error: spots.error !== null && events.error !== null ? spots.error : null,
+    // A warm half must not be hidden because the other half is still cold: opening Orte
+    // first and then Start used to throw away the spot card it already had and spin.
+    loading: items.length === 0 && (spots.loading || events.loading),
+    // An empty feed whose halves errored is an error, not "nichts in der Nähe". The old
+    // rule demanded *both* halves fail, so a 500 on the spots endpoint plus a genuinely
+    // empty event week rendered a server fault as a factual claim about Vienna.
+    error: items.length === 0 && someFailed ? (spots.error ?? events.error) : null,
   }
 }

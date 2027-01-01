@@ -6,6 +6,7 @@ import type {
 import { toSafeHttpUrl } from '../../utils/url'
 
 import { API_BASE } from '../../config'
+import { apiPost } from '../../services/apiFetch'
 
 // Vienna centre — used when the user doesn't pick a precise location
 const VIENNA_LAT = 48.2082
@@ -168,31 +169,32 @@ export function useSubmitEvent(): UseSubmitEventReturn {
     }
     setStatus('loading')
     try {
-      const res = await fetch(`${API_BASE}/events`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: data.title.trim(),
-          categories: data.categories.map((c) => CATEGORY_TO_ENUM[c]),
-          languages: data.languages.map((l) => LANGUAGE_TO_ENUM[l]),
-          address: data.address.trim(),
-          district: data.district.trim(),
-          startTime: toInstant(data.startTime),
-          endTime: data.endTime ? toInstant(data.endTime) : null,
-          startPrayer: data.startPrayer ? PRAYER_TO_ENUM[data.startPrayer] : null,
-          recurrence: data.recurrence ? RECURRENCE_TO_ENUM[data.recurrence] : null,
-          recurrenceUntil: data.recurrence && data.recurrenceUntil ? data.recurrenceUntil : null,
-          description: data.description.trim() || null,
-          organizer: data.organizer.trim() || null,
-          isFree: data.isFree,
-          registrationUrl: toSafeHttpUrl(data.registrationUrl) ?? null,
-          requiresRegistration: data.requiresRegistration,
-          audience: data.audience ? AUDIENCE_TO_ENUM[data.audience] : null,
-          latitude: VIENNA_LAT,
-          longitude: VIENNA_LNG,
-        }),
+      // Through `apiPost`, not a bare `fetch`: it is the one that carries the 20 s
+      // AbortController deadline. Without it a stalled connection left the button on
+      // "Wird gesendet…" forever, with no error and no way out — exactly the failure
+      // `apiFetch` exists to prevent, and which the spot form already avoided. Like
+      // every write it sends once and never retries, so a submission that may already
+      // have landed is not duplicated.
+      await apiPost(`${API_BASE}/events`, {
+        title: data.title.trim(),
+        categories: data.categories.map((c) => CATEGORY_TO_ENUM[c]),
+        languages: data.languages.map((l) => LANGUAGE_TO_ENUM[l]),
+        address: data.address.trim(),
+        district: data.district.trim(),
+        startTime: toInstant(data.startTime),
+        endTime: data.endTime ? toInstant(data.endTime) : null,
+        startPrayer: data.startPrayer ? PRAYER_TO_ENUM[data.startPrayer] : null,
+        recurrence: data.recurrence ? RECURRENCE_TO_ENUM[data.recurrence] : null,
+        recurrenceUntil: data.recurrence && data.recurrenceUntil ? data.recurrenceUntil : null,
+        description: data.description.trim() || null,
+        organizer: data.organizer.trim() || null,
+        isFree: data.isFree,
+        registrationUrl: toSafeHttpUrl(data.registrationUrl) ?? null,
+        requiresRegistration: data.requiresRegistration,
+        audience: data.audience ? AUDIENCE_TO_ENUM[data.audience] : null,
+        latitude: VIENNA_LAT,
+        longitude: VIENNA_LNG,
       })
-      if (!res.ok) throw new Error(`${res.status}`)
       setStatus('success')
     } catch {
       setStatus('error')

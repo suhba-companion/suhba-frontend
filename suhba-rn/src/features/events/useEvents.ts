@@ -29,16 +29,22 @@ interface UseEventsReturn {
 
 const VIENNA = 'Europe/Vienna'
 
+// Built once: constructing an `Intl.DateTimeFormat` bridges out to ICU on Hermes, and
+// the "Heute" filter below used to build two of them for every event it looked at.
+const VIENNA_DAY = new Intl.DateTimeFormat('de-AT', {
+  timeZone: VIENNA, year: 'numeric', month: '2-digit', day: '2-digit',
+})
+
 function viennaDayKey(date: Date): string {
-  return new Intl.DateTimeFormat('de-AT', {
-    timeZone: VIENNA, year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(date)
+  return VIENNA_DAY.format(date)
 }
 
 // "Heute" has to mean today in Vienna, the same zone every date on screen is printed
 // in. Comparing in the device zone puts an evening event on the wrong day abroad.
-function isToday(dateStr: string): boolean {
-  return viennaDayKey(new Date(dateStr)) === viennaDayKey(new Date())
+// `today` is computed by the caller and passed in, so filtering N events costs one
+// formatting of today's date instead of N.
+function isToday(dateStr: string, today: string): boolean {
+  return viennaDayKey(new Date(dateStr)) === today
 }
 
 function isThisWeek(dateStr: string): boolean {
@@ -68,7 +74,10 @@ export function useEvents(): UseEventsReturn {
 
   const filteredEvents = useMemo(() => {
     let result = events
-    if (activeFilter === 'Heute') result = result.filter((e) => isToday(e.startTime))
+    if (activeFilter === 'Heute') {
+      const today = viennaDayKey(new Date())
+      result = result.filter((e) => isToday(e.startTime, today))
+    }
     else if (activeFilter === 'Diese Woche') result = result.filter((e) => isThisWeek(e.startTime))
     else if (activeFilter !== 'Alle') result = result.filter((e) => e.categories.includes(activeFilter))
     if (audienceFilter !== null) result = result.filter((e) => e.audience === audienceFilter)

@@ -41,7 +41,11 @@ export function useCachedResource<T>(
       setError(null)
     }
 
-    if (!cache.needsRefresh(key)) {
+    // `cached !== undefined` guards a `T` that can itself be `undefined` — a detail
+    // lookup that legitimately resolved to "no such spot". Without it such an entry
+    // reads as "nothing cached" to `peek` and as "fresh" to `needsRefresh`, and the
+    // screen sits empty without ever fetching until the TTL runs out.
+    if (cached !== undefined && !cache.needsRefresh(key)) {
       setLoading(false)
       return
     }
@@ -60,7 +64,14 @@ export function useCachedResource<T>(
         // A request abandoned by a tab switch must not strand the view in an error
         // state it never retries out of — and neither must a failed refresh that still
         // has good content underneath it.
-        if (cancelled || cache.peek() !== undefined) return
+        //
+        // `peek(key)`, not `peek()`: only data fetched for *this* key is an answer to
+        // the question the screen is asking. Holding Wien-Mitte's list while the user
+        // stands in Floridsdorf is something to paint, not something that makes the
+        // failure harmless — and swallowing the error there left the screen showing
+        // distances measured from the wrong place, with no spinner, no error and no
+        // retry button to escape by.
+        if (cancelled || cache.peek(key) !== undefined) return
         setError(e instanceof Error ? e : new Error(String(e)))
       })
       .finally(() => {
