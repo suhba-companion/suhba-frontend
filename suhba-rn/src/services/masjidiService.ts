@@ -5,6 +5,7 @@ import type { GeoPosition } from '../hooks/useGeolocation'
 
 import { API_BASE } from '../config'
 import { apiGet } from './apiFetch'
+import { ResourceCache } from './resourceCache'
 const VIENNA_CENTER: GeoPosition = { lat: 48.2082, lng: 16.3738 }
 
 type BackendPrayerSpot = {
@@ -81,3 +82,9 @@ export async function getSpotById(id: string, userPos: GeoPosition = VIENNA_CENT
   const dto = await apiGet<BackendPrayerSpot>(`${API_BASE}/prayer-spots/${id}`, { allowNotFound: true })
   return dto === undefined ? undefined : toFrontendSpot(dto, userPos)
 }
+
+/**
+ * Shared by the Orte tab and the Start feed, so the two never fetch the same list twice
+ * and switching between them costs nothing. See `resourceCache.ts`.
+ */
+export const spotsCache = new ResourceCache<readonly PrayerSpot[]>()

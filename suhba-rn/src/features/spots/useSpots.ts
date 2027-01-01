@@ -1,6 +1,8 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import type { PrayerSpot, SpotType } from '../../types'
-import { getSpots } from '../../services/masjidiService'
+import { getSpots, spotsCache } from '../../services/masjidiService'
+import { positionKey } from '../../services/resourceCache'
+import { useCachedResource } from '../../hooks/useCachedResource'
 import { useGeolocation } from '../../hooks/useGeolocation'
 
 export interface SpotFilters {
@@ -41,37 +43,21 @@ interface UseSpotsReturn {
   retry: () => void
 }
 
+const NO_SPOTS: readonly PrayerSpot[] = []
+
 export function useSpots(): UseSpotsReturn {
   const userPos = useGeolocation()
-  const [allSpots, setAllSpots] = useState<readonly PrayerSpot[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<Error | null>(null)
   const [filters, setFilters] = useState<SpotFilters>(DEFAULT_FILTERS)
   const [sort, setSort] = useState<SpotSort>('Distanz')
-  const [attempt, setAttempt] = useState(0)
 
-  useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    getSpots(userPos)
-      .then((result) => {
-        if (cancelled) return
-        setAllSpots(result)
-        setError(null)
-      })
-      .catch((e: unknown) => {
-        // A request abandoned by a tab switch must not leave the view in a permanent
-        // error state that never retries.
-        if (cancelled) return
-        setError(e instanceof Error ? e : new Error(String(e)))
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [userPos.lat, userPos.lng, attempt])
+  // The list survives leaving the tab and is shared with the Start feed, so coming back
+  // to Orte paints the spots it already had instead of spinning through a fresh fetch.
+  const { data, loading, error, retry } = useCachedResource(
+    spotsCache,
+    positionKey(userPos),
+    () => getSpots(userPos),
+  )
+  const allSpots = data ?? NO_SPOTS
 
   const filteredSpots = useMemo<PrayerSpot[]>(() => {
     const filtered = allSpots.filter((spot): spot is PrayerSpot => {
@@ -114,8 +100,6 @@ export function useSpots(): UseSpotsReturn {
   const resetFilters = useCallback((): void => {
     setFilters(DEFAULT_FILTERS)
   }, [])
-
-  const retry = useCallback((): void => setAttempt((n) => n + 1), [])
 
   return { spots: allSpots, filteredSpots, filters, updateFilters, resetFilters, activeFilterCount, sort, setSort, loading, error, retry }
 }

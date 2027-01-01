@@ -1,26 +1,38 @@
 /**
- * The backend sleeps on Render's free tier and takes the better part of a minute to wake
- * up. A single `fetch` against a cold instance times out or 502s, and every read in the
- * app turned that into a permanent error state — a reviewer opening the app on a quiet
- * morning saw a dead screen. Reads go through `apiGet`, so a cold start costs a wait
- * instead of a failure.
+ * Reads go through `apiGet`, which gives every request a deadline and retries it once.
+ *
+ * This file used to say the backend slept on Render's free tier and needed the better
+ * part of a minute to wake up, and the retry ladder was sized for exactly that: four
+ * attempts, a 15 s deadline each, backoffs of 1 + 3 + 6 s — up to roughly 70 s before
+ * the user saw anything at all. That premise is long out of date. The service runs on a
+ * paid tier and does not sleep (`backend/Suhba/render.yaml` omits `plan:` on purpose, so
+ * a blueprint sync cannot downgrade it) and answers in well under a second.
+ *
+ * The ladder outlived the problem it was built for, and had turned into pure downside:
+ * it converted a single hiccup on a reviewer's connection into seventy seconds of
+ * spinner with no feedback. That is part of what App Review called out as the app
+ * loading and responding very slowly (Guideline 4, 19 December 2026).
+ *
+ * One retry over an 8 s deadline still covers a dropped packet or a restart mid-deploy
+ * and caps the wait at about 17 s. Anything slower than that is a real outage, and the
+ * error state with its retry button is a better answer than a longer spinner.
  *
  * Writes deliberately do not use this: re-sending a submission that may already have
  * landed would duplicate it.
  */
 
-const MAX_ATTEMPTS = 4
-const REQUEST_TIMEOUT_MS = 15_000
-const BACKOFF_MS: readonly number[] = [1_000, 3_000, 6_000]
+const MAX_ATTEMPTS = 2
+const REQUEST_TIMEOUT_MS = 8_000
+const BACKOFF_MS: readonly number[] = [1_000]
 const SERVER_ERROR_FLOOR = 500
 const REQUEST_TIMEOUT_STATUS = 408
 const TOO_MANY_REQUESTS_STATUS = 429
 const NOT_FOUND_STATUS = 404
 
-/** A response the server will keep giving us — a bad request of ours, not a cold start. */
+/** A response the server will keep giving us — a bad request of ours, not a blip. */
 class PermanentError extends Error {}
 
-/** 5xx, 408 and 429 are a server that is not ready yet. Other 4xx are our own fault. */
+/** 5xx, 408 and 429 are a server having a moment. Other 4xx are our own fault. */
 function isTransient(status: number): boolean {
   return (
     status >= SERVER_ERROR_FLOOR ||
@@ -91,8 +103,13 @@ export async function apiGet<T>(url: string, options: ApiGetOptions = {}): Promi
   throw lastError
 }
 
-/** A submission against a cold backend needs room to wake it, but not forever. */
-const SUBMIT_TIMEOUT_MS = 45_000
+/**
+ * A write gets more room than a read — it cannot be retried, so giving up on one that is
+ * still in flight risks losing a submission the user typed out. Not the 45 s this was
+ * while a cold start had to be waited out, though: that left the button spinning for the
+ * better part of a minute against a backend that was never going to answer.
+ */
+const SUBMIT_TIMEOUT_MS = 20_000
 
 /**
  * POSTs `body` as JSON, once. Writes deliberately do not retry: re-sending a submission

@@ -7,8 +7,15 @@ import { toSafeHttpUrl } from '../utils/url'
 
 import { API_BASE } from '../config'
 import { apiGet } from './apiFetch'
+import { ResourceCache } from './resourceCache'
 const VIENNA_CENTER: GeoPosition = { lat: 48.2082, lng: 16.3738 }
 const NEARBY_RADIUS_KM = 15
+
+/**
+ * Shared by the Events tab and the Start feed, for the same reason as `spotsCache`.
+ * A submission invalidates it so the new event is not hidden behind a stale list.
+ */
+export const eventsCache = new ResourceCache<readonly Event[]>()
 
 type BackendPrayer = 'FAJR' | 'DHUHR' | 'ASR' | 'MAGHRIB' | 'ISHA'
 
@@ -45,7 +52,6 @@ type BackendEvent = {
   // Absent on an older backend, so every read has to tolerate undefined.
   languages?: BackendLanguage[] | null
   status: string
-  upvotes: number
   distanceKm: number | null
 }
 
@@ -134,7 +140,7 @@ export async function getEventById(id: string): Promise<Event | undefined> {
 }
 
 export async function submitEvent(
-  data: Omit<BackendEvent, 'id' | 'status' | 'upvotes' | 'distanceKm'>,
+  data: Omit<BackendEvent, 'id' | 'status' | 'distanceKm'>,
 ): Promise<Event> {
   const res = await fetch(`${API_BASE}/events`, {
     method: 'POST',
@@ -142,5 +148,6 @@ export async function submitEvent(
     body: JSON.stringify(data),
   })
   if (!res.ok) throw new Error(`Failed to submit event: ${res.status}`)
+  eventsCache.clear()
   return toFrontendEvent(await res.json())
 }

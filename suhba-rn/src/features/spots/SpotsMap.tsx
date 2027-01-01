@@ -1,8 +1,10 @@
+import { memo } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
-import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps'
+import MapView, { PROVIDER_DEFAULT } from 'react-native-maps'
 import type { PrayerSpot, SpotType } from '../../types'
 import { Card } from '../../components/Card'
-import { MapPin, PIN_HEIGHT, PIN_WIDTH } from './mapPin'
+import { MapPin } from './mapPin'
+import { SpotMarker } from './SpotMarker'
 import { VIENNA_REGION } from './mapRegion'
 import { text } from '../../theme/text'
 
@@ -12,10 +14,12 @@ const LEGEND_ITEMS: readonly { type: SpotType; label: string }[] = [
   { type: 'Sonstige', label: 'Sonstige' },
 ]
 
-/** MapKit centres a marker view; the teardrop has to hang from its tip instead. */
-const PIN_ANCHOR = { x: 0.5, y: 1 }
-
-export function SpotsMap({ spots }: { spots: PrayerSpot[] }): React.JSX.Element {
+/**
+ * Memoised because the search field, the view toggle and the filter sheet all live in
+ * `SpotsPage` above this map and re-render it. Rebuilding the map's child tree is the
+ * expensive part — see `SpotMarker` for what each pin costs.
+ */
+function SpotsMapImpl({ spots }: { spots: PrayerSpot[] }): React.JSX.Element {
   return (
     <View style={styles.root}>
       <MapView
@@ -26,18 +30,15 @@ export function SpotsMap({ spots }: { spots: PrayerSpot[] }): React.JSX.Element 
         showsMyLocationButton={false}
       >
         {spots.map((spot) => (
-          <Marker
+          <SpotMarker
             key={spot.id}
             identifier={`spot-${spot.id}`}
-            coordinate={{ latitude: spot.lat, longitude: spot.lng }}
-            anchor={PIN_ANCHOR}
+            type={spot.type}
+            lat={spot.lat}
+            lng={spot.lng}
             title={spot.name}
             description={spot.address}
-          >
-            <View style={styles.pin}>
-              <MapPin type={spot.type} />
-            </View>
-          </Marker>
+          />
         ))}
       </MapView>
 
@@ -53,10 +54,11 @@ export function SpotsMap({ spots }: { spots: PrayerSpot[] }): React.JSX.Element 
   )
 }
 
+export const SpotsMap = memo(SpotsMapImpl)
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   map: { flex: 1 },
-  pin: { width: PIN_WIDTH, height: PIN_HEIGHT },
   legend: { position: 'absolute', right: 16, bottom: 16, padding: 12, gap: 6 },
   legendRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 })

@@ -1,18 +1,15 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import type { Event, FeedEvent, PrayerSpot } from '../../types'
-import { getUpcomingEvents } from '../../services/eventService'
-import { getSpots } from '../../services/masjidiService'
+import { getUpcomingEvents, eventsCache } from '../../services/eventService'
+import { getSpots, spotsCache } from '../../services/masjidiService'
+import { positionKey } from '../../services/resourceCache'
+import { useCachedResource } from '../../hooks/useCachedResource'
 import { useGeolocation } from '../../hooks/useGeolocation'
 
 interface UseNearbyFeedReturn {
   items: readonly FeedEvent[]
   loading: boolean
   error: Error | null
-}
-
-interface NearbyData {
-  spots: readonly PrayerSpot[]
-  events: readonly Event[]
 }
 
 const VIENNA = 'Europe/Vienna'
@@ -73,49 +70,37 @@ function eventToFeedEvent(event: Event): FeedEvent {
   }
 }
 
+const NO_SPOTS: readonly PrayerSpot[] = []
+const NO_EVENTS: readonly Event[] = []
+
 export function useNearbyFeed(): UseNearbyFeedReturn {
   const userPos = useGeolocation()
-  const [data, setData] = useState<NearbyData>({ spots: [], events: [] })
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<Error | null>(null)
+  const key = positionKey(userPos)
 
-  useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    Promise.allSettled([getSpots(userPos), getUpcomingEvents(userPos)])
-      .then(([spotsRes, eventsRes]) => {
-        if (cancelled) return
-        if (spotsRes.status === 'rejected' && eventsRes.status === 'rejected') {
-          setError(spotsRes.reason instanceof Error ? spotsRes.reason : new Error('Feed failed'))
-          return
-        }
-        setData({
-          spots: spotsRes.status === 'fulfilled' ? spotsRes.value : [],
-          events: eventsRes.status === 'fulfilled' ? eventsRes.value : [],
-        })
-        setError(null)
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [userPos.lat, userPos.lng])
+  // The same two caches the Orte and Events tabs read, so the feed is warm the moment
+  // either tab has been open — and opening a tab after the feed costs no fetch at all.
+  const spots = useCachedResource(spotsCache, key, () => getSpots(userPos))
+  const events = useCachedResource(eventsCache, key, () => getUpcomingEvents(userPos))
 
   const items = useMemo(() => {
     const result: FeedEvent[] = []
 
-    const nearestSpot = [...data.spots].sort(byDistance)[0]
+    const nearestSpot = [...(spots.data ?? NO_SPOTS)].sort(byDistance)[0]
     if (nearestSpot) result.push(spotToFeedEvent(nearestSpot))
 
-    const nextEvent = [...data.events].sort(
+    const nextEvent = [...(events.data ?? NO_EVENTS)].sort(
       (a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime(),
     )[0]
     if (nextEvent) result.push(eventToFeedEvent(nextEvent))
 
     return result
-  }, [data])
+  }, [spots.data, events.data])
 
-  return { items, loading, error }
+  return {
+    items,
+    loading: spots.loading || events.loading,
+    // One half of the feed still being there is worth showing. Only a feed with nothing
+    // in it at all is an error, which is what the previous `allSettled` check meant.
+    error: spots.error !== null && events.error !== null ? spots.error : null,
+  }
 }

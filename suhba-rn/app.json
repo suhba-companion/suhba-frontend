@@ -12,6 +12,10 @@
       "supportsTablet": false,
       "bundleIdentifier": "at.suhba.app",
       "infoPlist": {
+        "CFBundleDevelopmentRegion": "de",
+        "CFBundleLocalizations": [
+          "de"
+        ],
         "NSLocationWhenInUseUsageDescription": "Suhba zeigt dir die Entfernung zu Gebetsorten und Events in deiner Nähe. Ohne Standort rechnet die App ab Wien-Mitte.",
         "ITSAppUsesNonExemptEncryption": false
       },
@@ -48,9 +52,17 @@
         {
           "fonts": [
             "./assets/fonts/Amiri-Regular.ttf",
-            "./assets/fonts/Amiri-Bold.ttf",
-            "./assets/fonts/Amiri-Italic.ttf"
+            "./assets/fonts/Amiri-Bold.ttf"
           ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
         }
       ],
       [

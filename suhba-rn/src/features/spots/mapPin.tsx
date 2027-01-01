@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import Svg, { Circle, Path } from 'react-native-svg'
 import type { SpotType } from '../../types'
 import { colors } from '../../theme/tokens'
@@ -18,7 +19,11 @@ const TEARDROP = 'M14 0C6.268 0 0 6.268 0 14c0 10.5 14 26 14 26S28 24.5 28 14C28
 export const PIN_WIDTH = 28
 export const PIN_HEIGHT = 40
 
-export function MapPin({
+/**
+ * Memoised on its primitive props: it is the child of every one of the 59 map markers,
+ * and a pin that has not changed should not be re-rendered into a new bitmap.
+ */
+function MapPinImpl({
   type, width = PIN_WIDTH, stroke = true,
 }: {
   type: SpotType
@@ -38,3 +43,5 @@ export function MapPin({
     </Svg>
   )
 }
+
+export const MapPin = memo(MapPinImpl)

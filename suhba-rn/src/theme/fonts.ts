@@ -8,7 +8,6 @@ import { Platform } from 'react-native'
 export const fonts = {
   amiri: 'Amiri-Regular',
   amiriBold: 'Amiri-Bold',
-  amiriItalic: 'Amiri-Italic',
 } as const
 
 /**

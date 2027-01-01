@@ -1,6 +1,8 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import type { Event, EventAudience, EventCategory, EventLanguage } from '../../types'
-import { getUpcomingEvents } from '../../services/eventService'
+import { getUpcomingEvents, eventsCache } from '../../services/eventService'
+import { positionKey } from '../../services/resourceCache'
+import { useCachedResource } from '../../hooks/useCachedResource'
 import { useGeolocation } from '../../hooks/useGeolocation'
 
 export type EventFilter = 'Alle' | 'Heute' | 'Diese Woche' | EventCategory
@@ -47,39 +49,22 @@ function isThisWeek(dateStr: string): boolean {
   return d >= now && d <= weekEnd
 }
 
+const NO_EVENTS: readonly Event[] = []
+
 export function useEvents(): UseEventsReturn {
   const userPos = useGeolocation()
-  const [events, setEvents] = useState<readonly Event[]>([])
   const [activeFilter, setActiveFilter] = useState<EventFilter>('Alle')
   const [audienceFilter, setAudienceFilter] = useState<EventAudience | null>(null)
   const [languageFilter, setLanguageFilter] = useState<EventLanguage | null>(null)
   const [query, setQuery] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<Error | null>(null)
-  const [attempt, setAttempt] = useState(0)
 
-  useEffect(() => {
-    let cancelled = false
-    setLoading(true)
-    getUpcomingEvents(userPos)
-      .then((result) => {
-        if (cancelled) return
-        setEvents(result)
-        setError(null)
-      })
-      .catch((e: unknown) => {
-        // A request abandoned by a tab switch must not strand the tab in an error
-        // state it never retries out of.
-        if (cancelled) return
-        setError(e instanceof Error ? e : new Error(String(e)))
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [userPos.lat, userPos.lng, attempt])
+  // Shared with the Start feed, so whichever of the two loads first pays for both.
+  const { data, loading, error, retry } = useCachedResource(
+    eventsCache,
+    positionKey(userPos),
+    () => getUpcomingEvents(userPos),
+  )
+  const events = data ?? NO_EVENTS
 
   const filteredEvents = useMemo(() => {
     let result = events
@@ -107,7 +92,6 @@ export function useEvents(): UseEventsReturn {
     )
   }, [events, activeFilter, audienceFilter, languageFilter, query])
 
-  const retry = useCallback(() => setAttempt((n) => n + 1), [])
   const setFilter = useCallback((f: EventFilter) => setActiveFilter(f), [])
   const handleSetAudienceFilter = useCallback((a: EventAudience | null) => setAudienceFilter(a), [])
   const handleSetLanguageFilter = useCallback((l: EventLanguage | null) => setLanguageFilter(l), [])

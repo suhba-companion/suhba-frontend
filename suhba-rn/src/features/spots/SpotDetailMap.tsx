@@ -1,11 +1,8 @@
-import { StyleSheet, View } from 'react-native'
-import MapView, { Marker, PROVIDER_DEFAULT } from 'react-native-maps'
+import { StyleSheet } from 'react-native'
+import MapView, { PROVIDER_DEFAULT } from 'react-native-maps'
 import type { PrayerSpot } from '../../types'
-import { MapPin, PIN_HEIGHT, PIN_WIDTH } from './mapPin'
+import { SpotMarker } from './SpotMarker'
 import { detailRegion } from './mapRegion'
-
-/** MapKit centres a marker view; the teardrop has to hang from its tip instead. */
-const PIN_ANCHOR = { x: 0.5, y: 1 }
 
 /**
  * The web disables scroll-wheel zoom here so the page keeps scrolling over the map. The
@@ -24,20 +21,18 @@ export function SpotDetailMap({ spot }: { spot: PrayerSpot }): React.JSX.Element
       pitchEnabled={false}
       toolbarEnabled={false}
     >
-      <Marker
+      {/* One pin rather than 59, but it costs nothing to stop it re-snapshotting too —
+          and a sheet that is opened and closed repeatedly mounts it again every time. */}
+      <SpotMarker
         identifier={`spot-detail-${spot.id}`}
-        coordinate={{ latitude: spot.lat, longitude: spot.lng }}
-        anchor={PIN_ANCHOR}
-      >
-        <View style={styles.pin}>
-          <MapPin type={spot.type} />
-        </View>
-      </Marker>
+        type={spot.type}
+        lat={spot.lat}
+        lng={spot.lng}
+      />
     </MapView>
   )
 }
 
 const styles = StyleSheet.create({
   map: { flex: 1 },
-  pin: { width: PIN_WIDTH, height: PIN_HEIGHT },
 })

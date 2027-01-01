@@ -2,13 +2,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { BackHandler, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { StatusBar } from 'expo-status-bar'
-import { useFonts } from 'expo-font'
 import { useTranslation } from 'react-i18next'
 import './i18n'
 import { TopBar } from './components/TopBar'
 import { NavBar, type NavTab } from './components/NavBar'
 import { Sheet } from './components/Sheet'
-import { ErrorState, LoadingState } from './components/States'
 import { PrayerCountdown } from './features/prayers/PrayerCountdown'
 import { HomePage } from './features/home/HomePage'
 import { SpotsPage } from './features/spots/SpotsPage'
@@ -151,28 +149,23 @@ function Shell(): React.JSX.Element {
 
 if (__DEV__) runIntlSmokeTest()
 
+/**
+ * There is deliberately no `useFonts` gate here any more.
+ *
+ * The `expo-font` config plugin embeds Amiri natively at build time — `UIAppFonts` in
+ * Info.plist on iOS, `assets/fonts/` on Android — so both faces are registered with the
+ * system before the first JS frame runs, under the PostScript names `theme/fonts.ts`
+ * asks for. Calling `useFonts` on top of that loaded the same ~850 kB a second time from
+ * the JS bundle and held a full-screen spinner over the app until it finished. That is
+ * the blank-then-spinner launch App Review saw and called out as slow (Guideline 4,
+ * 19 December 2026). The original worry — Arabic painting in the fallback face and then
+ * reflowing — cannot happen when the faces are already resident at frame one.
+ */
 export default function App(): React.JSX.Element {
-  // Render nothing until the faces are in. Painting first means every Arabic line shows
-  // in the system fallback and then reflows, which on Android changes line heights and
-  // makes the Azkar cards jump.
-  const [fontsLoaded, fontError] = useFonts({
-    'Amiri-Regular': require('../assets/fonts/Amiri-Regular.ttf'),
-    'Amiri-Bold': require('../assets/fonts/Amiri-Bold.ttf'),
-    'Amiri-Italic': require('../assets/fonts/Amiri-Italic.ttf'),
-  })
-
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
-      {fontsLoaded ? (
-        <Shell />
-      ) : (
-        <View style={[styles.root, styles.centre]}>
-          {fontError !== null
-            ? <ErrorState label={`Schriften konnten nicht geladen werden: ${fontError.message}`} />
-            : <LoadingState />}
-        </View>
-      )}
+      <Shell />
     </SafeAreaProvider>
   )
 }
@@ -180,6 +173,5 @@ export default function App(): React.JSX.Element {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.creamBg },
   main: { flex: 1 },
-  centre: { justifyContent: 'center' },
   footer: { paddingHorizontal: 16, paddingBottom: 24, paddingTop: 8, gap: 12 },
 })
