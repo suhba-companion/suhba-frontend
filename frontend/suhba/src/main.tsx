@@ -1,6 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { watchForErrors } from '@utils/errorReports'
 import './index.css'
+
+// Vor dem Rendern, damit auch Fehler beim Start gemeldet werden.
+watchForErrors()
 
 const isAdmin = window.location.pathname.startsWith('/admin')
 

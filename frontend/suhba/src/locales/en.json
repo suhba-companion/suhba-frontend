@@ -521,7 +521,7 @@
     "datenschutz": {
       "title": "Privacy Policy",
       "linkLabel": "Privacy",
-      "updated": "Last updated: September 2026",
+      "updated": "Last updated: January 2027",
       "sections": [
         {
           "heading": "Joint controllers (Art. 26 GDPR)",
@@ -557,12 +557,23 @@
           ]
         },
         {
+          "heading": "Error reports",
+          "paragraphs": [
+            "When something in the app fails – a program error, an aborted request, or a file that will not load – we send a report about it to Sentry so that we can find and fix the fault (Art. 6 para. 1 lit. f GDPR).",
+            "Such a report contains the error message together with its position in the program code, the address requested without its query parameters, the page you came from, and your browser type and operating system. For technical reasons your IP address reaches Sentry when the report is sent, but it is not attached to the report.",
+            "If your visit passes without a fault, nothing is sent: the program parts needed for this are not even loaded until an error has actually occurred. We send at most ten reports per page view.",
+            "We have deliberately configured the service narrowly: no cookies, no recording of where you click, no session per visit, no transmission of anything you type into a form, and no details about you as a person. No usage profiles arise from it.",
+            "The provider is Functional Software, Inc. (Sentry), based in San Francisco, USA. We use their European region: the reports are processed on servers in the European Union and deleted there after 30 days."
+          ]
+        },
+        {
           "heading": "Hosting and processors",
           "paragraphs": [
             "We do not run Suhba on our own servers but use the following service providers as processors within the meaning of Art. 28 GDPR:",
             "Cloudflare, Inc. (Cloudflare Pages) – delivering the app to your browser",
             "Render Services, Inc. – operating our application programming interface (API)",
             "Supabase, Inc. – operating our database",
+            "Functional Software, Inc. (Sentry) – error reports from the app, processed in the EU",
             "Data processing agreements are in place with all of the providers named. They process data exclusively on our instructions and do not use it for their own purposes."
           ]
         },

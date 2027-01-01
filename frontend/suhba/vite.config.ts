@@ -51,6 +51,12 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
+        // Der Sentry-Teil bleibt aus dem Vorabspeicher heraus: Er wird erst
+        // geholt, wenn etwas schiefgegangen ist. Sonst lüde ihn jeder Besuch
+        // mit, obwohl die meisten fehlerfrei verlaufen — und der Absatz
+        // „Fehlerberichte“ der Datenschutzerklärung stimmte nicht mehr.
+        // Offline schlägt der Nachladeversuch fehl; errorReports.ts fängt das ab.
+        globIgnores: ['**/sentry-*.js'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/.*\.tile\.openstreetmap\.org\/.*/i,

@@ -520,7 +520,7 @@
     "datenschutz": {
       "title": "Datenschutzerklärung",
       "linkLabel": "Datenschutz",
-      "updated": "Stand: September 2026",
+      "updated": "Stand: Januar 2027",
       "sections": [
         {
           "heading": "Gemeinsam Verantwortliche (Art. 26 DSGVO)",
@@ -555,12 +555,23 @@
           ]
         },
         {
+          "heading": "Fehlerberichte",
+          "paragraphs": [
+            "Wenn in der App ein Fehler auftritt – ein Programmfehler, eine abgebrochene Anfrage oder eine Datei, die sich nicht laden lässt –, senden wir einen Bericht darüber an Sentry, damit wir den Fehler finden und beheben können (Art. 6 Abs. 1 lit. f DSGVO).",
+            "Ein solcher Bericht enthält die Fehlermeldung samt ihrer Stelle im Programmcode, die aufgerufene Adresse ohne ihre Abfrageparameter, die zuvor besuchte Seite sowie Browsertyp und Betriebssystem. Deine IP-Adresse erreicht Sentry beim Senden technisch bedingt, wird dem Bericht aber nicht beigefügt.",
+            "Verläuft dein Besuch ohne Fehler, wird nichts gesendet: Die dafür nötigen Programmteile werden erst geladen, wenn tatsächlich ein Fehler aufgetreten ist. Pro Seitenaufruf senden wir höchstens zehn Berichte.",
+            "Wir haben den Dienst bewusst eng eingestellt: keine Cookies, keine Aufzeichnung deiner Klickwege, keine Sitzung je Besuch, keine Übertragung dessen, was du in ein Formular eingibst, und keine Angaben zu deiner Person. Nutzungsprofile entstehen daraus nicht.",
+            "Anbieter ist Functional Software, Inc. (Sentry) mit Sitz in San Francisco, USA. Wir nutzen deren europäische Region: Die Berichte werden auf Servern in der Europäischen Union verarbeitet und dort nach 30 Tagen gelöscht."
+          ]
+        },
+        {
           "heading": "Hosting und Auftragsverarbeiter",
           "paragraphs": [
             "Wir betreiben Suhba nicht auf eigenen Servern, sondern setzen folgende Dienstleister als Auftragsverarbeiter im Sinne des Art. 28 DSGVO ein:",
             "Cloudflare, Inc. (Cloudflare Pages) – Auslieferung der App an deinen Browser",
             "Render Services, Inc. – Betrieb unserer Programmschnittstelle (API)",
             "Supabase, Inc. – Betrieb unserer Datenbank",
+            "Functional Software, Inc. (Sentry) – Fehlerberichte aus der App, verarbeitet in der EU",
             "Mit allen genannten Anbietern bestehen Auftragsverarbeitungsverträge. Sie verarbeiten Daten ausschließlich nach unserer Weisung und nutzen sie nicht für eigene Zwecke."
           ]
         },
