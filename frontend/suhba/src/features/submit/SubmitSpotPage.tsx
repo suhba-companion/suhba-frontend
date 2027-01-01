@@ -41,7 +41,7 @@ interface SubmitSpotPageProps {
 
 export function SubmitSpotPage({ onBack }: SubmitSpotPageProps): JSX.Element {
   const { t } = useTranslation()
-  const { data, errors, status, update, submit } = useSubmitSpot()
+  const { data, errors, status, errorDetail, update, submit } = useSubmitSpot()
 
   if (status === 'success') {
     return (
@@ -188,7 +188,7 @@ export function SubmitSpotPage({ onBack }: SubmitSpotPageProps): JSX.Element {
 
         {status === 'error' && (
           <p className="text-sm text-red-600" role="alert">
-            {t('submit.spot.errorText')}
+            {errorDetail ?? t('submit.spot.errorText')}
           </p>
         )}
 

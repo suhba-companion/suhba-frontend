@@ -41,7 +41,7 @@ const EVENT = {
   recurrence: null, recurrenceUntil: null, categories: ['LECTURE' as const],
   organizer: null, contactInfo: null, isFree: true,
   registrationUrl: null, requiresRegistration: false, audience: null,
-  status: 'APPROVED', upvotes: 0,
+  status: 'APPROVED',
 }
 
 /** What the backend puts on `/nearby` responses: USER to TARGET, rounded as it rounds. */

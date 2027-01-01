@@ -45,7 +45,6 @@ type BackendEvent = {
   // Absent on an older backend, so every read has to tolerate undefined.
   languages?: BackendLanguage[] | null
   status: string
-  upvotes: number
   distanceKm: number | null
 }
 
@@ -141,7 +140,7 @@ export async function getEventById(
 }
 
 export async function submitEvent(
-  data: Omit<BackendEvent, 'id' | 'status' | 'upvotes' | 'distanceKm'>,
+  data: Omit<BackendEvent, 'id' | 'status' | 'distanceKm'>,
 ): Promise<Event> {
   const res = await fetch(`${API_BASE}/events`, {
     method: 'POST',

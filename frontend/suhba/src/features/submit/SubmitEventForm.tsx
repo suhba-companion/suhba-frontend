@@ -88,7 +88,9 @@ export function SubmitEventForm({ onDone }: SubmitEventFormProps): JSX.Element {
 
         <div className="pt-1 space-y-3">
           {status === 'error' && (
-            <p className="text-red-600 text-sm" role="alert">{t('submit.event.errorText')}</p>
+            <p className="text-red-600 text-sm" role="alert">
+              {form.errorDetail ?? t('submit.event.errorText')}
+            </p>
           )}
           <button
             type="submit"

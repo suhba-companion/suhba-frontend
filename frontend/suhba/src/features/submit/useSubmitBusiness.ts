@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import i18next from 'i18next'
+import { MAX_LENGTH, lengthError, apiErrorMessage } from '@utils/submitValidation'
+import { toSafeHttpUrl } from '@utils/url'
 import { geocodeAddress } from '@utils/geocode'
 import type { BusinessType, CertStatus } from '../../types'
 
@@ -25,6 +27,8 @@ interface UseSubmitBusinessReturn {
   data: BusinessFormData
   errors: BusinessFormErrors
   status: SubmitStatus
+  /** Die Begründung des Servers, wenn er die Einreichung abgelehnt hat. */
+  errorDetail: string | null
   update: <K extends keyof BusinessFormData>(field: K, value: BusinessFormData[K]) => void
   submit: () => Promise<void>
 }
@@ -57,10 +61,24 @@ const CERT_MAP: Record<CertStatus, { certified: boolean; certificationBody: stri
 
 function validate(data: BusinessFormData): BusinessFormErrors {
   const errors: BusinessFormErrors = {}
+  // Nur setzen, wenn es eine Meldung gibt: ein Schlüssel mit `undefined` zählt in
+  // `Object.keys` mit und würde das Absenden stumm blockieren.
+  const capped = (field: keyof BusinessFormErrors, value: string, max: number): void => {
+    const message = lengthError(value, max)
+    if (message) errors[field] = message
+  }
   if (!data.name.trim()) errors.name = i18next.t('submit.business.nameRequired')
+  else capped('name', data.name, MAX_LENGTH.name)
   if (!data.type) errors.type = i18next.t('submit.business.typeRequired')
   if (!data.address.trim()) errors.address = i18next.t('submit.business.addressRequired')
+  else capped('address', data.address, MAX_LENGTH.address)
   if (!data.district.trim()) errors.district = i18next.t('submit.business.districtRequired')
+  else capped('district', data.district, MAX_LENGTH.district)
+  // Spiegelt die @Size-Grenzen des Backends, damit ein zu langer Text am Feld landet
+  // statt als nichtssagendes 400 nach dem Absenden.
+  capped('note', data.note, MAX_LENGTH.placeDescription)
+  capped('openingHours', data.openingHours, MAX_LENGTH.openingHours)
+  capped('phone', data.phone, MAX_LENGTH.phone)
   return errors
 }
 
@@ -68,6 +86,7 @@ export function useSubmitBusiness(): UseSubmitBusinessReturn {
   const [data, setData] = useState<BusinessFormData>(INITIAL_DATA)
   const [errors, setErrors] = useState<BusinessFormErrors>({})
   const [status, setStatus] = useState<SubmitStatus>('idle')
+  const [errorDetail, setErrorDetail] = useState<string | null>(null)
 
   const update = <K extends keyof BusinessFormData>(field: K, value: BusinessFormData[K]): void => {
     setData((prev) => ({ ...prev, [field]: value }))
@@ -81,6 +100,7 @@ export function useSubmitBusiness(): UseSubmitBusinessReturn {
       return
     }
     setStatus('loading')
+    setErrorDetail(null)
     try {
       const { lat, lng } = await geocodeAddress(data.address.trim(), data.district.trim())
       const cert = data.certStatus ? CERT_MAP[data.certStatus as CertStatus] : { certified: false, certificationBody: null }
@@ -99,16 +119,20 @@ export function useSubmitBusiness(): UseSubmitBusinessReturn {
           certificationBody: cert.certificationBody,
           openingHours: data.openingHours.trim() || null,
           phone: data.phone.trim() || null,
-          website: data.website.trim() || null,
+          website: toSafeHttpUrl(data.website) ?? null,
           featured: false,
         }),
       })
-      if (!res.ok) throw new Error(`${res.status}`)
+      if (!res.ok) {
+        setErrorDetail(await apiErrorMessage(res))
+        setStatus('error')
+        return
+      }
       setStatus('success')
     } catch {
       setStatus('error')
     }
   }
 
-  return { data, errors, status, update, submit }
+  return { data, errors, status, errorDetail, update, submit }
 }

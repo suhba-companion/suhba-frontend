@@ -372,7 +372,8 @@
       "errorType": "Das ist kein Bild. Bitte ein Foto auswählen.",
       "errorSize": "Das Bild ist zu groß. Bitte ein kleineres auswählen.",
       "errorFailed": "Senden hat nicht geklappt. Bitte versuche es erneut."
-    }
+    },
+    "tooLong": "Das sind {{count}} Zeichen — höchstens {{max}} sind möglich."
   },
   "prayers": {
     "loading": "Gebetszeiten werden geladen…",

@@ -14,7 +14,7 @@ interface SubmitBusinessPageProps {
 
 export function SubmitBusinessPage({ onBack }: SubmitBusinessPageProps): JSX.Element {
   const { t } = useTranslation()
-  const { data, errors, status, update, submit } = useSubmitBusiness()
+  const { data, errors, status, errorDetail, update, submit } = useSubmitBusiness()
 
   if (status === 'success') {
     return (
@@ -155,7 +155,7 @@ export function SubmitBusinessPage({ onBack }: SubmitBusinessPageProps): JSX.Ele
 
         {status === 'error' && (
           <p className="text-sm text-red-600" role="alert">
-            {t('submit.business.errorText')}
+            {errorDetail ?? t('submit.business.errorText')}
           </p>
         )}
 

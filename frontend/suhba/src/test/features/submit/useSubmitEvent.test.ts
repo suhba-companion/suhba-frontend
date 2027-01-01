@@ -203,6 +203,45 @@ describe('useSubmitEvent', () => {
     expect(result.current.data.startTime).toBe('2026-10-16T12:00')
   })
 
+  it('keeps a description over the backend cap at the field instead of posting it', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve({}) })
+    global.fetch = mockFetch
+    const { result } = renderHook(() => useSubmitEvent())
+    act(() => {
+      result.current.update('title', 'MÖH Community Abend')
+      result.current.update('categories', ['Community'])
+      result.current.update('address', 'Teststraße 1')
+      result.current.update('district', '1070 Wien')
+      result.current.update('startTime', '2027-01-15T18:00')
+      result.current.update('description', 'x'.repeat(10_001))
+    })
+    await act(async () => { await result.current.submit() })
+
+    expect(result.current.errors.description).toContain('10000')
+    expect(result.current.status).toBe('idle')
+    expect(mockFetch).not.toHaveBeenCalled()
+  })
+
+  it('shows the reason the server gave instead of a nameless failure', async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 400,
+      json: () => Promise.resolve({ error: 'No prayer times for 2028-01-15, cannot resolve MAGHRIB' }),
+    })
+    const { result } = renderHook(() => useSubmitEvent())
+    act(() => {
+      result.current.update('title', 'Test Event')
+      result.current.update('categories', ['Gebet'])
+      result.current.update('address', 'Teststraße 1')
+      result.current.update('district', '1010 Wien')
+      result.current.update('startTime', '2028-01-15T18:00')
+    })
+    await act(async () => { await result.current.submit() })
+
+    expect(result.current.status).toBe('error')
+    expect(result.current.errorDetail).toContain('No prayer times')
+  })
+
   it('submit with server error sets status to error', async () => {
     global.fetch = vi.fn().mockResolvedValue({ ok: false, status: 500 })
     const { result } = renderHook(() => useSubmitEvent())

@@ -5,6 +5,7 @@ import type {
 } from '../../types'
 import { toSafeHttpUrl } from '@utils/url'
 import { geocodeAddress } from '@utils/geocode'
+import { MAX_LENGTH, lengthError, apiErrorMessage } from '@utils/submitValidation'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8080'
 
@@ -93,6 +94,8 @@ export interface UseSubmitEventReturn {
   data: EventFormData
   errors: EventFormErrors
   status: SubmitStatus
+  /** Die Begründung des Servers, wenn er die Einreichung abgelehnt hat. */
+  errorDetail: string | null
   update: <K extends keyof EventFormData>(field: K, value: EventFormData[K]) => void
   selectStartPrayer: (prayer: PrayerName | '') => void
   selectRecurrence: (recurrence: EventRecurrence | '') => void
@@ -138,10 +141,23 @@ function priceToCents(price: string): number | null {
 
 function validate(data: EventFormData): EventFormErrors {
   const errors: EventFormErrors = {}
+  // Nur setzen, wenn es wirklich eine Meldung gibt: ein Schlüssel mit `undefined` zählt
+  // in `Object.keys` mit und würde das Absenden stumm blockieren.
+  const capped = (field: keyof EventFormErrors, value: string, max: number): void => {
+    const message = lengthError(value, max)
+    if (message) errors[field] = message
+  }
   if (!data.title.trim()) errors.title = i18next.t('submit.event.titleRequired')
+  else capped('title', data.title, MAX_LENGTH.title)
   if (data.categories.length === 0) errors.categories = i18next.t('submit.event.categoryRequired')
   if (!data.address.trim()) errors.address = i18next.t('submit.event.addressRequired')
+  else capped('address', data.address, MAX_LENGTH.address)
   if (!data.district.trim()) errors.district = i18next.t('submit.event.districtRequired')
+  else capped('district', data.district, MAX_LENGTH.district)
+  // Das Backend deckelt diese Felder mit @Size. Ohne Spiegelung hier kam das 400 erst
+  // nach dem Absenden zurück, und zwar als "Etwas ist schiefgelaufen" ohne Feldbezug.
+  capped('description', data.description, MAX_LENGTH.description)
+  capped('organizer', data.organizer, MAX_LENGTH.organizer)
   if (!data.startTime) {
     errors.startTime = data.startPrayer
       ? i18next.t('submit.event.startDateRequired')
@@ -170,6 +186,7 @@ export function useSubmitEvent(): UseSubmitEventReturn {
   const [data, setData] = useState<EventFormData>(INITIAL_DATA)
   const [errors, setErrors] = useState<EventFormErrors>({})
   const [status, setStatus] = useState<SubmitStatus>('idle')
+  const [errorDetail, setErrorDetail] = useState<string | null>(null)
 
   const update = <K extends keyof EventFormData>(field: K, value: EventFormData[K]): void => {
     setData((prev) => ({ ...prev, [field]: value }))
@@ -196,6 +213,7 @@ export function useSubmitEvent(): UseSubmitEventReturn {
       return
     }
     setStatus('loading')
+    setErrorDetail(null)
     try {
       // Events used to be posted at Vienna centre regardless of address, which
       // made distanceKm and the radius filter meaningless for every one of them.
@@ -227,12 +245,18 @@ export function useSubmitEvent(): UseSubmitEventReturn {
           longitude: lng,
         }),
       })
-      if (!res.ok) throw new Error(`${res.status}`)
+      if (!res.ok) {
+        setErrorDetail(await apiErrorMessage(res))
+        setStatus('error')
+        return
+      }
       setStatus('success')
     } catch {
       setStatus('error')
     }
   }
 
-  return { data, errors, status, update, selectStartPrayer, selectRecurrence, submit }
+  return {
+    data, errors, status, errorDetail, update, selectStartPrayer, selectRecurrence, submit,
+  }
 }

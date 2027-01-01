@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import i18next from 'i18next'
+import { MAX_LENGTH, lengthError, apiErrorMessage } from '@utils/submitValidation'
 import { geocodeAddress } from '@utils/geocode'
 import type { SpotType } from '../../types'
 
@@ -27,6 +28,8 @@ interface UseSubmitSpotReturn {
   data: SpotFormData
   errors: SpotFormErrors
   status: SubmitStatus
+  /** Die Begründung des Servers, wenn er die Einreichung abgelehnt hat. */
+  errorDetail: string | null
   update: <K extends keyof SpotFormData>(field: K, value: SpotFormData[K]) => void
   submit: () => Promise<void>
 }
@@ -53,10 +56,24 @@ const TYPE_MAP: Record<SpotType, string> = {
 
 function validate(data: SpotFormData): SpotFormErrors {
   const errors: SpotFormErrors = {}
+  // Nur setzen, wenn es eine Meldung gibt: ein Schlüssel mit `undefined` zählt in
+  // `Object.keys` mit und würde das Absenden stumm blockieren.
+  const capped = (field: keyof SpotFormErrors, value: string, max: number): void => {
+    const message = lengthError(value, max)
+    if (message) errors[field] = message
+  }
   if (!data.name.trim()) errors.name = i18next.t('submit.spot.nameRequired')
+  else capped('name', data.name, MAX_LENGTH.name)
   if (!data.type) errors.type = i18next.t('submit.spot.typeRequired')
   if (!data.address.trim()) errors.address = i18next.t('submit.spot.addressRequired')
+  else capped('address', data.address, MAX_LENGTH.address)
   if (!data.district.trim()) errors.district = i18next.t('submit.spot.districtRequired')
+  else capped('district', data.district, MAX_LENGTH.district)
+  // Spiegelt die @Size-Grenzen des Backends, damit ein zu langer Text am Feld landet
+  // statt als nichtssagendes 400 nach dem Absenden.
+  capped('note', data.note, MAX_LENGTH.placeDescription)
+  capped('openingHours', data.openingHours, MAX_LENGTH.openingHours)
+  capped('jumaTime', data.jumaTime, MAX_LENGTH.jumaTime)
   return errors
 }
 
@@ -64,6 +81,7 @@ export function useSubmitSpot(): UseSubmitSpotReturn {
   const [data, setData] = useState<SpotFormData>(INITIAL_DATA)
   const [errors, setErrors] = useState<SpotFormErrors>({})
   const [status, setStatus] = useState<SubmitStatus>('idle')
+  const [errorDetail, setErrorDetail] = useState<string | null>(null)
 
   const update = <K extends keyof SpotFormData>(field: K, value: SpotFormData[K]): void => {
     setData((prev) => ({ ...prev, [field]: value }))
@@ -77,6 +95,7 @@ export function useSubmitSpot(): UseSubmitSpotReturn {
       return
     }
     setStatus('loading')
+    setErrorDetail(null)
     try {
       const { lat, lng } = await geocodeAddress(data.address.trim(), data.district.trim())
       const res = await fetch(`${API_BASE}/api/v1/prayer-spots`, {
@@ -98,12 +117,16 @@ export function useSubmitSpot(): UseSubmitSpotReturn {
           openingHours: data.openingHours.trim() || null,
         }),
       })
-      if (!res.ok) throw new Error(`${res.status}`)
+      if (!res.ok) {
+        setErrorDetail(await apiErrorMessage(res))
+        setStatus('error')
+        return
+      }
       setStatus('success')
     } catch {
       setStatus('error')
     }
   }
 
-  return { data, errors, status, update, submit }
+  return { data, errors, status, errorDetail, update, submit }
 }

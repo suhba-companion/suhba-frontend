@@ -372,7 +372,8 @@
       "errorType": "That is not an image. Please choose a photo.",
       "errorSize": "That image is too large. Please choose a smaller one.",
       "errorFailed": "Sending failed. Please try again."
-    }
+    },
+    "tooLong": "That is {{count}} characters — {{max}} is the maximum."
   },
   "prayers": {
     "loading": "Loading prayer times…",
