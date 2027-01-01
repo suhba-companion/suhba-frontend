@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { InstagramLogoIcon, TiktokLogoIcon } from 'phosphor-react-native'
+import { InstagramLogoIcon } from 'phosphor-react-native/src/icons/InstagramLogo'
+import { TiktokLogoIcon } from 'phosphor-react-native/src/icons/TiktokLogo'
 import type { Icon } from 'phosphor-react-native'
 import { openUrl } from '../../hooks/useOpenUrl'
 import { colors } from '../../theme/tokens'

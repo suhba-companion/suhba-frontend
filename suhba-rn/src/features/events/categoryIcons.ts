@@ -1,7 +1,13 @@
-import {
-  BookOpenIcon, HandHeartIcon, HandsPrayingIcon, MicrophoneIcon, PencilRulerIcon,
-  PersonIcon, QuestionIcon, SoccerBallIcon, UserPlusIcon, UsersIcon,
-} from 'phosphor-react-native'
+import { BookOpenIcon } from 'phosphor-react-native/src/icons/BookOpen'
+import { HandHeartIcon } from 'phosphor-react-native/src/icons/HandHeart'
+import { HandsPrayingIcon } from 'phosphor-react-native/src/icons/HandsPraying'
+import { MicrophoneIcon } from 'phosphor-react-native/src/icons/Microphone'
+import { PencilRulerIcon } from 'phosphor-react-native/src/icons/PencilRuler'
+import { PersonIcon } from 'phosphor-react-native/src/icons/Person'
+import { QuestionIcon } from 'phosphor-react-native/src/icons/Question'
+import { SoccerBallIcon } from 'phosphor-react-native/src/icons/SoccerBall'
+import { UserPlusIcon } from 'phosphor-react-native/src/icons/UserPlus'
+import { UsersIcon } from 'phosphor-react-native/src/icons/Users'
 import type { Icon } from 'phosphor-react-native'
 import type { EventCategory } from '../../types'
 

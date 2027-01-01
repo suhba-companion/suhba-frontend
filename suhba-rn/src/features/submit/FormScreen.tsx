@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { CheckCircleIcon } from 'phosphor-react-native'
+import { CheckCircleIcon } from 'phosphor-react-native/src/icons/CheckCircle'
 import { colors, radius } from '../../theme/tokens'
 import { text } from '../../theme/text'
 import { noFontPadding } from '../../theme/fonts'

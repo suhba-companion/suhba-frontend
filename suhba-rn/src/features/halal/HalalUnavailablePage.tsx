@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { SealCheckIcon } from 'phosphor-react-native'
+import { SealCheckIcon } from 'phosphor-react-native/src/icons/SealCheck'
 import { Card } from '../../components/Card'
 import { colors } from '../../theme/tokens'
 import { text } from '../../theme/text'

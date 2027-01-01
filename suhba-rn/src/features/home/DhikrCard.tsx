@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { ArrowRightIcon } from 'phosphor-react-native'
+import { ArrowRightIcon } from 'phosphor-react-native/src/icons/ArrowRight'
 import Svg, { Circle } from 'react-native-svg'
 import { AzkarCounterModal } from '../azkar/AzkarCounterModal'
 import { TasbihCounterIcon } from '../../components/TasbihCounterIcon'

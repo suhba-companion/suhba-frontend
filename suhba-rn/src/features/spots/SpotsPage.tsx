@@ -60,9 +60,17 @@ export function SpotsPage({ onSpotSelect, onAddSpot, footer }: SpotsPageProps): 
 
   return (
     <View style={styles.root}>
+      {/* 'out-of-area' is a healthy fix that simply sits outside Vienna. It gets its own
+          sentence because "Standort nicht verfügbar" would be a lie — the app knows
+          exactly where the user is, it just has nothing to show there. */}
       {(geoStatus === 'denied' || geoStatus === 'unavailable') && (
         <View style={styles.banner}>
           <Text style={styles.bannerText}>Standort nicht verfügbar — Abstände ab Wien-Mitte</Text>
+        </View>
+      )}
+      {geoStatus === 'out-of-area' && (
+        <View style={styles.banner}>
+          <Text style={styles.bannerText}>Du bist außerhalb von Wien — Abstände ab Wien-Mitte</Text>
         </View>
       )}
 

@@ -1,5 +1,7 @@
 import { StyleSheet, View } from 'react-native'
-import { DropIcon, GarageIcon, TShirtIcon } from 'phosphor-react-native'
+import { DropIcon } from 'phosphor-react-native/src/icons/Drop'
+import { GarageIcon } from 'phosphor-react-native/src/icons/Garage'
+import { TShirtIcon } from 'phosphor-react-native/src/icons/TShirt'
 import { HijabIcon } from '../../components/HijabIcon'
 import type { PrayerSpot } from '../../types'
 import { colors } from '../../theme/tokens'

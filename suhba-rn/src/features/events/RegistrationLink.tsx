@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { CheckIcon, CopyIcon } from 'phosphor-react-native'
+import { CheckIcon } from 'phosphor-react-native/src/icons/Check'
+import { CopyIcon } from 'phosphor-react-native/src/icons/Copy'
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard'
 import { openUrl } from '../../hooks/useOpenUrl'
 import { colors, radius } from '../../theme/tokens'

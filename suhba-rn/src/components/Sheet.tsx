@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { XIcon } from 'phosphor-react-native'
+import { XIcon } from 'phosphor-react-native/src/icons/X'
 import { useTranslation } from 'react-i18next'
 import { colors, radius, black } from '../theme/tokens'
 import { shadowXl } from '../theme/shadow'

@@ -1,8 +1,12 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import {
-  ArrowSquareOutIcon, ClockIcon, MapPinIcon, NotePencilIcon, PhoneIcon, RepeatIcon, UsersIcon,
-} from 'phosphor-react-native'
+import { ArrowSquareOutIcon } from 'phosphor-react-native/src/icons/ArrowSquareOut'
+import { ClockIcon } from 'phosphor-react-native/src/icons/Clock'
+import { MapPinIcon } from 'phosphor-react-native/src/icons/MapPin'
+import { NotePencilIcon } from 'phosphor-react-native/src/icons/NotePencil'
+import { PhoneIcon } from 'phosphor-react-native/src/icons/Phone'
+import { RepeatIcon } from 'phosphor-react-native/src/icons/Repeat'
+import { UsersIcon } from 'phosphor-react-native/src/icons/Users'
 import { MetaChip } from '../../components/MetaChip'
 import { RegistrationLink } from './RegistrationLink'
 import { buildDirectionsUrl } from '../../utils/maps'

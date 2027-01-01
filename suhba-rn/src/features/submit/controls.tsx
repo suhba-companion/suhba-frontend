@@ -6,7 +6,8 @@ import {
 import { useTranslation } from 'react-i18next'
 import { Picker } from '@react-native-picker/picker'
 import DateTimePicker from '@react-native-community/datetimepicker'
-import { CaretDownIcon, CheckIcon } from 'phosphor-react-native'
+import { CaretDownIcon } from 'phosphor-react-native/src/icons/CaretDown'
+import { CheckIcon } from 'phosphor-react-native/src/icons/Check'
 import { colors, radius } from '../../theme/tokens'
 import { noFontPadding } from '../../theme/fonts'
 

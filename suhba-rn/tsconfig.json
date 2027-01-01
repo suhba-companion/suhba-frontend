@@ -1,6 +1,23 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true
+    "strict": true,
+    "paths": {
+      // Icons are imported one file at a time — `phosphor-react-native/src/icons/Mosque`
+      // — because the package root is a barrel of 1513 eager `require`s that Metro cannot
+      // tree-shake: importing a single icon from it pulled 3027 modules and 3.8 MB of SVG
+      // path data into the bundle, all of it executed before the first frame. That is the
+      // launch App Review called slow.
+      //
+      // Metro resolves those paths through the package's own `exports` map, which points
+      // at the untranspiled `.tsx` sources. TypeScript would then typecheck the library's
+      // own source, where `icon-base.tsx` passes a `className` that this react-native-svg
+      // version does not declare — an error in code we do not own and cannot edit. So
+      // types come from the shipped declarations instead, which describe exactly the same
+      // exports. Runtime and types point at the same icons; only the checking differs.
+      "phosphor-react-native/src/icons/*": [
+        "./node_modules/phosphor-react-native/lib/typescript/icons/*"
+      ]
+    }
   }
 }

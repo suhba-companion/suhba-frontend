@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { CheckCircleIcon } from 'phosphor-react-native'
+import { CheckCircleIcon } from 'phosphor-react-native/src/icons/CheckCircle'
 import { Card } from '../../components/Card'
 import { Sect } from '../../components/Sect'
 import { EmptyState, ErrorState, LoadingState } from '../../components/States'

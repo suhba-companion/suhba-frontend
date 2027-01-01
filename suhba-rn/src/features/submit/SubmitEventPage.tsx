@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
-import { XIcon } from 'phosphor-react-native'
+import { XIcon } from 'phosphor-react-native/src/icons/X'
 import { useSubmitEvent } from './useSubmitEvent'
 import { FormField } from './FormField'
 import { CheckboxField, DateTimeField, SelectField, TextField } from './controls'
