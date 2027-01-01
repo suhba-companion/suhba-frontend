@@ -186,10 +186,35 @@ Red-Team-Runde gegen die Richtlinien haben nachgelegt:
    Detailscreen eines Orts startet aus dem Cache statt hinter einem Spinner; ein
    fehlender Übersetzungsschlüssel rendert nicht mehr den Schlüssel selbst.
 
+### Am 01.01.2027 in App Store Connect erledigt (über die API)
+
+- **Primärsprache von en-US auf de-DE umgestellt und en-US gelöscht**, beide
+  Lokalisierungen. Begründung in `STORE-LISTING.md`. Reihenfolge ist zwingend: erst
+  `PATCH /v1/apps/{id}` mit `primaryLocale`, dann löschen — die Primärsprache lässt sich
+  nicht entfernen. Das `appInfoLocalization` für en-US verschwindet dabei von selbst,
+  ein eigener DELETE darauf antwortet mit 404.
+- **Prüfhinweise neu geschrieben und hochgeladen** (3992 von 4000 Bytes). Die alten
+  beschrieben den abgelehnten Build inklusive „0:00 launch. 0:03 Start" — also genau der
+  Verzögerung, die beanstandet wurde — und nannten 56 statt 59 Gebetsorte. Die neuen
+  führen mit einem Abschnitt, was sich seit Build 3 geändert hat, und kommen fast ohne
+  Zeitstempel aus, damit sie eine neue Aufnahme überleben.
+- **Beschreibung korrigiert:** sie bewarb Gebetszeiten „dazu Sonnenaufgang und
+  Mitternacht". Mitternacht zeigt die App nirgends (`prayers.midnight` ist ein
+  verwaister Schlüssel), und Sonnenaufgang ist Shorouk, stand also doppelt. Falsche
+  Metadaten sind ein 2.3.1-Grund.
+- **Remote-Buildnummer geprüft: steht auf 3**, `autoIncrement` macht daraus also 4. Kein
+  Eingriff nötig.
+- `store/review-status-request.txt` ist als überholt markiert und darf nicht abgeschickt
+  werden.
+
 **Offen und bewusst nicht gemacht:** die Kartenpins auf Bitmaps umstellen (59 Marker
 rastern beim Mounten weiterhin 500 ms lang), den letzten Datenstand über `AsyncStorage`
 überleben lassen, und `expo`/`react-native` auf die aktuellen Patchstände heben — das
 würde das geprüfte `ios/` neu erzeugen und gehört nicht in dieselbe Einreichung.
+
+**Was nur von Hand geht:** eine **neue Bildschirmaufnahme**. Die angehängte zeigt den
+abgelehnten Start. Der Weg dahin steht oben in diesem Dokument (AVAssetWriter-Pass,
+660 px, 1,6 Mbit/s); sie wird als ASC-Anhang hochgeladen, nicht als Link.
 
 **Die Lehre:** die Ablehnung nannte zwei Symptome. Die Prüfung der Fixes hat mehr
 gefunden als die Fixes selbst, und der schwerste Fund — leere Tabs außerhalb Wiens —

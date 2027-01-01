@@ -136,7 +136,7 @@ Fassung, und die **englische Beschreibung bewarb Halal-Restaurants**, die es in 
 nicht gibt. Das wäre eine Guideline-2.3-Ablehnung gewesen. Alles unten ist jetzt per
 App Store Connect API gesetzt und verifiziert.
 
-| Feld | de-DE | en-US |
+| Feld | de-DE | en-US (am 01.01.2027 gelöscht) |
 |---|---|---|
 | Name | Suhba Companion | Suhba Companion |
 | Untertitel | Gebetszeiten, Orte & Azkar | Prayer times, places & azkar |
@@ -146,9 +146,17 @@ App Store Connect API gesetzt und verifiziert.
 | Support-URL | `/impressum` | `/impressum` |
 | Screenshots | 4x 1179x2556 (6.1"), COMPLETE | 4x 1179x2556, COMPLETE |
 
-Primärsprache bleibt **en-US**, damit der Prüfer eine englische Beschreibung sieht;
-deutschsprachige Geräte bekommen de-DE. Beide Beschreibungen nennen ausdrücklich, dass
-die Oberfläche Deutsch ist.
+**Am 01.01.2027 umgestellt: Primärsprache ist jetzt de-DE, en-US ist gelöscht** — beide
+Lokalisierungen, die der Version und die der App-Informationen. Die alte Überlegung
+("Primärsprache bleibt en-US, damit der Prüfer eine englische Beschreibung sieht") war
+nach der Guideline-4-Ablehnung nicht mehr haltbar: Das Bundle deklariert seit `f7bdb1a`
+ausschließlich Deutsch, und ein englisches Listing über einem deutschen
+Berechtigungsdialog ist derselbe Sprachkonflikt eine Ebene höher — vorgetragen einem
+Prüfer, der genau den gerade beanstandet hat. Verfügbarkeit ist ohnehin nur Österreich.
+
+Wird je wieder Englisch angeboten, muss es in derselben Einreichung **beides** geben: die
+englische Store-Lokalisierung und eine englische App-Lokalisierung samt englischem
+`NSLocationWhenInUseUsageDescription`. Eins ohne das andere ist der Konflikt von vorn.
 
 **Verfügbarkeit: nur Österreich.** Die anderen 174 Territorien sind aus, und
 `availableInNewTerritories` steht auf false, neue Apple-Länder kommen also nicht
